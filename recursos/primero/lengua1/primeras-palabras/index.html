@@ -11,10 +11,14 @@
   <link href="/css/base.css" rel="stylesheet"/>
   <style>
    /* TIPOGRAFÍA ESCOLAR: fuentes del repositorio */
-    @font-face { font-family: Escolar; src: url('/fonts/Escolar_G.ttf') format('truetype'); font-weight: 400; font-display: swap; }
-    @font-face { font-family: Escolar; src: url('/fonts/Escolar_N.ttf') format('truetype'); font-weight: 700; font-display: swap; }
-    @font-face { font-family: EscolarP; src: url('/fonts/Escolar_P.ttf') format('truetype'); font-display: swap; }
-    @font-face { font-family: EscolarC; src: url('/fonts/Escolar_C.ttf') format('truetype'); font-display: swap; }
+    @font-face { font-family: Escolar; src: url('/fonts/Escolar_G.TTF') format('truetype'),
+           url('/fonts/Escolar_G.ttf') format('truetype'); font-weight: 400; font-display: swap; }
+    @font-face { font-family: Escolar; src: url('/fonts/Escolar_N.TTF') format('truetype'),
+           url('/fonts/Escolar_N.ttf') format('truetype'); font-weight: 700; font-display: swap; }
+    @font-face { font-family: EscolarP; src: url('/fonts/Escolar_P.TTF') format('truetype'),
+           url('/fonts/Escolar_P.ttf') format('truetype'); font-display: swap; }
+    @font-face { font-family: EscolarC; src: url('/fonts/Escolar_C.TTF') format('truetype'),
+           url('/fonts/Escolar_C.ttf') format('truetype'); font-display: swap; }
     .lesson-page { background: #f3f7f4; color: #23332d; }
     .lesson-shell { width: min(94%, 1150px); margin: 0 auto; padding: 1.5rem 0 3rem; }
     .lesson-shell, .lesson-shell button, .lesson-shell input { font-family: Escolar, 'Comic Sans MS', cursive; }
@@ -57,7 +61,7 @@
     .answer-option.is-wrong { border-color: #bc543f; background: #fff0ec; }
     .feedback { min-height: 1.6em; color: #245c3b; font-size: 1.15rem; }
     .answer-input { width: 4.5rem; padding: .2rem; font-size: 2rem; border: 2px solid #b6d2be; border-radius: 10px; text-align: center; }
-    .writing-strip { display: grid; grid-template-columns: 1fr 1fr 1fr; align-items: center; gap: .3rem; min-height: 64px; background: repeating-linear-gradient(to bottom,transparent 0,transparent 19px,#d8e6dc 20px,transparent 21px); border-bottom: 1px solid #87ae91; margin: .6rem 0; font-size: 1.9rem; line-height: 1.5; }
+
     .model, .dotted { text-align: center; overflow-wrap: anywhere; }
     .dotted { font-family: EscolarP, Escolar, cursive; color: #647d6c; }
     .outline { font-family: EscolarC, Escolar, cursive; }
@@ -80,9 +84,68 @@
     .syllables { display: flex; flex-wrap: wrap; gap: .55rem; justify-content: center; }
     .syllables span { background: white; border: 1px solid #cde2d3; border-radius: 10px; padding: .2rem .65rem; font-size: 2rem; }
     .reading-text { font-size: clamp(1.7rem, 4vw, 2.4rem); line-height: 1.65; }
-    .writing-strip { min-height: 78px; }
+
     .writing-strip .model, .writing-strip .dotted { font-size: clamp(1.4rem, 3vw, 2rem); }
-  </style>
+  
+    /* TIPOGRAFÍA: prioridad sobre la hoja general. Los pictogramas conservan su fuente. */
+    .lesson-page .lesson-shell,
+    .lesson-page .lesson-shell :where(h1,h2,h3,h4,p,div,span,li,ol,ul,a,button,input,label,textarea,select,option,strong,em,small,summary,figcaption,td,th) {
+      font-family: Escolar, cursive !important;
+    }
+    .lesson-page .lesson-shell .dotted,
+    .lesson-page .lesson-shell .trace-guide {
+      font-family: EscolarP, Escolar, cursive !important;
+      font-weight: 400;
+    }
+    .lesson-page .lesson-shell .outline {
+      font-family: EscolarC, Escolar, cursive !important;
+      font-weight: 400;
+    }
+    .lesson-page .lesson-shell .picture,
+    .lesson-page .lesson-shell .story-pics {
+      font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif !important;
+    }
+
+    /* CALIGRAFÍA INTERACTIVA: modelo, repaso punteado y copia libre. */
+    .writing-strip {
+      display: block;
+      background: #f7fbf8;
+      border: 1px solid #c9ded0;
+      border-radius: 12px;
+      padding: .65rem;
+      margin: .8rem 0;
+      font-size: 1.1rem;
+      line-height: 1.35;
+      min-width: 0;
+    }
+    .writing-model { display: flex; flex-wrap: wrap; align-items: baseline; gap: .45rem .8rem; }
+    .writing-model .model { font-size: clamp(1.8rem, 4vw, 2.4rem); color: #204c32; }
+    .writing-pads { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; margin-top: .5rem; }
+    .writing-strip.long .writing-pads { grid-template-columns: minmax(0, 1fr); }
+    .writing-pad { min-width: 0; }
+    .writing-pad label { display: block; color: #245c3b; margin-bottom: .2rem; font-weight: 700; }
+    .writing-board {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: #fff;
+      border: 1px solid #a8c5b1;
+      border-radius: 8px;
+      box-sizing: border-box;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: crosshair;
+    }
+    .writing-board * { pointer-events: none; }
+    .trace-guide { fill: #7d9785; font-size: 76px; }
+    .writing-tools { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .35rem; }
+    .writing-tools button { border: 1px solid #a8c5b1; background: white; color: #245c3b; border-radius: 8px; padding: .2rem .55rem; min-height: 40px; cursor: pointer; }
+    .writing-tools button:disabled { opacity: .45; cursor: default; }
+    .writing-note { font-size: 1rem; color: #465e51; margin: .3rem 0 0 !important; }
+    @media (max-width: 480px) { .writing-pads { grid-template-columns: minmax(0, 1fr); } }
+
+    </style>
  </head>
  <body>
   <!-- ENLACE DE ACCESIBILIDAD -->
@@ -427,34 +490,95 @@
        </div>
       </article>
       <article class="exercise-card">
-       <span class="type-tag">
-        En el cuaderno
-       </span>
+       <span class="type-tag"> En la pantalla · cuaderno </span>
        <h3>
         Actividad 6
        </h3>
        <p>
         Repasa y copia las vocales. Después di sus sonidos.
        </p>
-       <div class="writing-strip">
-        <span class="model">
-         a e i o u
-        </span>
-        <span class="dotted">
-         a e i o u
-        </span>
-        <span aria-label="Espacio de escritura">
-        </span>
+       <p class="writing-note">Repasa y copia con el dedo, el ratón o el lápiz digital. También puedes hacerlo en el cuaderno.</p>
+       <div class="writing-strip long">
+         <div class="writing-model">
+           <span>Modelo:</span>
+           <span class="model">a e i o u</span>
+         </div>
+         <div class="writing-pads">
+           <div class="writing-pad">
+             <label id="writing-1-trace-label">Repasa</label>
+             <svg class="writing-board" viewBox="0 0 271 112"
+                  role="img" aria-labelledby="writing-1-trace-label writing-1-trace-title">
+               <title id="writing-1-trace-title">Pauta de escritura: a e i o u</title>
+               <path d="M 0 25 H 271 M 0 102 H 271"
+                     stroke="#d5e4d9" stroke-width="1" fill="none"/>
+               <path d="M 0 50 H 271 M 0 76 H 271"
+                     stroke="#9abca4" stroke-width="1" fill="none"/>
+               <text class="trace-guide" x="16" y="76" xml:space="preserve">a e i o u</text>
+               <g class="writing-ink"/>
+             </svg>
+             <div class="writing-tools">
+               <button type="button" class="writing-undo" disabled>Deshacer</button>
+               <button type="button" class="writing-clear" disabled>Borrar</button>
+             </div>
+           </div>
+           <div class="writing-pad">
+             <label id="writing-1-copy-label">Copia</label>
+             <svg class="writing-board" viewBox="0 0 271 112"
+                  role="img" aria-labelledby="writing-1-copy-label writing-1-copy-title">
+               <title id="writing-1-copy-title">Pauta de escritura: a e i o u</title>
+               <path d="M 0 25 H 271 M 0 102 H 271"
+                     stroke="#d5e4d9" stroke-width="1" fill="none"/>
+               <path d="M 0 50 H 271 M 0 76 H 271"
+                     stroke="#9abca4" stroke-width="1" fill="none"/>
+               <g class="writing-ink"/>
+             </svg>
+             <div class="writing-tools">
+               <button type="button" class="writing-undo" disabled>Deshacer</button>
+               <button type="button" class="writing-clear" disabled>Borrar</button>
+             </div>
+           </div>
+         </div>
        </div>
-       <div class="writing-strip">
-        <span class="model">
-         A E I O U
-        </span>
-        <span class="dotted">
-         A E I O U
-        </span>
-        <span aria-label="Espacio de escritura">
-        </span>
+       <div class="writing-strip long">
+         <div class="writing-model">
+           <span>Modelo:</span>
+           <span class="model">A E I O U</span>
+         </div>
+         <div class="writing-pads">
+           <div class="writing-pad">
+             <label id="writing-2-trace-label">Repasa</label>
+             <svg class="writing-board" viewBox="0 0 285 112"
+                  role="img" aria-labelledby="writing-2-trace-label writing-2-trace-title">
+               <title id="writing-2-trace-title">Pauta de escritura: A E I O U</title>
+               <path d="M 0 25 H 285 M 0 102 H 285"
+                     stroke="#d5e4d9" stroke-width="1" fill="none"/>
+               <path d="M 0 50 H 285 M 0 76 H 285"
+                     stroke="#9abca4" stroke-width="1" fill="none"/>
+               <text class="trace-guide" x="16" y="76" xml:space="preserve">A E I O U</text>
+               <g class="writing-ink"/>
+             </svg>
+             <div class="writing-tools">
+               <button type="button" class="writing-undo" disabled>Deshacer</button>
+               <button type="button" class="writing-clear" disabled>Borrar</button>
+             </div>
+           </div>
+           <div class="writing-pad">
+             <label id="writing-2-copy-label">Copia</label>
+             <svg class="writing-board" viewBox="0 0 285 112"
+                  role="img" aria-labelledby="writing-2-copy-label writing-2-copy-title">
+               <title id="writing-2-copy-title">Pauta de escritura: A E I O U</title>
+               <path d="M 0 25 H 285 M 0 102 H 285"
+                     stroke="#d5e4d9" stroke-width="1" fill="none"/>
+               <path d="M 0 50 H 285 M 0 76 H 285"
+                     stroke="#9abca4" stroke-width="1" fill="none"/>
+               <g class="writing-ink"/>
+             </svg>
+             <div class="writing-tools">
+               <button type="button" class="writing-undo" disabled>Deshacer</button>
+               <button type="button" class="writing-clear" disabled>Borrar</button>
+             </div>
+           </div>
+         </div>
        </div>
       </article>
      </div>
@@ -599,44 +723,136 @@
        </p>
       </article>
       <article class="exercise-card">
-       <span class="type-tag">
-        En el cuaderno
-       </span>
+       <span class="type-tag"> En la pantalla · cuaderno </span>
        <h3>
         Actividad 5
        </h3>
        <p>
         Repasa y copia.
        </p>
+       <p class="writing-note">Repasa y copia con el dedo, el ratón o el lápiz digital. También puedes hacerlo en el cuaderno.</p>
        <div class="writing-strip">
-        <span class="model">
-         M m
-        </span>
-        <span class="dotted">
-         M m
-        </span>
-        <span aria-label="Espacio de escritura">
-        </span>
+         <div class="writing-model">
+           <span>Modelo:</span>
+           <span class="model">M m</span>
+         </div>
+         <div class="writing-pads">
+           <div class="writing-pad">
+             <label id="writing-3-trace-label">Repasa</label>
+             <svg class="writing-board" viewBox="0 0 245 112"
+                  role="img" aria-labelledby="writing-3-trace-label writing-3-trace-title">
+               <title id="writing-3-trace-title">Pauta de escritura: M m</title>
+               <path d="M 0 25 H 245 M 0 102 H 245"
+                     stroke="#d5e4d9" stroke-width="1" fill="none"/>
+               <path d="M 0 50 H 245 M 0 76 H 245"
+                     stroke="#9abca4" stroke-width="1" fill="none"/>
+               <text class="trace-guide" x="16" y="76" xml:space="preserve">M m</text>
+               <g class="writing-ink"/>
+             </svg>
+             <div class="writing-tools">
+               <button type="button" class="writing-undo" disabled>Deshacer</button>
+               <button type="button" class="writing-clear" disabled>Borrar</button>
+             </div>
+           </div>
+           <div class="writing-pad">
+             <label id="writing-3-copy-label">Copia</label>
+             <svg class="writing-board" viewBox="0 0 245 112"
+                  role="img" aria-labelledby="writing-3-copy-label writing-3-copy-title">
+               <title id="writing-3-copy-title">Pauta de escritura: M m</title>
+               <path d="M 0 25 H 245 M 0 102 H 245"
+                     stroke="#d5e4d9" stroke-width="1" fill="none"/>
+               <path d="M 0 50 H 245 M 0 76 H 245"
+                     stroke="#9abca4" stroke-width="1" fill="none"/>
+               <g class="writing-ink"/>
+             </svg>
+             <div class="writing-tools">
+               <button type="button" class="writing-undo" disabled>Deshacer</button>
+               <button type="button" class="writing-clear" disabled>Borrar</button>
+             </div>
+           </div>
+         </div>
+       </div>
+       <div class="writing-strip long">
+         <div class="writing-model">
+           <span>Modelo:</span>
+           <span class="model">ma me mi</span>
+         </div>
+         <div class="writing-pads">
+           <div class="writing-pad">
+             <label id="writing-4-trace-label">Repasa</label>
+             <svg class="writing-board" viewBox="0 0 340 112"
+                  role="img" aria-labelledby="writing-4-trace-label writing-4-trace-title">
+               <title id="writing-4-trace-title">Pauta de escritura: ma me mi</title>
+               <path d="M 0 25 H 340 M 0 102 H 340"
+                     stroke="#d5e4d9" stroke-width="1" fill="none"/>
+               <path d="M 0 50 H 340 M 0 76 H 340"
+                     stroke="#9abca4" stroke-width="1" fill="none"/>
+               <text class="trace-guide" x="16" y="76" xml:space="preserve">ma me mi</text>
+               <g class="writing-ink"/>
+             </svg>
+             <div class="writing-tools">
+               <button type="button" class="writing-undo" disabled>Deshacer</button>
+               <button type="button" class="writing-clear" disabled>Borrar</button>
+             </div>
+           </div>
+           <div class="writing-pad">
+             <label id="writing-4-copy-label">Copia</label>
+             <svg class="writing-board" viewBox="0 0 340 112"
+                  role="img" aria-labelledby="writing-4-copy-label writing-4-copy-title">
+               <title id="writing-4-copy-title">Pauta de escritura: ma me mi</title>
+               <path d="M 0 25 H 340 M 0 102 H 340"
+                     stroke="#d5e4d9" stroke-width="1" fill="none"/>
+               <path d="M 0 50 H 340 M 0 76 H 340"
+                     stroke="#9abca4" stroke-width="1" fill="none"/>
+               <g class="writing-ink"/>
+             </svg>
+             <div class="writing-tools">
+               <button type="button" class="writing-undo" disabled>Deshacer</button>
+               <button type="button" class="writing-clear" disabled>Borrar</button>
+             </div>
+           </div>
+         </div>
        </div>
        <div class="writing-strip">
-        <span class="model">
-         ma me mi
-        </span>
-        <span class="dotted">
-         ma me mi
-        </span>
-        <span aria-label="Espacio de escritura">
-        </span>
-       </div>
-       <div class="writing-strip">
-        <span class="model">
-         mamá
-        </span>
-        <span class="dotted">
-         mamá
-        </span>
-        <span aria-label="Espacio de escritura">
-        </span>
+         <div class="writing-model">
+           <span>Modelo:</span>
+           <span class="model">mamá</span>
+         </div>
+         <div class="writing-pads">
+           <div class="writing-pad">
+             <label id="writing-5-trace-label">Repasa</label>
+             <svg class="writing-board" viewBox="0 0 245 112"
+                  role="img" aria-labelledby="writing-5-trace-label writing-5-trace-title">
+               <title id="writing-5-trace-title">Pauta de escritura: mamá</title>
+               <path d="M 0 25 H 245 M 0 102 H 245"
+                     stroke="#d5e4d9" stroke-width="1" fill="none"/>
+               <path d="M 0 50 H 245 M 0 76 H 245"
+                     stroke="#9abca4" stroke-width="1" fill="none"/>
+               <text class="trace-guide" x="16" y="76" xml:space="preserve">mamá</text>
+               <g class="writing-ink"/>
+             </svg>
+             <div class="writing-tools">
+               <button type="button" class="writing-undo" disabled>Deshacer</button>
+               <button type="button" class="writing-clear" disabled>Borrar</button>
+             </div>
+           </div>
+           <div class="writing-pad">
+             <label id="writing-5-copy-label">Copia</label>
+             <svg class="writing-board" viewBox="0 0 245 112"
+                  role="img" aria-labelledby="writing-5-copy-label writing-5-copy-title">
+               <title id="writing-5-copy-title">Pauta de escritura: mamá</title>
+               <path d="M 0 25 H 245 M 0 102 H 245"
+                     stroke="#d5e4d9" stroke-width="1" fill="none"/>
+               <path d="M 0 50 H 245 M 0 76 H 245"
+                     stroke="#9abca4" stroke-width="1" fill="none"/>
+               <g class="writing-ink"/>
+             </svg>
+             <div class="writing-tools">
+               <button type="button" class="writing-undo" disabled>Deshacer</button>
+               <button type="button" class="writing-clear" disabled>Borrar</button>
+             </div>
+           </div>
+         </div>
        </div>
       </article>
       <article class="exercise-card">
@@ -835,44 +1051,136 @@
        </div>
       </article>
       <article class="exercise-card">
-       <span class="type-tag">
-        En el cuaderno
-       </span>
+       <span class="type-tag"> En la pantalla · cuaderno </span>
        <h3>
         Actividad 5
        </h3>
        <p>
         Repasa y copia.
        </p>
+       <p class="writing-note">Repasa y copia con el dedo, el ratón o el lápiz digital. También puedes hacerlo en el cuaderno.</p>
        <div class="writing-strip">
-        <span class="model">
-         L l
-        </span>
-        <span class="dotted">
-         L l
-        </span>
-        <span aria-label="Espacio de escritura">
-        </span>
+         <div class="writing-model">
+           <span>Modelo:</span>
+           <span class="model">L l</span>
+         </div>
+         <div class="writing-pads">
+           <div class="writing-pad">
+             <label id="writing-6-trace-label">Repasa</label>
+             <svg class="writing-board" viewBox="0 0 245 112"
+                  role="img" aria-labelledby="writing-6-trace-label writing-6-trace-title">
+               <title id="writing-6-trace-title">Pauta de escritura: L l</title>
+               <path d="M 0 25 H 245 M 0 102 H 245"
+                     stroke="#d5e4d9" stroke-width="1" fill="none"/>
+               <path d="M 0 50 H 245 M 0 76 H 245"
+                     stroke="#9abca4" stroke-width="1" fill="none"/>
+               <text class="trace-guide" x="16" y="76" xml:space="preserve">L l</text>
+               <g class="writing-ink"/>
+             </svg>
+             <div class="writing-tools">
+               <button type="button" class="writing-undo" disabled>Deshacer</button>
+               <button type="button" class="writing-clear" disabled>Borrar</button>
+             </div>
+           </div>
+           <div class="writing-pad">
+             <label id="writing-6-copy-label">Copia</label>
+             <svg class="writing-board" viewBox="0 0 245 112"
+                  role="img" aria-labelledby="writing-6-copy-label writing-6-copy-title">
+               <title id="writing-6-copy-title">Pauta de escritura: L l</title>
+               <path d="M 0 25 H 245 M 0 102 H 245"
+                     stroke="#d5e4d9" stroke-width="1" fill="none"/>
+               <path d="M 0 50 H 245 M 0 76 H 245"
+                     stroke="#9abca4" stroke-width="1" fill="none"/>
+               <g class="writing-ink"/>
+             </svg>
+             <div class="writing-tools">
+               <button type="button" class="writing-undo" disabled>Deshacer</button>
+               <button type="button" class="writing-clear" disabled>Borrar</button>
+             </div>
+           </div>
+         </div>
+       </div>
+       <div class="writing-strip long">
+         <div class="writing-model">
+           <span>Modelo:</span>
+           <span class="model">la le li lo lu</span>
+         </div>
+         <div class="writing-pads">
+           <div class="writing-pad">
+             <label id="writing-7-trace-label">Repasa</label>
+             <svg class="writing-board" viewBox="0 0 364 112"
+                  role="img" aria-labelledby="writing-7-trace-label writing-7-trace-title">
+               <title id="writing-7-trace-title">Pauta de escritura: la le li lo lu</title>
+               <path d="M 0 25 H 364 M 0 102 H 364"
+                     stroke="#d5e4d9" stroke-width="1" fill="none"/>
+               <path d="M 0 50 H 364 M 0 76 H 364"
+                     stroke="#9abca4" stroke-width="1" fill="none"/>
+               <text class="trace-guide" x="16" y="76" xml:space="preserve">la le li lo lu</text>
+               <g class="writing-ink"/>
+             </svg>
+             <div class="writing-tools">
+               <button type="button" class="writing-undo" disabled>Deshacer</button>
+               <button type="button" class="writing-clear" disabled>Borrar</button>
+             </div>
+           </div>
+           <div class="writing-pad">
+             <label id="writing-7-copy-label">Copia</label>
+             <svg class="writing-board" viewBox="0 0 364 112"
+                  role="img" aria-labelledby="writing-7-copy-label writing-7-copy-title">
+               <title id="writing-7-copy-title">Pauta de escritura: la le li lo lu</title>
+               <path d="M 0 25 H 364 M 0 102 H 364"
+                     stroke="#d5e4d9" stroke-width="1" fill="none"/>
+               <path d="M 0 50 H 364 M 0 76 H 364"
+                     stroke="#9abca4" stroke-width="1" fill="none"/>
+               <g class="writing-ink"/>
+             </svg>
+             <div class="writing-tools">
+               <button type="button" class="writing-undo" disabled>Deshacer</button>
+               <button type="button" class="writing-clear" disabled>Borrar</button>
+             </div>
+           </div>
+         </div>
        </div>
        <div class="writing-strip">
-        <span class="model">
-         la le li lo lu
-        </span>
-        <span class="dotted">
-         la le li lo lu
-        </span>
-        <span aria-label="Espacio de escritura">
-        </span>
-       </div>
-       <div class="writing-strip">
-        <span class="model">
-         lima
-        </span>
-        <span class="dotted">
-         lima
-        </span>
-        <span aria-label="Espacio de escritura">
-        </span>
+         <div class="writing-model">
+           <span>Modelo:</span>
+           <span class="model">lima</span>
+         </div>
+         <div class="writing-pads">
+           <div class="writing-pad">
+             <label id="writing-8-trace-label">Repasa</label>
+             <svg class="writing-board" viewBox="0 0 245 112"
+                  role="img" aria-labelledby="writing-8-trace-label writing-8-trace-title">
+               <title id="writing-8-trace-title">Pauta de escritura: lima</title>
+               <path d="M 0 25 H 245 M 0 102 H 245"
+                     stroke="#d5e4d9" stroke-width="1" fill="none"/>
+               <path d="M 0 50 H 245 M 0 76 H 245"
+                     stroke="#9abca4" stroke-width="1" fill="none"/>
+               <text class="trace-guide" x="16" y="76" xml:space="preserve">lima</text>
+               <g class="writing-ink"/>
+             </svg>
+             <div class="writing-tools">
+               <button type="button" class="writing-undo" disabled>Deshacer</button>
+               <button type="button" class="writing-clear" disabled>Borrar</button>
+             </div>
+           </div>
+           <div class="writing-pad">
+             <label id="writing-8-copy-label">Copia</label>
+             <svg class="writing-board" viewBox="0 0 245 112"
+                  role="img" aria-labelledby="writing-8-copy-label writing-8-copy-title">
+               <title id="writing-8-copy-title">Pauta de escritura: lima</title>
+               <path d="M 0 25 H 245 M 0 102 H 245"
+                     stroke="#d5e4d9" stroke-width="1" fill="none"/>
+               <path d="M 0 50 H 245 M 0 76 H 245"
+                     stroke="#9abca4" stroke-width="1" fill="none"/>
+               <g class="writing-ink"/>
+             </svg>
+             <div class="writing-tools">
+               <button type="button" class="writing-undo" disabled>Deshacer</button>
+               <button type="button" class="writing-clear" disabled>Borrar</button>
+             </div>
+           </div>
+         </div>
        </div>
       </article>
       <article class="exercise-card">
@@ -1041,44 +1349,136 @@
        </div>
       </article>
       <article class="exercise-card">
-       <span class="type-tag">
-        En el cuaderno
-       </span>
+       <span class="type-tag"> En la pantalla · cuaderno </span>
        <h3>
         Actividad 5
        </h3>
        <p>
         Repasa y copia.
        </p>
+       <p class="writing-note">Repasa y copia con el dedo, el ratón o el lápiz digital. También puedes hacerlo en el cuaderno.</p>
        <div class="writing-strip">
-        <span class="model">
-         P p
-        </span>
-        <span class="dotted">
-         P p
-        </span>
-        <span aria-label="Espacio de escritura">
-        </span>
+         <div class="writing-model">
+           <span>Modelo:</span>
+           <span class="model">P p</span>
+         </div>
+         <div class="writing-pads">
+           <div class="writing-pad">
+             <label id="writing-9-trace-label">Repasa</label>
+             <svg class="writing-board" viewBox="0 0 245 112"
+                  role="img" aria-labelledby="writing-9-trace-label writing-9-trace-title">
+               <title id="writing-9-trace-title">Pauta de escritura: P p</title>
+               <path d="M 0 25 H 245 M 0 102 H 245"
+                     stroke="#d5e4d9" stroke-width="1" fill="none"/>
+               <path d="M 0 50 H 245 M 0 76 H 245"
+                     stroke="#9abca4" stroke-width="1" fill="none"/>
+               <text class="trace-guide" x="16" y="76" xml:space="preserve">P p</text>
+               <g class="writing-ink"/>
+             </svg>
+             <div class="writing-tools">
+               <button type="button" class="writing-undo" disabled>Deshacer</button>
+               <button type="button" class="writing-clear" disabled>Borrar</button>
+             </div>
+           </div>
+           <div class="writing-pad">
+             <label id="writing-9-copy-label">Copia</label>
+             <svg class="writing-board" viewBox="0 0 245 112"
+                  role="img" aria-labelledby="writing-9-copy-label writing-9-copy-title">
+               <title id="writing-9-copy-title">Pauta de escritura: P p</title>
+               <path d="M 0 25 H 245 M 0 102 H 245"
+                     stroke="#d5e4d9" stroke-width="1" fill="none"/>
+               <path d="M 0 50 H 245 M 0 76 H 245"
+                     stroke="#9abca4" stroke-width="1" fill="none"/>
+               <g class="writing-ink"/>
+             </svg>
+             <div class="writing-tools">
+               <button type="button" class="writing-undo" disabled>Deshacer</button>
+               <button type="button" class="writing-clear" disabled>Borrar</button>
+             </div>
+           </div>
+         </div>
+       </div>
+       <div class="writing-strip long">
+         <div class="writing-model">
+           <span>Modelo:</span>
+           <span class="model">pa pe pi po pu</span>
+         </div>
+         <div class="writing-pads">
+           <div class="writing-pad">
+             <label id="writing-10-trace-label">Repasa</label>
+             <svg class="writing-board" viewBox="0 0 452 112"
+                  role="img" aria-labelledby="writing-10-trace-label writing-10-trace-title">
+               <title id="writing-10-trace-title">Pauta de escritura: pa pe pi po pu</title>
+               <path d="M 0 25 H 452 M 0 102 H 452"
+                     stroke="#d5e4d9" stroke-width="1" fill="none"/>
+               <path d="M 0 50 H 452 M 0 76 H 452"
+                     stroke="#9abca4" stroke-width="1" fill="none"/>
+               <text class="trace-guide" x="16" y="76" xml:space="preserve">pa pe pi po pu</text>
+               <g class="writing-ink"/>
+             </svg>
+             <div class="writing-tools">
+               <button type="button" class="writing-undo" disabled>Deshacer</button>
+               <button type="button" class="writing-clear" disabled>Borrar</button>
+             </div>
+           </div>
+           <div class="writing-pad">
+             <label id="writing-10-copy-label">Copia</label>
+             <svg class="writing-board" viewBox="0 0 452 112"
+                  role="img" aria-labelledby="writing-10-copy-label writing-10-copy-title">
+               <title id="writing-10-copy-title">Pauta de escritura: pa pe pi po pu</title>
+               <path d="M 0 25 H 452 M 0 102 H 452"
+                     stroke="#d5e4d9" stroke-width="1" fill="none"/>
+               <path d="M 0 50 H 452 M 0 76 H 452"
+                     stroke="#9abca4" stroke-width="1" fill="none"/>
+               <g class="writing-ink"/>
+             </svg>
+             <div class="writing-tools">
+               <button type="button" class="writing-undo" disabled>Deshacer</button>
+               <button type="button" class="writing-clear" disabled>Borrar</button>
+             </div>
+           </div>
+         </div>
        </div>
        <div class="writing-strip">
-        <span class="model">
-         pa pe pi po pu
-        </span>
-        <span class="dotted">
-         pa pe pi po pu
-        </span>
-        <span aria-label="Espacio de escritura">
-        </span>
-       </div>
-       <div class="writing-strip">
-        <span class="model">
-         pipa
-        </span>
-        <span class="dotted">
-         pipa
-        </span>
-        <span aria-label="Espacio de escritura">
-        </span>
+         <div class="writing-model">
+           <span>Modelo:</span>
+           <span class="model">pipa</span>
+         </div>
+         <div class="writing-pads">
+           <div class="writing-pad">
+             <label id="writing-11-trace-label">Repasa</label>
+             <svg class="writing-board" viewBox="0 0 245 112"
+                  role="img" aria-labelledby="writing-11-trace-label writing-11-trace-title">
+               <title id="writing-11-trace-title">Pauta de escritura: pipa</title>
+               <path d="M 0 25 H 245 M 0 102 H 245"
+                     stroke="#d5e4d9" stroke-width="1" fill="none"/>
+               <path d="M 0 50 H 245 M 0 76 H 245"
+                     stroke="#9abca4" stroke-width="1" fill="none"/>
+               <text class="trace-guide" x="16" y="76" xml:space="preserve">pipa</text>
+               <g class="writing-ink"/>
+             </svg>
+             <div class="writing-tools">
+               <button type="button" class="writing-undo" disabled>Deshacer</button>
+               <button type="button" class="writing-clear" disabled>Borrar</button>
+             </div>
+           </div>
+           <div class="writing-pad">
+             <label id="writing-11-copy-label">Copia</label>
+             <svg class="writing-board" viewBox="0 0 245 112"
+                  role="img" aria-labelledby="writing-11-copy-label writing-11-copy-title">
+               <title id="writing-11-copy-title">Pauta de escritura: pipa</title>
+               <path d="M 0 25 H 245 M 0 102 H 245"
+                     stroke="#d5e4d9" stroke-width="1" fill="none"/>
+               <path d="M 0 50 H 245 M 0 76 H 245"
+                     stroke="#9abca4" stroke-width="1" fill="none"/>
+               <g class="writing-ink"/>
+             </svg>
+             <div class="writing-tools">
+               <button type="button" class="writing-undo" disabled>Deshacer</button>
+               <button type="button" class="writing-clear" disabled>Borrar</button>
+             </div>
+           </div>
+         </div>
        </div>
       </article>
       <article class="exercise-card">
@@ -1251,44 +1651,136 @@
        </div>
       </article>
       <article class="exercise-card">
-       <span class="type-tag">
-        En el cuaderno
-       </span>
+       <span class="type-tag"> En la pantalla · cuaderno </span>
        <h3>
         Actividad 5
        </h3>
        <p>
         Repasa y copia.
        </p>
+       <p class="writing-note">Repasa y copia con el dedo, el ratón o el lápiz digital. También puedes hacerlo en el cuaderno.</p>
        <div class="writing-strip">
-        <span class="model">
-         S s
-        </span>
-        <span class="dotted">
-         S s
-        </span>
-        <span aria-label="Espacio de escritura">
-        </span>
+         <div class="writing-model">
+           <span>Modelo:</span>
+           <span class="model">S s</span>
+         </div>
+         <div class="writing-pads">
+           <div class="writing-pad">
+             <label id="writing-12-trace-label">Repasa</label>
+             <svg class="writing-board" viewBox="0 0 245 112"
+                  role="img" aria-labelledby="writing-12-trace-label writing-12-trace-title">
+               <title id="writing-12-trace-title">Pauta de escritura: S s</title>
+               <path d="M 0 25 H 245 M 0 102 H 245"
+                     stroke="#d5e4d9" stroke-width="1" fill="none"/>
+               <path d="M 0 50 H 245 M 0 76 H 245"
+                     stroke="#9abca4" stroke-width="1" fill="none"/>
+               <text class="trace-guide" x="16" y="76" xml:space="preserve">S s</text>
+               <g class="writing-ink"/>
+             </svg>
+             <div class="writing-tools">
+               <button type="button" class="writing-undo" disabled>Deshacer</button>
+               <button type="button" class="writing-clear" disabled>Borrar</button>
+             </div>
+           </div>
+           <div class="writing-pad">
+             <label id="writing-12-copy-label">Copia</label>
+             <svg class="writing-board" viewBox="0 0 245 112"
+                  role="img" aria-labelledby="writing-12-copy-label writing-12-copy-title">
+               <title id="writing-12-copy-title">Pauta de escritura: S s</title>
+               <path d="M 0 25 H 245 M 0 102 H 245"
+                     stroke="#d5e4d9" stroke-width="1" fill="none"/>
+               <path d="M 0 50 H 245 M 0 76 H 245"
+                     stroke="#9abca4" stroke-width="1" fill="none"/>
+               <g class="writing-ink"/>
+             </svg>
+             <div class="writing-tools">
+               <button type="button" class="writing-undo" disabled>Deshacer</button>
+               <button type="button" class="writing-clear" disabled>Borrar</button>
+             </div>
+           </div>
+         </div>
+       </div>
+       <div class="writing-strip long">
+         <div class="writing-model">
+           <span>Modelo:</span>
+           <span class="model">sa se si so su</span>
+         </div>
+         <div class="writing-pads">
+           <div class="writing-pad">
+             <label id="writing-13-trace-label">Repasa</label>
+             <svg class="writing-board" viewBox="0 0 420 112"
+                  role="img" aria-labelledby="writing-13-trace-label writing-13-trace-title">
+               <title id="writing-13-trace-title">Pauta de escritura: sa se si so su</title>
+               <path d="M 0 25 H 420 M 0 102 H 420"
+                     stroke="#d5e4d9" stroke-width="1" fill="none"/>
+               <path d="M 0 50 H 420 M 0 76 H 420"
+                     stroke="#9abca4" stroke-width="1" fill="none"/>
+               <text class="trace-guide" x="16" y="76" xml:space="preserve">sa se si so su</text>
+               <g class="writing-ink"/>
+             </svg>
+             <div class="writing-tools">
+               <button type="button" class="writing-undo" disabled>Deshacer</button>
+               <button type="button" class="writing-clear" disabled>Borrar</button>
+             </div>
+           </div>
+           <div class="writing-pad">
+             <label id="writing-13-copy-label">Copia</label>
+             <svg class="writing-board" viewBox="0 0 420 112"
+                  role="img" aria-labelledby="writing-13-copy-label writing-13-copy-title">
+               <title id="writing-13-copy-title">Pauta de escritura: sa se si so su</title>
+               <path d="M 0 25 H 420 M 0 102 H 420"
+                     stroke="#d5e4d9" stroke-width="1" fill="none"/>
+               <path d="M 0 50 H 420 M 0 76 H 420"
+                     stroke="#9abca4" stroke-width="1" fill="none"/>
+               <g class="writing-ink"/>
+             </svg>
+             <div class="writing-tools">
+               <button type="button" class="writing-undo" disabled>Deshacer</button>
+               <button type="button" class="writing-clear" disabled>Borrar</button>
+             </div>
+           </div>
+         </div>
        </div>
        <div class="writing-strip">
-        <span class="model">
-         sa se si so su
-        </span>
-        <span class="dotted">
-         sa se si so su
-        </span>
-        <span aria-label="Espacio de escritura">
-        </span>
-       </div>
-       <div class="writing-strip">
-        <span class="model">
-         sopa
-        </span>
-        <span class="dotted">
-         sopa
-        </span>
-        <span aria-label="Espacio de escritura">
-        </span>
+         <div class="writing-model">
+           <span>Modelo:</span>
+           <span class="model">sopa</span>
+         </div>
+         <div class="writing-pads">
+           <div class="writing-pad">
+             <label id="writing-14-trace-label">Repasa</label>
+             <svg class="writing-board" viewBox="0 0 245 112"
+                  role="img" aria-labelledby="writing-14-trace-label writing-14-trace-title">
+               <title id="writing-14-trace-title">Pauta de escritura: sopa</title>
+               <path d="M 0 25 H 245 M 0 102 H 245"
+                     stroke="#d5e4d9" stroke-width="1" fill="none"/>
+               <path d="M 0 50 H 245 M 0 76 H 245"
+                     stroke="#9abca4" stroke-width="1" fill="none"/>
+               <text class="trace-guide" x="16" y="76" xml:space="preserve">sopa</text>
+               <g class="writing-ink"/>
+             </svg>
+             <div class="writing-tools">
+               <button type="button" class="writing-undo" disabled>Deshacer</button>
+               <button type="button" class="writing-clear" disabled>Borrar</button>
+             </div>
+           </div>
+           <div class="writing-pad">
+             <label id="writing-14-copy-label">Copia</label>
+             <svg class="writing-board" viewBox="0 0 245 112"
+                  role="img" aria-labelledby="writing-14-copy-label writing-14-copy-title">
+               <title id="writing-14-copy-title">Pauta de escritura: sopa</title>
+               <path d="M 0 25 H 245 M 0 102 H 245"
+                     stroke="#d5e4d9" stroke-width="1" fill="none"/>
+               <path d="M 0 50 H 245 M 0 76 H 245"
+                     stroke="#9abca4" stroke-width="1" fill="none"/>
+               <g class="writing-ink"/>
+             </svg>
+             <div class="writing-tools">
+               <button type="button" class="writing-undo" disabled>Deshacer</button>
+               <button type="button" class="writing-clear" disabled>Borrar</button>
+             </div>
+           </div>
+         </div>
        </div>
       </article>
       <article class="exercise-card">
@@ -1475,44 +1967,136 @@
        </p>
       </article>
       <article class="exercise-card">
-       <span class="type-tag">
-        En el cuaderno
-       </span>
+       <span class="type-tag"> En la pantalla · cuaderno </span>
        <h3>
         Actividad 6
        </h3>
        <p>
         Copia y separa con palmadas. Dibuja lo que significan.
        </p>
+       <p class="writing-note">Repasa y copia con el dedo, el ratón o el lápiz digital. También puedes hacerlo en el cuaderno.</p>
        <div class="writing-strip">
-        <span class="model">
-         mesa
-        </span>
-        <span class="dotted">
-         mesa
-        </span>
-        <span aria-label="Espacio de escritura">
-        </span>
+         <div class="writing-model">
+           <span>Modelo:</span>
+           <span class="model">mesa</span>
+         </div>
+         <div class="writing-pads">
+           <div class="writing-pad">
+             <label id="writing-15-trace-label">Repasa</label>
+             <svg class="writing-board" viewBox="0 0 245 112"
+                  role="img" aria-labelledby="writing-15-trace-label writing-15-trace-title">
+               <title id="writing-15-trace-title">Pauta de escritura: mesa</title>
+               <path d="M 0 25 H 245 M 0 102 H 245"
+                     stroke="#d5e4d9" stroke-width="1" fill="none"/>
+               <path d="M 0 50 H 245 M 0 76 H 245"
+                     stroke="#9abca4" stroke-width="1" fill="none"/>
+               <text class="trace-guide" x="16" y="76" xml:space="preserve">mesa</text>
+               <g class="writing-ink"/>
+             </svg>
+             <div class="writing-tools">
+               <button type="button" class="writing-undo" disabled>Deshacer</button>
+               <button type="button" class="writing-clear" disabled>Borrar</button>
+             </div>
+           </div>
+           <div class="writing-pad">
+             <label id="writing-15-copy-label">Copia</label>
+             <svg class="writing-board" viewBox="0 0 245 112"
+                  role="img" aria-labelledby="writing-15-copy-label writing-15-copy-title">
+               <title id="writing-15-copy-title">Pauta de escritura: mesa</title>
+               <path d="M 0 25 H 245 M 0 102 H 245"
+                     stroke="#d5e4d9" stroke-width="1" fill="none"/>
+               <path d="M 0 50 H 245 M 0 76 H 245"
+                     stroke="#9abca4" stroke-width="1" fill="none"/>
+               <g class="writing-ink"/>
+             </svg>
+             <div class="writing-tools">
+               <button type="button" class="writing-undo" disabled>Deshacer</button>
+               <button type="button" class="writing-clear" disabled>Borrar</button>
+             </div>
+           </div>
+         </div>
        </div>
        <div class="writing-strip">
-        <span class="model">
-         sopa
-        </span>
-        <span class="dotted">
-         sopa
-        </span>
-        <span aria-label="Espacio de escritura">
-        </span>
+         <div class="writing-model">
+           <span>Modelo:</span>
+           <span class="model">sopa</span>
+         </div>
+         <div class="writing-pads">
+           <div class="writing-pad">
+             <label id="writing-16-trace-label">Repasa</label>
+             <svg class="writing-board" viewBox="0 0 245 112"
+                  role="img" aria-labelledby="writing-16-trace-label writing-16-trace-title">
+               <title id="writing-16-trace-title">Pauta de escritura: sopa</title>
+               <path d="M 0 25 H 245 M 0 102 H 245"
+                     stroke="#d5e4d9" stroke-width="1" fill="none"/>
+               <path d="M 0 50 H 245 M 0 76 H 245"
+                     stroke="#9abca4" stroke-width="1" fill="none"/>
+               <text class="trace-guide" x="16" y="76" xml:space="preserve">sopa</text>
+               <g class="writing-ink"/>
+             </svg>
+             <div class="writing-tools">
+               <button type="button" class="writing-undo" disabled>Deshacer</button>
+               <button type="button" class="writing-clear" disabled>Borrar</button>
+             </div>
+           </div>
+           <div class="writing-pad">
+             <label id="writing-16-copy-label">Copia</label>
+             <svg class="writing-board" viewBox="0 0 245 112"
+                  role="img" aria-labelledby="writing-16-copy-label writing-16-copy-title">
+               <title id="writing-16-copy-title">Pauta de escritura: sopa</title>
+               <path d="M 0 25 H 245 M 0 102 H 245"
+                     stroke="#d5e4d9" stroke-width="1" fill="none"/>
+               <path d="M 0 50 H 245 M 0 76 H 245"
+                     stroke="#9abca4" stroke-width="1" fill="none"/>
+               <g class="writing-ink"/>
+             </svg>
+             <div class="writing-tools">
+               <button type="button" class="writing-undo" disabled>Deshacer</button>
+               <button type="button" class="writing-clear" disabled>Borrar</button>
+             </div>
+           </div>
+         </div>
        </div>
        <div class="writing-strip">
-        <span class="model">
-         paloma
-        </span>
-        <span class="dotted">
-         paloma
-        </span>
-        <span aria-label="Espacio de escritura">
-        </span>
+         <div class="writing-model">
+           <span>Modelo:</span>
+           <span class="model">paloma</span>
+         </div>
+         <div class="writing-pads">
+           <div class="writing-pad">
+             <label id="writing-17-trace-label">Repasa</label>
+             <svg class="writing-board" viewBox="0 0 251 112"
+                  role="img" aria-labelledby="writing-17-trace-label writing-17-trace-title">
+               <title id="writing-17-trace-title">Pauta de escritura: paloma</title>
+               <path d="M 0 25 H 251 M 0 102 H 251"
+                     stroke="#d5e4d9" stroke-width="1" fill="none"/>
+               <path d="M 0 50 H 251 M 0 76 H 251"
+                     stroke="#9abca4" stroke-width="1" fill="none"/>
+               <text class="trace-guide" x="16" y="76" xml:space="preserve">paloma</text>
+               <g class="writing-ink"/>
+             </svg>
+             <div class="writing-tools">
+               <button type="button" class="writing-undo" disabled>Deshacer</button>
+               <button type="button" class="writing-clear" disabled>Borrar</button>
+             </div>
+           </div>
+           <div class="writing-pad">
+             <label id="writing-17-copy-label">Copia</label>
+             <svg class="writing-board" viewBox="0 0 251 112"
+                  role="img" aria-labelledby="writing-17-copy-label writing-17-copy-title">
+               <title id="writing-17-copy-title">Pauta de escritura: paloma</title>
+               <path d="M 0 25 H 251 M 0 102 H 251"
+                     stroke="#d5e4d9" stroke-width="1" fill="none"/>
+               <path d="M 0 50 H 251 M 0 76 H 251"
+                     stroke="#9abca4" stroke-width="1" fill="none"/>
+               <g class="writing-ink"/>
+             </svg>
+             <div class="writing-tools">
+               <button type="button" class="writing-undo" disabled>Deshacer</button>
+               <button type="button" class="writing-clear" disabled>Borrar</button>
+             </div>
+           </div>
+         </div>
        </div>
       </article>
      </div>
@@ -1669,34 +2253,95 @@
        </div>
       </article>
       <article class="exercise-card">
-       <span class="type-tag">
-        En el cuaderno
-       </span>
+       <span class="type-tag"> En la pantalla · cuaderno </span>
        <h3>
         Actividad 5
        </h3>
        <p>
         Copia respetando los espacios y el punto.
        </p>
-       <div class="writing-strip">
-        <span class="model">
-         Pepe lee.
-        </span>
-        <span class="dotted">
-         Pepe lee.
-        </span>
-        <span aria-label="Espacio de escritura">
-        </span>
+       <p class="writing-note">Repasa y copia con el dedo, el ratón o el lápiz digital. También puedes hacerlo en el cuaderno.</p>
+       <div class="writing-strip long">
+         <div class="writing-model">
+           <span>Modelo:</span>
+           <span class="model">Pepe lee.</span>
+         </div>
+         <div class="writing-pads">
+           <div class="writing-pad">
+             <label id="writing-18-trace-label">Repasa</label>
+             <svg class="writing-board" viewBox="0 0 265 112"
+                  role="img" aria-labelledby="writing-18-trace-label writing-18-trace-title">
+               <title id="writing-18-trace-title">Pauta de escritura: Pepe lee.</title>
+               <path d="M 0 25 H 265 M 0 102 H 265"
+                     stroke="#d5e4d9" stroke-width="1" fill="none"/>
+               <path d="M 0 50 H 265 M 0 76 H 265"
+                     stroke="#9abca4" stroke-width="1" fill="none"/>
+               <text class="trace-guide" x="16" y="76" xml:space="preserve">Pepe lee.</text>
+               <g class="writing-ink"/>
+             </svg>
+             <div class="writing-tools">
+               <button type="button" class="writing-undo" disabled>Deshacer</button>
+               <button type="button" class="writing-clear" disabled>Borrar</button>
+             </div>
+           </div>
+           <div class="writing-pad">
+             <label id="writing-18-copy-label">Copia</label>
+             <svg class="writing-board" viewBox="0 0 265 112"
+                  role="img" aria-labelledby="writing-18-copy-label writing-18-copy-title">
+               <title id="writing-18-copy-title">Pauta de escritura: Pepe lee.</title>
+               <path d="M 0 25 H 265 M 0 102 H 265"
+                     stroke="#d5e4d9" stroke-width="1" fill="none"/>
+               <path d="M 0 50 H 265 M 0 76 H 265"
+                     stroke="#9abca4" stroke-width="1" fill="none"/>
+               <g class="writing-ink"/>
+             </svg>
+             <div class="writing-tools">
+               <button type="button" class="writing-undo" disabled>Deshacer</button>
+               <button type="button" class="writing-clear" disabled>Borrar</button>
+             </div>
+           </div>
+         </div>
        </div>
-       <div class="writing-strip">
-        <span class="model">
-         Lola amasa.
-        </span>
-        <span class="dotted">
-         Lola amasa.
-        </span>
-        <span aria-label="Espacio de escritura">
-        </span>
+       <div class="writing-strip long">
+         <div class="writing-model">
+           <span>Modelo:</span>
+           <span class="model">Lola amasa.</span>
+         </div>
+         <div class="writing-pads">
+           <div class="writing-pad">
+             <label id="writing-19-trace-label">Repasa</label>
+             <svg class="writing-board" viewBox="0 0 378 112"
+                  role="img" aria-labelledby="writing-19-trace-label writing-19-trace-title">
+               <title id="writing-19-trace-title">Pauta de escritura: Lola amasa.</title>
+               <path d="M 0 25 H 378 M 0 102 H 378"
+                     stroke="#d5e4d9" stroke-width="1" fill="none"/>
+               <path d="M 0 50 H 378 M 0 76 H 378"
+                     stroke="#9abca4" stroke-width="1" fill="none"/>
+               <text class="trace-guide" x="16" y="76" xml:space="preserve">Lola amasa.</text>
+               <g class="writing-ink"/>
+             </svg>
+             <div class="writing-tools">
+               <button type="button" class="writing-undo" disabled>Deshacer</button>
+               <button type="button" class="writing-clear" disabled>Borrar</button>
+             </div>
+           </div>
+           <div class="writing-pad">
+             <label id="writing-19-copy-label">Copia</label>
+             <svg class="writing-board" viewBox="0 0 378 112"
+                  role="img" aria-labelledby="writing-19-copy-label writing-19-copy-title">
+               <title id="writing-19-copy-title">Pauta de escritura: Lola amasa.</title>
+               <path d="M 0 25 H 378 M 0 102 H 378"
+                     stroke="#d5e4d9" stroke-width="1" fill="none"/>
+               <path d="M 0 50 H 378 M 0 76 H 378"
+                     stroke="#9abca4" stroke-width="1" fill="none"/>
+               <g class="writing-ink"/>
+             </svg>
+             <div class="writing-tools">
+               <button type="button" class="writing-undo" disabled>Deshacer</button>
+               <button type="button" class="writing-clear" disabled>Borrar</button>
+             </div>
+           </div>
+         </div>
        </div>
       </article>
       <article class="exercise-card">
@@ -2429,5 +3074,80 @@
       drawTarget();
     })();
   </script>
- </body>
+ 
+    <!-- CALIGRAFÍA: trazos libres mediante ratón, dedo o lápiz digital. -->
+    <script>
+      (() => {
+        const ns = 'http://www.w3.org/2000/svg';
+        document.querySelectorAll('.writing-pad').forEach(pad => {
+          const board = pad.querySelector('.writing-board');
+          const ink = board.querySelector('.writing-ink');
+          const undo = pad.querySelector('.writing-undo');
+          const clear = pad.querySelector('.writing-clear');
+          let active = null;
+          let path = null;
+          let commands = '';
+          const refresh = () => {
+            undo.disabled = clear.disabled = !ink.childElementCount;
+          };
+          // Convertir coordenadas de pantalla en coordenadas de la pauta,
+          // incluso si cambia el tamaño de la ventana o el nivel de zoom.
+          function position(event) {
+            const matrix = board.getScreenCTM();
+            if (!matrix) return null;
+            const p = new DOMPoint(event.clientX, event.clientY).matrixTransform(matrix.inverse());
+            const v = board.viewBox.baseVal;
+            return [Math.max(0, Math.min(v.width, p.x)), Math.max(0, Math.min(v.height, p.y))];
+          }
+          board.addEventListener('pointerdown', event => {
+            if (active !== null || (event.pointerType === 'mouse' && event.button !== 0)) return;
+            const p = position(event);
+            if (!p) return;
+            event.preventDefault();
+            active = event.pointerId;
+            board.setPointerCapture(active);
+            path = document.createElementNS(ns, 'path');
+            path.setAttribute('fill', 'none');
+            path.setAttribute('stroke', '#193f80');
+            path.setAttribute('stroke-width', '3.2');
+            path.setAttribute('stroke-linecap', 'round');
+            path.setAttribute('stroke-linejoin', 'round');
+            commands = `M ${p[0]} ${p[1]} l 0.01 0`;
+            path.setAttribute('d', commands);
+            ink.append(path);
+            refresh();
+          });
+          board.addEventListener('pointermove', event => {
+            if (event.pointerId !== active || !path) return;
+            event.preventDefault();
+            const samples = event.getCoalescedEvents?.() || [];
+            for (const sample of samples.length ? samples : [event]) {
+              const p = position(sample);
+              if (p) commands += ` L ${p[0]} ${p[1]}`;
+            }
+            path.setAttribute('d', commands);
+          });
+          function finish(event) {
+            if (event.pointerId !== active) return;
+            active = null;
+            path = null;
+            if (board.hasPointerCapture(event.pointerId)) board.releasePointerCapture(event.pointerId);
+          }
+          ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(type => {
+            board.addEventListener(type, finish);
+          });
+          undo.addEventListener('click', () => {
+            if (active === null) ink.lastElementChild?.remove();
+            refresh();
+          });
+          clear.addEventListener('click', () => {
+            if (active === null) ink.replaceChildren();
+            refresh();
+          });
+          refresh();
+        });
+      })();
+    </script>
+
+  </body>
 </html>
