@@ -1,0 +1,1531 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Cartilla de lectura de 1.º de Primaria. Ocho bloques de lectura progresiva coordinados con las SdA de Lengua.">
+  <title>Mi cartilla de lectura | Lengua 1.º | CEIP Joaquín Tena Artigas</title>
+  <link rel="icon" href="/img/logo-centro.png" type="image/png">
+  <link rel="stylesheet" href="/css/base.css">
+  <style>
+/* Tipografía escolar del repositorio. Se contemplan ambas extensiones. */
+@font-face {font-family: Escolar; src: url('/fonts/Escolar_G.TTF') format('truetype'), url('/fonts/Escolar_G.ttf') format('truetype'); font-weight:400; font-display:swap;}
+@font-face {font-family: Escolar; src: url('/fonts/Escolar_N.TTF') format('truetype'), url('/fonts/Escolar_N.ttf') format('truetype'); font-weight:700; font-display:swap;}
+/* Cartilla: estilos acotados al contenido principal. */
+.cartilla-page {background:#f3f7f4;color:#23332d;}
+.cartilla-shell {width:min(94%,1150px);margin:auto;padding:1.5rem 0 3rem;--reading:2.5rem;}
+.cartilla-shell, .cartilla-shell :is(h1,h2,h3,h4,p,a,button,summary,label,span,li) {font-family:Escolar,'Comic Sans MS',cursive !important;}
+.cartilla-shell {font-size:1.4rem;line-height:1.6;}
+.cartilla-shell * {box-sizing:border-box;}
+.cartilla-shell h1,.cartilla-shell h2,.cartilla-shell h3,.cartilla-shell h4 {line-height:1.3;margin:0 0 .6rem;}
+.cartilla-shell p {margin:.5rem 0;}
+.cartilla-shell a {color:#075d34;}
+.cartilla-shell :focus-visible {outline:3px solid #ad6b12;outline-offset:3px;}
+.cartilla-hero {background:linear-gradient(130deg,#005b31,#007d42);color:white;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:1rem;border-radius:22px;padding:clamp(1.2rem,4vw,2.4rem);}
+.cartilla-hero h1 {font-size:clamp(2.3rem,5vw,3.8rem);color:white;}
+.cartilla-hero img {width:min(19rem,28vw);max-height:240px;object-fit:contain;}
+.hero-label {font-size:1.2rem;}
+.hero-sample {font-size:2.2rem;}
+.panel,.reading-block {background:#fff;border:1px solid #d5e4d9;border-radius:18px;padding:clamp(.85rem,3vw,1.5rem);margin:1.2rem 0;box-shadow:0 3px 12px #194d2b0b;}
+.cartilla-shell h2,.cartilla-shell h3 {color:#006b36;}
+.instructions {background:#edf7ef;}
+.controls {display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:.7rem;}
+.cartilla-shell button {font-size:1.2rem;line-height:1.35;min-height:44px;border:1px solid #7da68b;border-radius:10px;padding:.45rem .8rem;background:#fff;color:#245c3b;cursor:pointer;}
+.cartilla-shell button:hover {background:#edf7ef;}
+.cartilla-shell button[aria-pressed=true],.cartilla-shell .done-btn[aria-pressed=true] {background:#006b36;color:#fff;border-color:#006b36;}
+.cartilla-shell .quiet-btn {background:transparent;}
+.index-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:.75rem;}
+.index-card {display:grid;grid-template-columns:2.8rem minmax(0,1fr);gap:.65rem;align-items:start;border:1px solid #d5e4d9;border-radius:12px;padding:.9rem;background:#f8fbf8;text-decoration:none!important;min-width:0;}
+.index-card:hover {background:#edf7ef;}
+.block-num {display:inline-flex;align-items:center;justify-content:center;min-width:2.5rem;height:2.5rem;background:#00763c;color:#fff;border-radius:10px;font-weight:700;}
+.index-title {font-weight:700;display:block;font-size:1.4rem;line-height:1.3;}
+.index-focus,.index-count {display:block;font-size:1.12rem;line-height:1.4;margin-top:.2rem;overflow-wrap:anywhere;}
+.index-count {color:#506559;}
+.reading-block {scroll-margin-top:1rem;}
+.reading-block>summary {list-style:none;display:flex;align-items:center;gap:.75rem;cursor:pointer;color:#006b36;font-size:clamp(1.55rem,4vw,2.1rem);font-weight:700;line-height:1.3;}
+.reading-block>summary::-webkit-details-marker {display:none;}
+.reading-block>summary::after {content:'+';margin-left:auto;font-family:Arial,sans-serif;font-size:1.6rem;flex-shrink:0;}
+.reading-block[open]>summary::after {content:'−';}
+.block-meta {margin:.8rem 0 1rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem;}
+.block-focus {font-size:1.5rem;color:#245c3b;}
+.block-meta a {font-size:1.15rem;}
+.practice {border:1px solid #d7e5db;border-radius:14px;padding:clamp(.8rem,3vw,1.4rem);margin:1rem 0;background:#fff;min-width:0;scroll-margin-top:1rem;}
+.practice-head {display:flex;align-items:start;gap:.7rem;justify-content:space-between;flex-wrap:wrap;}
+.practice-head h3 {font-size:clamp(1.6rem,3vw,2rem);}
+.practice-no {font-size:1.1rem;color:#496253;display:block;}
+.reading-set {background:#f2f8f3;border:1px solid #cfe2d3;border-radius:12px;padding:.55rem .8rem;margin:.75rem 0;}
+.reading-row {display:flex;flex-wrap:wrap;column-gap:clamp(.7rem,3vw,1.8rem);row-gap:.2rem;align-items:center;justify-content:center;text-align:center;padding:.3rem 0;font-size:var(--reading);line-height:1.65;color:#23332d;}
+.reading-row+.reading-row {border-top:1px solid #dbe8dd;}
+.reading-row span {white-space:nowrap;max-width:100%;}
+.reading-text {border-left:5px solid #00763c;background:#f8fbf8;border-radius:8px;padding:.7rem clamp(.7rem,3vw,1.3rem);margin:1rem 0;}
+.reading-text p {font-size:var(--reading);line-height:1.7;margin:.4rem 0;overflow-wrap:break-word;}
+.reading-label {font-size:1.2rem;font-weight:700;color:#245c3b;}
+.picture-row {display:flex;flex-wrap:wrap;gap:.65rem;align-items:center;justify-content:center;margin:.7rem 0;}
+.picture-choice {min-width:85px;min-height:75px!important;display:flex;align-items:center;justify-content:center;}
+.cartilla-shell .picture {font-family:'Noto Color Emoji','Apple Color Emoji','Segoe UI Emoji',sans-serif!important;font-size:clamp(2.4rem,7vw,3.4rem);line-height:1.2;}
+.picture-choice.correct {border:3px solid #19713b;background:#e1f4e4;}
+.picture-choice.wrong {border:3px solid #b45b49;background:#fff1ed;}
+.quiz {margin:1rem 0;padding:.8rem;background:#fff;border:1px solid #d5e4d9;border-radius:10px;text-align:center;}
+.quiz-prompt {font-size:var(--reading);line-height:1.6;display:block;}
+.feedback {min-height:1.6em;font-size:1.25rem;font-weight:700;color:#245c3b;}
+.progress-track {height:10px;background:#dce8df;border-radius:12px;overflow:hidden;margin:.6rem 0;}
+.progress-fill {height:100%;background:#00763c;width:0%;transition:width .15s;}
+.progress-caption {font-size:1.15rem;color:#496253;}
+.block-end {display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.7rem;border-top:1px solid #d5e4d9;padding-top:.7rem;}
+.cartilla-shell .breadcrumbs {font-size:1.08rem;}
+@media(max-width:600px){.cartilla-shell{width:95%;}.cartilla-hero{grid-template-columns:1fr;}.cartilla-hero img{width:110px;justify-self:center;}.reading-row{column-gap:.8rem;font-size:min(var(--reading),2.65rem);}.reading-text p,.quiz-prompt{font-size:min(var(--reading),2.65rem);}.practice{padding:.75rem;}.block-num{min-width:2.2rem;height:2.2rem;}}
+</style>
+</head>
+<body>
+  <!-- Cabecera y navegación del centro -->
+  <a class="skip-link" href="#contenido-principal">
+      Ir al contenido principal
+    </a>
+<header class="site-banner">
+<a aria-label="Ir a la página de inicio" href="/">
+<img alt="CEIP Joaquín Tena Artigas - Alcolea, Córdoba" class="banner-image" src="/img/banner-principal.png"/>
+</a>
+</header>
+<div class="navigation-wrapper">
+<div class="navigation-container">
+<a aria-label="Ir a la página de inicio" class="navigation-logo" href="/">
+<img alt="" src="/img/logo-centro.png"/>
+</a>
+<button aria-controls="main-navigation" aria-expanded="false" aria-label="Abrir menú de navegación" class="menu-toggle" type="button">
+<span>
+</span>
+<span>
+</span>
+<span>
+</span>
+</button>
+<nav aria-label="Navegación principal" class="main-navigation" id="main-navigation">
+<ul>
+<li class="nav-green">
+<a href="/">
+                Inicio
+              </a>
+</li>
+<li class="nav-yellow">
+<a href="/familias/">
+                Familias
+              </a>
+</li>
+<li class="nav-blue">
+<a aria-current="page" href="/recursos/">
+                Recursos educativos
+              </a>
+</li>
+<li class="nav-red">
+<a href="https://profesorado.ceipjta.com/" rel="noopener noreferrer" target="_blank">
+<span aria-hidden="true">
+                  🔒
+                </span>
+                Área privada Profesorado
+              </a>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+  <main class="cartilla-page" id="contenido-principal">
+    <div class="cartilla-shell">
+      <nav aria-label="Migas de pan" class="breadcrumbs">
+<ol>
+<li>
+<a href="/">
+                Inicio
+              </a>
+</li>
+<li>
+<a href="/recursos/">
+                Recursos educativos
+              </a>
+</li>
+<li>
+<a href="/recursos/primero/">
+                1.º de Primaria
+              </a>
+</li>
+<li>
+<a href="/recursos/primero/lengua1/">
+                Lengua
+              </a>
+</li>
+<li aria-current="page">Mi cartilla de lectura</li>
+</ol>
+</nav>
+      <!-- Portada -->
+      <section class="cartilla-hero" aria-labelledby="cartilla-title">
+        <div>
+          <span class="hero-label">Lengua · 1.º de Primaria</span>
+          <h1 id="cartilla-title">Mi cartilla de lectura</h1>
+          <p>Aprendemos a leer paso a paso.</p>
+          <p class="hero-sample">a e i o u · ma me mi mo mu</p>
+        </div>
+        <img src="/img/tomatito/lengua.png" alt="Tomatito" onerror="this.hidden=true">
+      </section>
+      <!-- Orientaciones y opciones de lectura -->
+      <section class="panel instructions" aria-labelledby="help-title">
+        <h2 id="help-title">¡Vamos a leer!</h2>
+        <p>Elige tu bloque. Lee en voz alta, despacio y sin prisa. Repite las palabras hasta que puedas leerlas seguidas. Si lo necesitas, pide ayuda.</p>
+        <p>Cuando hayas practicado una página, márcala. Puedes leerla otra vez siempre que quieras.</p>
+        <div class="controls" role="group" aria-label="Tamaño de letra de lectura">
+          <span>Tamaño de letra:</span>
+          <button type="button" class="size-btn" data-size="2" aria-pressed="false">Normal</button>
+          <button type="button" class="size-btn" data-size="2.5" aria-pressed="true">Grande</button>
+          <button type="button" class="size-btn" data-size="3.2" aria-pressed="false">Muy grande</button>
+        </div>
+      </section>
+      <!-- Índice y progreso personal -->
+      <nav class="panel" aria-labelledby="index-title" id="indice">
+        <h2 id="index-title">Mis bloques de lectura</h2>
+        <div class="index-grid">
+          <a class="index-card" href="#bloque-1">
+            <span class="block-num">1</span>
+            <span><span class="index-title">Las cinco vocales</span><span class="index-focus">a · e · i · o · u</span><span class="index-count" data-count="1">0 de 4 prácticas</span></span>
+          </a>
+          <a class="index-card" href="#bloque-2">
+            <span class="block-num">2</span>
+            <span><span class="index-title">Mis primeras palabras</span><span class="index-focus">m · l · p · s</span><span class="index-count" data-count="2">0 de 5 prácticas</span></span>
+          </a>
+          <a class="index-card" href="#bloque-3">
+            <span class="block-num">3</span>
+            <span><span class="index-title">Más letras y sílabas inversas</span><span class="index-focus">t · n · d · f · al · es · en</span><span class="index-count" data-count="3">0 de 5 prácticas</span></span>
+          </a>
+          <a class="index-card" href="#bloque-4">
+            <span class="block-num">4</span>
+            <span><span class="index-title">La r, la b y la v</span><span class="index-focus">r · rr · b · v · sílabas mixtas</span><span class="index-count" data-count="4">0 de 5 prácticas</span></span>
+          </a>
+          <a class="index-card" href="#bloque-5">
+            <span class="block-num">5</span>
+            <span><span class="index-title">La c, la qu y la z</span><span class="index-focus">ca · co · cu · que · qui · za · zo · zu · ce · ci</span><span class="index-count" data-count="5">0 de 5 prácticas</span></span>
+          </a>
+          <a class="index-card" href="#bloque-6">
+            <span class="block-num">6</span>
+            <span><span class="index-title">Sonidos y palabras con g, j y h</span><span class="index-focus">ga · go · gu · gue · gui · güe · güi · ge · gi · j · h</span><span class="index-count" data-count="6">0 de 6 prácticas</span></span>
+          </a>
+          <a class="index-card" href="#bloque-7">
+            <span class="block-num">7</span>
+            <span><span class="index-title">Completamos el abecedario</span><span class="index-focus">ñ · ch · ll · y · x · k · w</span><span class="index-count" data-count="7">0 de 5 prácticas</span></span>
+          </a>
+          <a class="index-card" href="#bloque-8">
+            <span class="block-num">8</span>
+            <span><span class="index-title">Leo grupos consonánticos y textos</span><span class="index-focus">pl · bl · cl · gl · fl · pr · br · tr · dr · cr · gr · fr</span><span class="index-count" data-count="8">0 de 6 prácticas</span></span>
+          </a>
+        </div>
+        <div class="progress-track" role="progressbar" aria-label="Prácticas realizadas" aria-valuemin="0" aria-valuemax="41" aria-valuenow="0"><div class="progress-fill"></div></div>
+        <p class="progress-caption" id="total-progress" aria-live="polite">0 de 41 prácticas realizadas.</p>
+        <button type="button" class="quiet-btn" id="reset-progress">Borrar mis marcas</button>
+        <p class="progress-caption" id="storage-note">Las marcas se guardan en este navegador. No son una nota.</p>
+      </nav>
+      <!-- BLOQUE 1: LNL1.1 -->
+      <details class="reading-block" id="bloque-1" open>
+        <summary><span class="block-num">1</span><span>Las cinco vocales</span></summary>
+        <div class="block-meta"><span class="block-focus">a · e · i · o · u</span><a href="/recursos/primero/lengua1/letras-sonidos/">LNL1.1</a></div>
+        <article class="practice" id="practica-1-1" data-practice="1-1">
+          <div class="practice-head"><div><span class="practice-no">Práctica 1.1</span><h3>Las vocales a y e</h3></div><button type="button" class="done-btn" aria-pressed="false">He practicado</button></div>
+          <p class="reading-label">Lee en voz alta.</p>
+          <div class="reading-set">
+            <div class="reading-row"><span>a</span> <span>e</span> <span>a</span> <span>e</span></div>
+            <div class="reading-row"><span>e</span> <span>a</span> <span>a</span> <span>e</span></div>
+          </div>
+          <div class="reading-set">
+            <div class="reading-row"><span>A</span> <span>E</span> <span>A</span> <span>E</span></div>
+            <div class="reading-row"><span>E</span> <span>A</span> <span>E</span> <span>A</span></div>
+          </div>
+          <div class="quiz" role="group" aria-label="Vocal inicial">
+            <p class="reading-label">Di el nombre de los dibujos. Pulsa el que empieza por:</p>
+            <span class="quiz-prompt">a</span>
+            <div class="picture-row">
+              <button type="button" class="picture-choice" data-correct="false" aria-label="estrella"><span class="picture" aria-hidden="true">⭐</span></button>
+              <button type="button" class="picture-choice" data-correct="true" aria-label="abeja"><span class="picture" aria-hidden="true">🐝</span></button>
+            </div>
+            <div class="feedback" role="status" aria-live="polite"></div>
+          </div>
+        </article>
+        <article class="practice" id="practica-1-2" data-practice="1-2">
+          <div class="practice-head"><div><span class="practice-no">Práctica 1.2</span><h3>Las vocales i, o y u</h3></div><button type="button" class="done-btn" aria-pressed="false">He practicado</button></div>
+          <p class="reading-label">Lee en voz alta.</p>
+          <div class="reading-set">
+            <div class="reading-row"><span>i</span> <span>o</span> <span>u</span> <span>i</span></div>
+            <div class="reading-row"><span>u</span> <span>i</span> <span>o</span> <span>u</span></div>
+          </div>
+          <div class="reading-set">
+            <div class="reading-row"><span>I</span> <span>O</span> <span>U</span> <span>I</span></div>
+            <div class="reading-row"><span>O</span> <span>U</span> <span>I</span> <span>O</span></div>
+          </div>
+          <div class="quiz" role="group" aria-label="Vocal inicial">
+            <p class="reading-label">Di el nombre de los dibujos. Pulsa el que empieza por:</p>
+            <span class="quiz-prompt">u</span>
+            <div class="picture-row">
+              <button type="button" class="picture-choice" data-correct="false" aria-label="isla"><span class="picture" aria-hidden="true">🏝️</span></button>
+              <button type="button" class="picture-choice" data-correct="true" aria-label="uvas"><span class="picture" aria-hidden="true">🍇</span></button>
+              <button type="button" class="picture-choice" data-correct="false" aria-label="oso"><span class="picture" aria-hidden="true">🐻</span></button>
+            </div>
+            <div class="feedback" role="status" aria-live="polite"></div>
+          </div>
+        </article>
+        <article class="practice" id="practica-1-3" data-practice="1-3">
+          <div class="practice-head"><div><span class="practice-no">Práctica 1.3</span><h3>Leo las cinco vocales</h3></div><button type="button" class="done-btn" aria-pressed="false">He practicado</button></div>
+          <p class="reading-label">Lee en voz alta.</p>
+          <div class="reading-set">
+            <div class="reading-row"><span>a</span> <span>e</span> <span>i</span> <span>o</span> <span>u</span></div>
+            <div class="reading-row"><span>u</span> <span>o</span> <span>i</span> <span>e</span> <span>a</span></div>
+          </div>
+          <div class="reading-set">
+            <div class="reading-row"><span>e</span> <span>i</span> <span>a</span> <span>u</span> <span>o</span></div>
+            <div class="reading-row"><span>o</span> <span>a</span> <span>u</span> <span>e</span> <span>i</span></div>
+          </div>
+          <div class="reading-set">
+            <div class="reading-row"><span>A</span> <span>e</span> <span>I</span> <span>o</span> <span>U</span></div>
+            <div class="reading-row"><span>a</span> <span>E</span> <span>i</span> <span>O</span> <span>u</span></div>
+          </div>
+          <div class="quiz" role="group" aria-label="Vocal inicial">
+            <p class="reading-label">Di el nombre de los dibujos. Pulsa el que empieza por:</p>
+            <span class="quiz-prompt">e</span>
+            <div class="picture-row">
+              <button type="button" class="picture-choice" data-correct="false" aria-label="avión"><span class="picture" aria-hidden="true">✈️</span></button>
+              <button type="button" class="picture-choice" data-correct="true" aria-label="elefante"><span class="picture" aria-hidden="true">🐘</span></button>
+              <button type="button" class="picture-choice" data-correct="false" aria-label="uvas"><span class="picture" aria-hidden="true">🍇</span></button>
+            </div>
+            <div class="feedback" role="status" aria-live="polite"></div>
+          </div>
+        </article>
+        <article class="practice" id="practica-1-4" data-practice="1-4">
+          <div class="practice-head"><div><span class="practice-no">Práctica 1.4</span><h3>El juego de las voces</h3></div><button type="button" class="done-btn" aria-pressed="false">He practicado</button></div>
+          <p class="reading-label">Lee en voz alta.</p>
+          <div class="reading-set">
+            <div class="reading-row"><span>¡A!</span> <span>¡E!</span> <span>¡I!</span></div>
+            <div class="reading-row"><span>¡O!</span> <span>¡U!</span> <span>¡A!</span></div>
+          </div>
+          <div class="reading-set">
+            <div class="reading-row"><span>a</span> <span>a</span> <span>e</span> <span>e</span></div>
+            <div class="reading-row"><span>i</span> <span>i</span> <span>o</span> <span>o</span> <span>u</span> <span>u</span></div>
+          </div>
+          <div class="reading-text"><span class="reading-label">Lee las voces.</span>
+            <p><span class="picture" aria-hidden="true">😮</span> ¡A! ¡A!</p>
+            <p><span class="picture" aria-hidden="true">🐻</span> ¡O! ¡O!</p>
+            <p><span class="picture" aria-hidden="true">🚂</span> ¡U! ¡U!</p>
+          </div>
+          <div class="quiz" role="group" aria-label="Vocal inicial">
+            <p class="reading-label">Di el nombre de los dibujos. Pulsa el que empieza por:</p>
+            <span class="quiz-prompt">o</span>
+            <div class="picture-row">
+              <button type="button" class="picture-choice" data-correct="true" aria-label="ojo"><span class="picture" aria-hidden="true">👁️</span></button>
+              <button type="button" class="picture-choice" data-correct="false" aria-label="abeja"><span class="picture" aria-hidden="true">🐝</span></button>
+              <button type="button" class="picture-choice" data-correct="false" aria-label="uvas"><span class="picture" aria-hidden="true">🍇</span></button>
+            </div>
+            <div class="feedback" role="status" aria-live="polite"></div>
+          </div>
+        </article>
+        <div class="block-end"><span class="progress-caption" data-count="1">0 de 4 prácticas</span><a href="#bloque-2">Bloque 2</a></div>
+      </details>
+      <!-- BLOQUE 2: LNL1.2 -->
+      <details class="reading-block" id="bloque-2">
+        <summary><span class="block-num">2</span><span>Mis primeras palabras</span></summary>
+        <div class="block-meta"><span class="block-focus">m · l · p · s</span><a href="/recursos/primero/lengua1/primeras-palabras/">LNL1.2</a></div>
+        <article class="practice" id="practica-2-1" data-practice="2-1">
+          <div class="practice-head"><div><span class="practice-no">Práctica 2.1</span><h3>La m</h3></div><button type="button" class="done-btn" aria-pressed="false">He practicado</button></div>
+          <p class="reading-label">Lee en voz alta.</p>
+          <div class="reading-set">
+            <div class="reading-row"><span>ma</span> <span>me</span> <span>mi</span> <span>mo</span> <span>mu</span></div>
+            <div class="reading-row"><span>mu</span> <span>mo</span> <span>mi</span> <span>me</span> <span>ma</span></div>
+          </div>
+          <div class="reading-set">
+            <div class="reading-row"><span>ma-má</span> <span>mi-mo</span> <span>mi-ma</span></div>
+            <div class="reading-row"><span>mimo</span> <span>mamá</span> <span>mima</span></div>
+          </div>
+          <div class="reading-text"><span class="reading-label">Lee las frases.</span>
+            <p>Mi mamá me mima.</p>
+            <p>Mamá me mima.</p>
+          </div>
+          <div class="quiz" role="group" aria-label="Lectura y dibujo">
+            <p class="reading-label">Lee y elige el dibujo.</p>
+            <span class="quiz-prompt">mamá</span>
+            <div class="picture-row">
+              <button type="button" class="picture-choice" data-correct="false" aria-label="oso"><span class="picture" aria-hidden="true">🐻</span></button>
+              <button type="button" class="picture-choice" data-correct="true" aria-label="mamá"><span class="picture" aria-hidden="true">👩</span></button>
+            </div>
+            <div class="feedback" role="status" aria-live="polite"></div>
+          </div>
+        </article>
+        <article class="practice" id="practica-2-2" data-practice="2-2">
+          <div class="practice-head"><div><span class="practice-no">Práctica 2.2</span><h3>La l</h3></div><button type="button" class="done-btn" aria-pressed="false">He practicado</button></div>
+          <p class="reading-label">Lee en voz alta.</p>
+          <div class="reading-set">
+            <div class="reading-row"><span>la</span> <span>le</span> <span>li</span> <span>lo</span> <span>lu</span></div>
+            <div class="reading-row"><span>lu</span> <span>li</span> <span>la</span> <span>lo</span> <span>le</span></div>
+          </div>
+          <div class="reading-set">
+            <div class="reading-row"><span>li-ma</span> <span>lo-ma</span> <span>lu-la</span></div>
+            <div class="reading-row"><span>lima</span> <span>loma</span> <span>Lola</span></div>
+          </div>
+          <div class="reading-text"><span class="reading-label">Lee las frases.</span>
+            <p>Lola lee.</p>
+            <p>Lola mima a Lili.</p>
+          </div>
+          <div class="quiz" role="group" aria-label="Lectura y dibujo">
+            <p class="reading-label">Lee y elige el dibujo.</p>
+            <span class="quiz-prompt">Lola lee.</span>
+            <div class="picture-row">
+              <button type="button" class="picture-choice" data-correct="true" aria-label="niña que lee"><span class="picture" aria-hidden="true">👧 📖</span></button>
+              <button type="button" class="picture-choice" data-correct="false" aria-label="niña con pelota"><span class="picture" aria-hidden="true">👧 ⚽</span></button>
+            </div>
+            <div class="feedback" role="status" aria-live="polite"></div>
+          </div>
+        </article>
+        <article class="practice" id="practica-2-3" data-practice="2-3">
+          <div class="practice-head"><div><span class="practice-no">Práctica 2.3</span><h3>La p</h3></div><button type="button" class="done-btn" aria-pressed="false">He practicado</button></div>
+          <p class="reading-label">Lee en voz alta.</p>
+          <div class="reading-set">
+            <div class="reading-row"><span>pa</span> <span>pe</span> <span>pi</span> <span>po</span> <span>pu</span></div>
+            <div class="reading-row"><span>pi</span> <span>pu</span> <span>pa</span> <span>po</span> <span>pe</span></div>
+          </div>
+          <div class="reading-set">
+            <div class="reading-row"><span>pa-la</span> <span>pi-la</span> <span>pa-lo</span></div>
+            <div class="reading-row"><span>pala</span> <span>pila</span> <span>palo</span></div>
+          </div>
+          <div class="reading-set">
+            <div class="reading-row"><span>pu-ma</span> <span>pa-pá</span> <span>pe-lo</span></div>
+            <div class="reading-row"><span>puma</span> <span>papá</span> <span>pelo</span></div>
+          </div>
+          <div class="reading-text"><span class="reading-label">Lee las frases.</span>
+            <p>Pepe pela la papa.</p>
+            <p>Papá pule la pala.</p>
+          </div>
+          <div class="quiz" role="group" aria-label="Lectura y dibujo">
+            <p class="reading-label">Lee y elige el dibujo.</p>
+            <span class="quiz-prompt">pila</span>
+            <div class="picture-row">
+              <button type="button" class="picture-choice" data-correct="false" aria-label="cubo"><span class="picture" aria-hidden="true">🪣</span></button>
+              <button type="button" class="picture-choice" data-correct="true" aria-label="pila"><span class="picture" aria-hidden="true">🔋</span></button>
+            </div>
+            <div class="feedback" role="status" aria-live="polite"></div>
+          </div>
+        </article>
+        <article class="practice" id="practica-2-4" data-practice="2-4">
+          <div class="practice-head"><div><span class="practice-no">Práctica 2.4</span><h3>La s</h3></div><button type="button" class="done-btn" aria-pressed="false">He practicado</button></div>
+          <p class="reading-label">Lee en voz alta.</p>
+          <div class="reading-set">
+            <div class="reading-row"><span>sa</span> <span>se</span> <span>si</span> <span>so</span> <span>su</span></div>
+            <div class="reading-row"><span>su</span> <span>so</span> <span>si</span> <span>sa</span> <span>se</span></div>
+          </div>
+          <div class="reading-set">
+            <div class="reading-row"><span>so-pa</span> <span>me-sa</span> <span>sa-la</span></div>
+            <div class="reading-row"><span>sopa</span> <span>mesa</span> <span>sala</span></div>
+          </div>
+          <div class="reading-set">
+            <div class="reading-row"><span>pa-so</span> <span>pe-so</span> <span>su-ma</span></div>
+            <div class="reading-row"><span>paso</span> <span>peso</span> <span>suma</span></div>
+          </div>
+          <div class="reading-text"><span class="reading-label">Lee las frases.</span>
+            <p>Susi amasa la masa.</p>
+            <p>Pepe se asoma.</p>
+          </div>
+          <div class="quiz" role="group" aria-label="Lectura y dibujo">
+            <p class="reading-label">Lee y elige el dibujo.</p>
+            <span class="quiz-prompt">sopa</span>
+            <div class="picture-row">
+              <button type="button" class="picture-choice" data-correct="true" aria-label="sopa"><span class="picture" aria-hidden="true">🍲</span></button>
+              <button type="button" class="picture-choice" data-correct="false" aria-label="pera"><span class="picture" aria-hidden="true">🍐</span></button>
+            </div>
+            <div class="feedback" role="status" aria-live="polite"></div>
+          </div>
+        </article>
+        <article class="practice" id="practica-2-5" data-practice="2-5">
+          <div class="practice-head"><div><span class="practice-no">Práctica 2.5</span><h3>Leo un poco más</h3></div><button type="button" class="done-btn" aria-pressed="false">He practicado</button></div>
+          <p class="reading-label">Lee en voz alta.</p>
+          <div class="reading-set">
+            <div class="reading-row"><span>ma</span> <span>la</span> <span>pa</span> <span>sa</span></div>
+            <div class="reading-row"><span>me</span> <span>le</span> <span>pe</span> <span>se</span></div>
+          </div>
+          <div class="reading-set">
+            <div class="reading-row"><span>mapa</span> <span>lupa</span> <span>masa</span></div>
+            <div class="reading-row"><span>pipa</span> <span>mula</span> <span>pelo</span></div>
+          </div>
+          <div class="reading-text"><span class="reading-label">Lee el pequeño texto.</span>
+            <p>Lola usa la lupa.</p>
+            <p>Pepe usa el mapa.</p>
+            <p>Lola lee el mapa.</p>
+          </div>
+          <div class="quiz" role="group" aria-label="Lectura y dibujo">
+            <p class="reading-label">Lee y elige el dibujo.</p>
+            <span class="quiz-prompt">lupa</span>
+            <div class="picture-row">
+              <button type="button" class="picture-choice" data-correct="true" aria-label="lupa"><span class="picture" aria-hidden="true">🔍</span></button>
+              <button type="button" class="picture-choice" data-correct="false" aria-label="mapa"><span class="picture" aria-hidden="true">🗺️</span></button>
+            </div>
+            <div class="feedback" role="status" aria-live="polite"></div>
+          </div>
+        </article>
+        <div class="block-end"><span class="progress-caption" data-count="2">0 de 5 prácticas</span><a href="#bloque-3">Bloque 3</a></div>
+      </details>
+      <!-- BLOQUE 3: LNL1.3 -->
+      <details class="reading-block" id="bloque-3">
+        <summary><span class="block-num">3</span><span>Más letras y sílabas inversas</span></summary>
+        <div class="block-meta"><span class="block-focus">t · n · d · f · al · es · en</span><a href="/recursos/primero/lengua1/lectura-escritura-entorno/">LNL1.3</a></div>
+        <article class="practice" id="practica-3-1" data-practice="3-1">
+          <div class="practice-head"><div><span class="practice-no">Práctica 3.1</span><h3>La t</h3></div><button type="button" class="done-btn" aria-pressed="false">He practicado</button></div>
+          <p class="reading-label">Lee en voz alta.</p>
+          <div class="reading-set">
+            <div class="reading-row"><span>ta</span> <span>te</span> <span>ti</span> <span>to</span> <span>tu</span></div>
+            <div class="reading-row"><span>tu</span> <span>ti</span> <span>to</span> <span>ta</span> <span>te</span></div>
+          </div>
+          <div class="reading-set">
+            <div class="reading-row"><span>pa-to</span> <span>to-ma-te</span> <span>ma-le-ta</span></div>
+            <div class="reading-row"><span>pato</span> <span>tomate</span> <span>maleta</span></div>
+          </div>
+          <div class="reading-set">
+            <div class="reading-row"><span>tela</span> <span>tapa</span> <span>Tito</span></div>
+            <div class="reading-row"><span>pelota</span> <span>patata</span> <span>lata</span></div>
+          </div>
+          <div class="reading-text"><span class="reading-label">Lee las frases.</span>
+            <p>Tito toma la pelota.</p>
+            <p>La pelota salta.</p>
+          </div>
+          <div class="quiz" role="group" aria-label="Lectura y dibujo">
+            <p class="reading-label">Lee y elige el dibujo.</p>
+            <span class="quiz-prompt">tomate</span>
+            <div class="picture-row">
+              <button type="button" class="picture-choice" data-correct="false" aria-label="patata"><span class="picture" aria-hidden="true">🥔</span></button>
+              <button type="button" class="picture-choice" data-correct="true" aria-label="tomate"><span class="picture" aria-hidden="true">🍅</span></button>
+            </div>
+            <div class="feedback" role="status" aria-live="polite"></div>
+          </div>
+        </article>
+        <article class="practice" id="practica-3-2" data-practice="3-2">
+          <div class="practice-head"><div><span class="practice-no">Práctica 3.2</span><h3>La n</h3></div><button type="button" class="done-btn" aria-pressed="false">He practicado</button></div>
+          <p class="reading-label">Lee en voz alta.</p>
+          <div class="reading-set">
+            <div class="reading-row"><span>na</span> <span>ne</span> <span>ni</span> <span>no</span> <span>nu</span></div>
+            <div class="reading-row"><span>nu</span> <span>no</span> <span>ni</span> <span>ne</span> <span>na</span></div>
+          </div>
+          <div class="reading-set">
+            <div class="reading-row"><span>na-ta</span> <span>mo-no</span> <span>lu-na</span></div>
+            <div class="reading-row"><span>nata</span> <span>mono</span> <span>luna</span></div>
+          </div>
+          <div class="reading-set">
+            <div class="reading-row"><span>mano</span> <span>piano</span> <span>molino</span></div>
+            <div class="reading-row"><span>nana</span> <span>pena</span> <span>Nina</span></div>
+          </div>
+          <div class="reading-text"><span class="reading-label">Lee las frases.</span>
+            <p>Nina toma una pelota.</p>
+            <p>Ana toma la pelota.</p>
+          </div>
+          <div class="quiz" role="group" aria-label="Lectura y dibujo">
+            <p class="reading-label">Lee y elige el dibujo.</p>
+            <span class="quiz-prompt">luna</span>
+            <div class="picture-row">
+              <button type="button" class="picture-choice" data-correct="false" aria-label="sol"><span class="picture" aria-hidden="true">☀️</span></button>
+              <button type="button" class="picture-choice" data-correct="true" aria-label="luna"><span class="picture" aria-hidden="true">🌙</span></button>
+            </div>
+            <div class="feedback" role="status" aria-live="polite"></div>
+          </div>
+        </article>
+        <article class="practice" id="practica-3-3" data-practice="3-3">
+          <div class="practice-head"><div><span class="practice-no">Práctica 3.3</span><h3>La d</h3></div><button type="button" class="done-btn" aria-pressed="false">He practicado</button></div>
+          <p class="reading-label">Lee en voz alta.</p>
+          <div class="reading-set">
+            <div class="reading-row"><span>da</span> <span>de</span> <span>di</span> <span>do</span> <span>du</span></div>
+            <div class="reading-row"><span>du</span> <span>di</span> <span>da</span> <span>do</span> <span>de</span></div>
+          </div>
+          <div class="reading-set">
+            <div class="reading-row"><span>de-do</span> <span>da-do</span> <span>la-do</span></div>
+            <div class="reading-row"><span>dedo</span> <span>dado</span> <span>lado</span></div>
+          </div>
+          <div class="reading-set">
+            <div class="reading-row"><span>nido</span> <span>moneda</span> <span>pomada</span></div>
+            <div class="reading-row"><span>dama</span> <span>duda</span> <span>día</span></div>
+          </div>
+          <div class="reading-text"><span class="reading-label">Lee las frases.</span>
+            <p>Dani tiene un dado.</p>
+            <p>El dado está en la mesa.</p>
+          </div>
+          <div class="quiz" role="group" aria-label="Lectura y dibujo">
+            <p class="reading-label">Lee y elige el dibujo.</p>
+            <span class="quiz-prompt">dado</span>
+            <div class="picture-row">
+              <button type="button" class="picture-choice" data-correct="false" aria-label="pelota"><span class="picture" aria-hidden="true">⚽</span></button>
+              <button type="button" class="picture-choice" data-correct="true" aria-label="dado"><span class="picture" aria-hidden="true">🎲</span></button>
+            </div>
+            <div class="feedback" role="status" aria-live="polite"></div>
+          </div>
+        </article>
+        <article class="practice" id="practica-3-4" data-practice="3-4">
+          <div class="practice-head"><div><span class="practice-no">Práctica 3.4</span><h3>La f</h3></div><button type="button" class="done-btn" aria-pressed="false">He practicado</button></div>
+          <p class="reading-label">Lee en voz alta.</p>
+          <div class="reading-set">
+            <div class="reading-row"><span>fa</span> <span>fe</span> <span>fi</span> <span>fo</span> <span>fu</span></div>
+            <div class="reading-row"><span>fi</span> <span>fu</span> <span>fa</span> <span>fe</span> <span>fo</span></div>
+          </div>
+          <div class="reading-set">
+            <div class="reading-row"><span>fo-to</span> <span>fi-la</span> <span>fa-ma</span></div>
+            <div class="reading-row"><span>foto</span> <span>fila</span> <span>fama</span></div>
+          </div>
+          <div class="reading-set">
+            <div class="reading-row"><span>falda</span> <span>fuente</span> <span>elefante</span></div>
+            <div class="reading-row"><span>fideo</span> <span>fina</span> <span>estufa</span></div>
+          </div>
+          <div class="reading-text"><span class="reading-label">Lee las frases.</span>
+            <p>Fina toma una foto.</p>
+            <p>En la foto sale un elefante.</p>
+          </div>
+          <div class="quiz" role="group" aria-label="Lectura y dibujo">
+            <p class="reading-label">Lee y elige el dibujo.</p>
+            <span class="quiz-prompt">elefante</span>
+            <div class="picture-row">
+              <button type="button" class="picture-choice" data-correct="false" aria-label="mono"><span class="picture" aria-hidden="true">🐒</span></button>
+              <button type="button" class="picture-choice" data-correct="true" aria-label="elefante"><span class="picture" aria-hidden="true">🐘</span></button>
+            </div>
+            <div class="feedback" role="status" aria-live="polite"></div>
+          </div>
+        </article>
+        <article class="practice" id="practica-3-5" data-practice="3-5">
+          <div class="practice-head"><div><span class="practice-no">Práctica 3.5</span><h3>Sílabas inversas y lectura</h3></div><button type="button" class="done-btn" aria-pressed="false">He practicado</button></div>
+          <p class="reading-label">Lee en voz alta.</p>
+          <div class="reading-set">
+            <div class="reading-row"><span>al</span> <span>el</span> <span>il</span> <span>ol</span> <span>ul</span></div>
+            <div class="reading-row"><span>an</span> <span>en</span> <span>in</span> <span>on</span> <span>un</span></div>
+          </div>
+          <div class="reading-set">
+            <div class="reading-row"><span>as</span> <span>es</span> <span>is</span> <span>os</span> <span>us</span></div>
+            <div class="reading-row"><span>la</span> <span>al</span> <span>se</span> <span>es</span> <span>ne</span> <span>en</span></div>
+          </div>
+          <div class="reading-set">
+            <div class="reading-row"><span>alto</span> <span>isla</span> <span>espuma</span></div>
+            <div class="reading-row"><span>pantalón</span> <span>fuente</span> <span>mantel</span></div>
+          </div>
+          <div class="reading-text"><span class="reading-label">Lee el pequeño texto.</span>
+            <p>El sol sale.</p>
+            <p>Dani toma el mantel.</p>
+            <p>Fina pone la sopa en la mesa.</p>
+            <p>Dani toma sopa.</p>
+          </div>
+          <div class="quiz" role="group" aria-label="Lectura y dibujo">
+            <p class="reading-label">Lee y elige el dibujo.</p>
+            <span class="quiz-prompt">sol</span>
+            <div class="picture-row">
+              <button type="button" class="picture-choice" data-correct="true" aria-label="sol"><span class="picture" aria-hidden="true">☀️</span></button>
+              <button type="button" class="picture-choice" data-correct="false" aria-label="luna"><span class="picture" aria-hidden="true">🌙</span></button>
+            </div>
+            <div class="feedback" role="status" aria-live="polite"></div>
+          </div>
+        </article>
+        <div class="block-end"><span class="progress-caption" data-count="3">0 de 5 prácticas</span><a href="#bloque-4">Bloque 4</a></div>
+      </details>
+      <!-- BLOQUE 4: LNL1.4 -->
+      <details class="reading-block" id="bloque-4">
+        <summary><span class="block-num">4</span><span>La r, la b y la v</span></summary>
+        <div class="block-meta"><span class="block-focus">r · rr · b · v · sílabas mixtas</span><a href="/recursos/primero/lengua1/palabras-historias/">LNL1.4</a></div>
+        <article class="practice" id="practica-4-1" data-practice="4-1">
+          <div class="practice-head"><div><span class="practice-no">Práctica 4.1</span><h3>La r suave y fuerte</h3></div><button type="button" class="done-btn" aria-pressed="false">He practicado</button></div>
+          <p class="reading-label">Lee en voz alta.</p>
+          <div class="reading-set">
+            <div class="reading-row"><span>ra</span> <span>re</span> <span>ri</span> <span>ro</span> <span>ru</span></div>
+            <div class="reading-row"><span>ara</span> <span>ere</span> <span>iri</span> <span>oro</span> <span>uru</span></div>
+          </div>
+          <div class="reading-set">
+            <div class="reading-row"><span>pe-ra</span> <span>ra-na</span> <span>lo-ro</span></div>
+            <div class="reading-row"><span>pera</span> <span>rana</span> <span>loro</span></div>
+          </div>
+          <div class="reading-set">
+            <div class="reading-row"><span>aro</span> <span>remo</span> <span>Rita</span></div>
+            <div class="reading-row"><span>rata</span> <span>rama</span> <span>arena</span></div>
+          </div>
+          <div class="reading-text"><span class="reading-label">Lee las frases.</span>
+            <p>Rita mira el mar.</p>
+            <p>Una rana salta en la arena.</p>
+          </div>
+          <div class="quiz" role="group" aria-label="Lectura y dibujo">
+            <p class="reading-label">Lee y elige el dibujo.</p>
+            <span class="quiz-prompt">rana</span>
+            <div class="picture-row">
+              <button type="button" class="picture-choice" data-correct="true" aria-label="rana"><span class="picture" aria-hidden="true">🐸</span></button>
+              <button type="button" class="picture-choice" data-correct="false" aria-label="pez"><span class="picture" aria-hidden="true">🐟</span></button>
+            </div>
+            <div class="feedback" role="status" aria-live="polite"></div>
+          </div>
+        </article>
+        <article class="practice" id="practica-4-2" data-practice="4-2">
+          <div class="practice-head"><div><span class="practice-no">Práctica 4.2</span><h3>La rr</h3></div><button type="button" class="done-btn" aria-pressed="false">He practicado</button></div>
+          <p class="reading-label">Lee en voz alta.</p>
+          <div class="reading-set">
+            <div class="reading-row"><span>arra</span> <span>erre</span> <span>irri</span> <span>orro</span> <span>urru</span></div>
+            <div class="reading-row"><span>ara</span> <span>arra</span> <span>ere</span> <span>erre</span></div>
+          </div>
+          <div class="reading-set">
+            <div class="reading-row"><span>pe-ro</span> <span>pe-rro</span> <span>pa-rra</span></div>
+            <div class="reading-row"><span>pero</span> <span>perro</span> <span>parra</span></div>
+          </div>
+          <div class="reading-set">
+            <div class="reading-row"><span>torre</span> <span>tierra</span> <span>tarro</span></div>
+            <div class="reading-row"><span>risa</span> <span>serrín</span> <span>remo</span></div>
+          </div>
+          <div class="reading-text"><span class="reading-label">Lee las frases.</span>
+            <p>Rita mira una torre.</p>
+            <p>El perro salta en la tierra.</p>
+          </div>
+          <div class="quiz" role="group" aria-label="Lectura y dibujo">
+            <p class="reading-label">Lee y elige el dibujo.</p>
+            <span class="quiz-prompt">perro</span>
+            <div class="picture-row">
+              <button type="button" class="picture-choice" data-correct="false" aria-label="gato"><span class="picture" aria-hidden="true">🐱</span></button>
+              <button type="button" class="picture-choice" data-correct="true" aria-label="perro"><span class="picture" aria-hidden="true">🐶</span></button>
+            </div>
+            <div class="feedback" role="status" aria-live="polite"></div>
+          </div>
+        </article>
+        <article class="practice" id="practica-4-3" data-practice="4-3">
+          <div class="practice-head"><div><span class="practice-no">Práctica 4.3</span><h3>La b</h3></div><button type="button" class="done-btn" aria-pressed="false">He practicado</button></div>
+          <p class="reading-label">Lee en voz alta.</p>
+          <div class="reading-set">
+            <div class="reading-row"><span>ba</span> <span>be</span> <span>bi</span> <span>bo</span> <span>bu</span></div>
+            <div class="reading-row"><span>bu</span> <span>bo</span> <span>bi</span> <span>be</span> <span>ba</span></div>
+          </div>
+          <div class="reading-set">
+            <div class="reading-row"><span>bo-ta</span> <span>be-bé</span> <span>bu-rro</span></div>
+            <div class="reading-row"><span>bota</span> <span>bebé</span> <span>burro</span></div>
+          </div>
+          <div class="reading-set">
+            <div class="reading-row"><span>barba</span> <span>bala</span> <span>nube</span></div>
+            <div class="reading-row"><span>tambor</span> <span>bolsa</span> <span>balón</span></div>
+          </div>
+          <div class="reading-text"><span class="reading-label">Lee las frases.</span>
+            <p>Berta bebe en la mesa.</p>
+            <p>El burro mira a Berta.</p>
+          </div>
+          <div class="quiz" role="group" aria-label="Lectura y dibujo">
+            <p class="reading-label">Lee y elige el dibujo.</p>
+            <span class="quiz-prompt">tambor</span>
+            <div class="picture-row">
+              <button type="button" class="picture-choice" data-correct="false" aria-label="trompeta"><span class="picture" aria-hidden="true">🎺</span></button>
+              <button type="button" class="picture-choice" data-correct="true" aria-label="tambor"><span class="picture" aria-hidden="true">🥁</span></button>
+            </div>
+            <div class="feedback" role="status" aria-live="polite"></div>
+          </div>
+        </article>
+        <article class="practice" id="practica-4-4" data-practice="4-4">
+          <div class="practice-head"><div><span class="practice-no">Práctica 4.4</span><h3>La v</h3></div><button type="button" class="done-btn" aria-pressed="false">He practicado</button></div>
+          <p class="reading-label">Lee en voz alta.</p>
+          <div class="reading-set">
+            <div class="reading-row"><span>va</span> <span>ve</span> <span>vi</span> <span>vo</span> <span>vu</span></div>
+            <div class="reading-row"><span>vu</span> <span>vi</span> <span>va</span> <span>vo</span> <span>ve</span></div>
+          </div>
+          <div class="reading-set">
+            <div class="reading-row"><span>va-so</span> <span>u-va</span> <span>ve-la</span></div>
+            <div class="reading-row"><span>vaso</span> <span>uva</span> <span>vela</span></div>
+          </div>
+          <div class="reading-set">
+            <div class="reading-row"><span>avión</span> <span>vestido</span> <span>avena</span></div>
+            <div class="reading-row"><span>verde</span> <span>vida</span> <span>viento</span></div>
+          </div>
+          <div class="reading-text"><span class="reading-label">Lee las frases.</span>
+            <p>Violeta toma una vela.</p>
+            <p>La vela es verde.</p>
+          </div>
+          <div class="quiz" role="group" aria-label="Lectura y dibujo">
+            <p class="reading-label">Lee y elige el dibujo.</p>
+            <span class="quiz-prompt">uva</span>
+            <div class="picture-row">
+              <button type="button" class="picture-choice" data-correct="false" aria-label="pera"><span class="picture" aria-hidden="true">🍐</span></button>
+              <button type="button" class="picture-choice" data-correct="true" aria-label="uva"><span class="picture" aria-hidden="true">🍇</span></button>
+            </div>
+            <div class="feedback" role="status" aria-live="polite"></div>
+          </div>
+        </article>
+        <article class="practice" id="practica-4-5" data-practice="4-5">
+          <div class="practice-head"><div><span class="practice-no">Práctica 4.5</span><h3>Sílabas mixtas y lectura</h3></div><button type="button" class="done-btn" aria-pressed="false">He practicado</button></div>
+          <p class="reading-label">Lee en voz alta.</p>
+          <div class="reading-set">
+            <div class="reading-row"><span>mar</span> <span>sal</span> <span>pan</span></div>
+            <div class="reading-row"><span>bar</span> <span>par</span> <span>tar</span></div>
+          </div>
+          <div class="reading-set">
+            <div class="reading-row"><span>pas-ta</span> <span>bar-ba</span> <span>ves-ti-do</span></div>
+            <div class="reading-row"><span>pasta</span> <span>barba</span> <span>vestido</span></div>
+          </div>
+          <div class="reading-set">
+            <div class="reading-row"><span>ár-bol</span> <span>pas-tel</span> <span>man-ta</span></div>
+            <div class="reading-row"><span>árbol</span> <span>pastel</span> <span>manta</span></div>
+          </div>
+          <div class="reading-text"><span class="reading-label">Lee el pequeño texto.</span>
+            <p>Berta ve una balsa.</p>
+            <p>La balsa está en el río.</p>
+            <p>Un pato nada al lado.</p>
+            <p>Berta mira al pato.</p>
+          </div>
+          <div class="quiz" role="group" aria-label="Lectura y dibujo">
+            <p class="reading-label">Lee y elige el dibujo.</p>
+            <span class="quiz-prompt">pato</span>
+            <div class="picture-row">
+              <button type="button" class="picture-choice" data-correct="false" aria-label="rana"><span class="picture" aria-hidden="true">🐸</span></button>
+              <button type="button" class="picture-choice" data-correct="true" aria-label="pato"><span class="picture" aria-hidden="true">🦆</span></button>
+            </div>
+            <div class="feedback" role="status" aria-live="polite"></div>
+          </div>
+        </article>
+        <div class="block-end"><span class="progress-caption" data-count="4">0 de 5 prácticas</span><a href="#bloque-5">Bloque 5</a></div>
+      </details>
+      <!-- BLOQUE 5: LNL1.5 -->
+      <details class="reading-block" id="bloque-5">
+        <summary><span class="block-num">5</span><span>La c, la qu y la z</span></summary>
+        <div class="block-meta"><span class="block-focus">ca · co · cu · que · qui · za · zo · zu · ce · ci</span><a href="/recursos/primero/lengua1/nuevas-combinaciones/">LNL1.5</a></div>
+        <article class="practice" id="practica-5-1" data-practice="5-1">
+          <div class="practice-head"><div><span class="practice-no">Práctica 5.1</span><h3>Ca, co y cu</h3></div><button type="button" class="done-btn" aria-pressed="false">He practicado</button></div>
+          <p class="reading-label">Lee en voz alta.</p>
+          <div class="reading-set">
+            <div class="reading-row"><span>ca</span> <span>co</span> <span>cu</span></div>
+            <div class="reading-row"><span>cu</span> <span>ca</span> <span>co</span></div>
+          </div>
+          <div class="reading-set">
+            <div class="reading-row"><span>ca-ma</span> <span>co-co</span> <span>cu-na</span></div>
+            <div class="reading-row"><span>cama</span> <span>coco</span> <span>cuna</span></div>
+          </div>
+          <div class="reading-set">
+            <div class="reading-row"><span>copa</span> <span>camisa</span> <span>comida</span></div>
+            <div class="reading-row"><span>cubo</span> <span>camino</span> <span>codo</span></div>
+          </div>
+          <div class="reading-text"><span class="reading-label">Lee las frases.</span>
+            <p>Camila corta un coco.</p>
+            <p>Paco come un poco.</p>
+          </div>
+          <div class="quiz" role="group" aria-label="Lectura y dibujo">
+            <p class="reading-label">Lee y elige el dibujo.</p>
+            <span class="quiz-prompt">coco</span>
+            <div class="picture-row">
+              <button type="button" class="picture-choice" data-correct="true" aria-label="coco"><span class="picture" aria-hidden="true">🥥</span></button>
+              <button type="button" class="picture-choice" data-correct="false" aria-label="manzana"><span class="picture" aria-hidden="true">🍎</span></button>
+            </div>
+            <div class="feedback" role="status" aria-live="polite"></div>
+          </div>
+        </article>
+        <article class="practice" id="practica-5-2" data-practice="5-2">
+          <div class="practice-head"><div><span class="practice-no">Práctica 5.2</span><h3>Que y qui</h3></div><button type="button" class="done-btn" aria-pressed="false">He practicado</button></div>
+          <p class="reading-label">Lee en voz alta.</p>
+          <div class="reading-set">
+            <div class="reading-row"><span>que</span> <span>qui</span> <span>que</span></div>
+            <div class="reading-row"><span>qui</span> <span>que</span> <span>qui</span></div>
+          </div>
+          <div class="reading-set">
+            <div class="reading-row"><span>que-so</span> <span>mos-qui-to</span> <span>pa-que-te</span></div>
+            <div class="reading-row"><span>queso</span> <span>mosquito</span> <span>paquete</span></div>
+          </div>
+          <div class="reading-set">
+            <div class="reading-row"><span>esquina</span> <span>equipo</span> <span>raqueta</span></div>
+            <div class="reading-row"><span>poquito</span> <span>Paquito</span> <span>máquina</span></div>
+          </div>
+          <div class="reading-text"><span class="reading-label">Lee las frases.</span>
+            <p>Quique come queso.</p>
+            <p>Quique toma la raqueta.</p>
+          </div>
+          <div class="quiz" role="group" aria-label="Lectura y dibujo">
+            <p class="reading-label">Lee y elige el dibujo.</p>
+            <span class="quiz-prompt">queso</span>
+            <div class="picture-row">
+              <button type="button" class="picture-choice" data-correct="true" aria-label="queso"><span class="picture" aria-hidden="true">🧀</span></button>
+              <button type="button" class="picture-choice" data-correct="false" aria-label="pan"><span class="picture" aria-hidden="true">🍞</span></button>
+            </div>
+            <div class="feedback" role="status" aria-live="polite"></div>
+          </div>
+        </article>
+        <article class="practice" id="practica-5-3" data-practice="5-3">
+          <div class="practice-head"><div><span class="practice-no">Práctica 5.3</span><h3>Za, zo y zu</h3></div><button type="button" class="done-btn" aria-pressed="false">He practicado</button></div>
+          <p class="reading-label">Lee en voz alta.</p>
+          <div class="reading-set">
+            <div class="reading-row"><span>za</span> <span>zo</span> <span>zu</span></div>
+            <div class="reading-row"><span>zu</span> <span>za</span> <span>zo</span></div>
+          </div>
+          <div class="reading-set">
+            <div class="reading-row"><span>ta-za</span> <span>la-zo</span> <span>zu-mo</span></div>
+            <div class="reading-row"><span>taza</span> <span>lazo</span> <span>zumo</span></div>
+          </div>
+          <div class="reading-set">
+            <div class="reading-row"><span>zapato</span> <span>zorro</span> <span>azul</span></div>
+            <div class="reading-row"><span>pozo</span> <span>tiza</span> <span>arroz</span></div>
+          </div>
+          <div class="reading-text"><span class="reading-label">Lee las frases.</span>
+            <p>Zulema toma zumo.</p>
+            <p>La taza es azul.</p>
+          </div>
+          <div class="quiz" role="group" aria-label="Lectura y dibujo">
+            <p class="reading-label">Lee y elige el dibujo.</p>
+            <span class="quiz-prompt">zapato</span>
+            <div class="picture-row">
+              <button type="button" class="picture-choice" data-correct="true" aria-label="zapato"><span class="picture" aria-hidden="true">👞</span></button>
+              <button type="button" class="picture-choice" data-correct="false" aria-label="calcetín"><span class="picture" aria-hidden="true">🧦</span></button>
+            </div>
+            <div class="feedback" role="status" aria-live="polite"></div>
+          </div>
+        </article>
+        <article class="practice" id="practica-5-4" data-practice="5-4">
+          <div class="practice-head"><div><span class="practice-no">Práctica 5.4</span><h3>Ce y ci</h3></div><button type="button" class="done-btn" aria-pressed="false">He practicado</button></div>
+          <p class="reading-label">Lee en voz alta.</p>
+          <div class="reading-set">
+            <div class="reading-row"><span>ce</span> <span>ci</span> <span>ce</span></div>
+            <div class="reading-row"><span>ci</span> <span>ce</span> <span>ci</span></div>
+          </div>
+          <div class="reading-set">
+            <div class="reading-row"><span>ce-ro</span> <span>ci-ne</span> <span>ces-ta</span></div>
+            <div class="reading-row"><span>cero</span> <span>cine</span> <span>cesta</span></div>
+          </div>
+          <div class="reading-set">
+            <div class="reading-row"><span>cereza</span> <span>cinta</span> <span>ciruela</span></div>
+            <div class="reading-row"><span>cebada</span> <span>cocina</span> <span>cena</span></div>
+          </div>
+          <div class="reading-text"><span class="reading-label">Lee las frases.</span>
+            <p>Celia cena arroz.</p>
+            <p>Celia coloca la cesta.</p>
+          </div>
+          <div class="quiz" role="group" aria-label="Lectura y dibujo">
+            <p class="reading-label">Lee y elige el dibujo.</p>
+            <span class="quiz-prompt">cereza</span>
+            <div class="picture-row">
+              <button type="button" class="picture-choice" data-correct="true" aria-label="cereza"><span class="picture" aria-hidden="true">🍒</span></button>
+              <button type="button" class="picture-choice" data-correct="false" aria-label="uva"><span class="picture" aria-hidden="true">🍇</span></button>
+            </div>
+            <div class="feedback" role="status" aria-live="polite"></div>
+          </div>
+        </article>
+        <article class="practice" id="practica-5-5" data-practice="5-5">
+          <div class="practice-head"><div><span class="practice-no">Práctica 5.5</span><h3>Leo una lista y un texto</h3></div><button type="button" class="done-btn" aria-pressed="false">He practicado</button></div>
+          <p class="reading-label">Lee en voz alta.</p>
+          <div class="reading-set">
+            <div class="reading-row"><span>Lista</span> <span>de</span> <span>la</span> <span>tienda</span></div>
+          </div>
+          <div class="reading-set">
+            <div class="reading-row"><span>pan</span> <span>arroz</span> <span>queso</span></div>
+            <div class="reading-row"><span>tomates</span> <span>peras</span> <span>ciruelas</span></div>
+          </div>
+          <div class="reading-text"><span class="reading-label">Lee el pequeño texto.</span>
+            <p>Paco va a la tienda.</p>
+            <p>Pide arroz, pan, queso.</p>
+            <p>Mete todo en la cesta.</p>
+            <p>Cena con su mamá.</p>
+          </div>
+          <div class="quiz" role="group" aria-label="Lectura y dibujo">
+            <p class="reading-label">Lee y elige el dibujo.</p>
+            <span class="quiz-prompt">cesta</span>
+            <div class="picture-row">
+              <button type="button" class="picture-choice" data-correct="false" aria-label="silla"><span class="picture" aria-hidden="true">🪑</span></button>
+              <button type="button" class="picture-choice" data-correct="true" aria-label="cesta"><span class="picture" aria-hidden="true">🧺</span></button>
+            </div>
+            <div class="feedback" role="status" aria-live="polite"></div>
+          </div>
+        </article>
+        <div class="block-end"><span class="progress-caption" data-count="5">0 de 5 prácticas</span><a href="#bloque-6">Bloque 6</a></div>
+      </details>
+      <!-- BLOQUE 6: LNL1.6 -->
+      <details class="reading-block" id="bloque-6">
+        <summary><span class="block-num">6</span><span>Sonidos y palabras con g, j y h</span></summary>
+        <div class="block-meta"><span class="block-focus">ga · go · gu · gue · gui · güe · güi · ge · gi · j · h</span><a href="/recursos/primero/lengua1/sonidos-palabras/">LNL1.6</a></div>
+        <article class="practice" id="practica-6-1" data-practice="6-1">
+          <div class="practice-head"><div><span class="practice-no">Práctica 6.1</span><h3>Ga, go y gu</h3></div><button type="button" class="done-btn" aria-pressed="false">He practicado</button></div>
+          <p class="reading-label">Lee en voz alta.</p>
+          <div class="reading-set">
+            <div class="reading-row"><span>ga</span> <span>go</span> <span>gu</span></div>
+            <div class="reading-row"><span>gu</span> <span>ga</span> <span>go</span></div>
+          </div>
+          <div class="reading-set">
+            <div class="reading-row"><span>ga-to</span> <span>go-ma</span> <span>gu-sa-no</span></div>
+            <div class="reading-row"><span>gato</span> <span>goma</span> <span>gusano</span></div>
+          </div>
+          <div class="reading-set">
+            <div class="reading-row"><span>gota</span> <span>lago</span> <span>amigo</span></div>
+            <div class="reading-row"><span>guante</span> <span>tortuga</span> <span>aguacate</span></div>
+          </div>
+          <div class="reading-text"><span class="reading-label">Lee las frases.</span>
+            <p>Gabi mira un gato.</p>
+            <p>El gato salta a la mesa.</p>
+          </div>
+          <div class="quiz" role="group" aria-label="Lectura y dibujo">
+            <p class="reading-label">Lee y elige el dibujo.</p>
+            <span class="quiz-prompt">tortuga</span>
+            <div class="picture-row">
+              <button type="button" class="picture-choice" data-correct="false" aria-label="rana"><span class="picture" aria-hidden="true">🐸</span></button>
+              <button type="button" class="picture-choice" data-correct="true" aria-label="tortuga"><span class="picture" aria-hidden="true">🐢</span></button>
+            </div>
+            <div class="feedback" role="status" aria-live="polite"></div>
+          </div>
+        </article>
+        <article class="practice" id="practica-6-2" data-practice="6-2">
+          <div class="practice-head"><div><span class="practice-no">Práctica 6.2</span><h3>Gue y gui</h3></div><button type="button" class="done-btn" aria-pressed="false">He practicado</button></div>
+          <p class="reading-label">Lee en voz alta.</p>
+          <div class="reading-set">
+            <div class="reading-row"><span>gue</span> <span>gui</span> <span>gue</span></div>
+            <div class="reading-row"><span>gui</span> <span>gue</span> <span>gui</span></div>
+          </div>
+          <div class="reading-set">
+            <div class="reading-row"><span>man-gue-ra</span> <span>gui-ta-rra</span> <span>gue-par-do</span></div>
+            <div class="reading-row"><span>manguera</span> <span>guitarra</span> <span>guepardo</span></div>
+          </div>
+          <div class="reading-set">
+            <div class="reading-row"><span>guinda</span> <span>guiso</span> <span>guía</span></div>
+            <div class="reading-row"><span>Miguel</span> <span>águila</span> <span>merengue</span></div>
+          </div>
+          <div class="reading-text"><span class="reading-label">Lee las frases.</span>
+            <p>Miguel toca la guitarra.</p>
+            <p>Guido riega con la manguera.</p>
+          </div>
+          <div class="quiz" role="group" aria-label="Lectura y dibujo">
+            <p class="reading-label">Lee y elige el dibujo.</p>
+            <span class="quiz-prompt">guitarra</span>
+            <div class="picture-row">
+              <button type="button" class="picture-choice" data-correct="true" aria-label="guitarra"><span class="picture" aria-hidden="true">🎸</span></button>
+              <button type="button" class="picture-choice" data-correct="false" aria-label="tambor"><span class="picture" aria-hidden="true">🥁</span></button>
+            </div>
+            <div class="feedback" role="status" aria-live="polite"></div>
+          </div>
+        </article>
+        <article class="practice" id="practica-6-3" data-practice="6-3">
+          <div class="practice-head"><div><span class="practice-no">Práctica 6.3</span><h3>Güe y güi</h3></div><button type="button" class="done-btn" aria-pressed="false">He practicado</button></div>
+          <p class="reading-label">Lee en voz alta.</p>
+          <div class="reading-set">
+            <div class="reading-row"><span>gue</span> <span>güe</span> <span>gui</span> <span>güi</span></div>
+            <div class="reading-row"><span>güe</span> <span>güi</span> <span>gue</span> <span>gui</span></div>
+          </div>
+          <div class="reading-set">
+            <div class="reading-row"><span>ver-güen-za</span> <span>pin-güi-no</span></div>
+            <div class="reading-row"><span>vergüenza</span> <span>pingüino</span></div>
+          </div>
+          <div class="reading-set">
+            <div class="reading-row"><span>paragüero</span> <span>bilingüe</span></div>
+            <div class="reading-row"><span>desagüe</span> <span>ungüento</span></div>
+          </div>
+          <div class="reading-text"><span class="reading-label">Lee las frases.</span>
+            <p>El pingüino nada.</p>
+            <p>El pingüino se asoma al agua.</p>
+          </div>
+          <div class="quiz" role="group" aria-label="Lectura y dibujo">
+            <p class="reading-label">Lee y elige el dibujo.</p>
+            <span class="quiz-prompt">pingüino</span>
+            <div class="picture-row">
+              <button type="button" class="picture-choice" data-correct="false" aria-label="pájaro"><span class="picture" aria-hidden="true">🐦</span></button>
+              <button type="button" class="picture-choice" data-correct="true" aria-label="pingüino"><span class="picture" aria-hidden="true">🐧</span></button>
+            </div>
+            <div class="feedback" role="status" aria-live="polite"></div>
+          </div>
+        </article>
+        <article class="practice" id="practica-6-4" data-practice="6-4">
+          <div class="practice-head"><div><span class="practice-no">Práctica 6.4</span><h3>Ge, gi y j</h3></div><button type="button" class="done-btn" aria-pressed="false">He practicado</button></div>
+          <p class="reading-label">Lee en voz alta.</p>
+          <div class="reading-set">
+            <div class="reading-row"><span>ge</span> <span>gi</span></div>
+            <div class="reading-row"><span>ja</span> <span>je</span> <span>ji</span> <span>jo</span> <span>ju</span></div>
+          </div>
+          <div class="reading-set">
+            <div class="reading-row"><span>gi-ra-sol</span> <span>ji-ra-fa</span> <span>ca-ja</span></div>
+            <div class="reading-row"><span>girasol</span> <span>jirafa</span> <span>caja</span></div>
+          </div>
+          <div class="reading-set">
+            <div class="reading-row"><span>gemelo</span> <span>gigante</span> <span>gel</span></div>
+            <div class="reading-row"><span>jarra</span> <span>conejo</span> <span>naranja</span></div>
+          </div>
+          <div class="reading-text"><span class="reading-label">Lee las frases.</span>
+            <p>Julia come una naranja.</p>
+            <p>Jorge mira una jirafa.</p>
+          </div>
+          <div class="quiz" role="group" aria-label="Lectura y dibujo">
+            <p class="reading-label">Lee y elige el dibujo.</p>
+            <span class="quiz-prompt">jirafa</span>
+            <div class="picture-row">
+              <button type="button" class="picture-choice" data-correct="false" aria-label="elefante"><span class="picture" aria-hidden="true">🐘</span></button>
+              <button type="button" class="picture-choice" data-correct="true" aria-label="jirafa"><span class="picture" aria-hidden="true">🦒</span></button>
+            </div>
+            <div class="feedback" role="status" aria-live="polite"></div>
+          </div>
+        </article>
+        <article class="practice" id="practica-6-5" data-practice="6-5">
+          <div class="practice-head"><div><span class="practice-no">Práctica 6.5</span><h3>La h</h3></div><button type="button" class="done-btn" aria-pressed="false">He practicado</button></div>
+          <p class="reading-label">Lee en voz alta.</p>
+          <div class="reading-set">
+            <div class="reading-row"><span>ha</span> <span>he</span> <span>hi</span> <span>ho</span> <span>hu</span></div>
+            <div class="reading-row"><span>hu</span> <span>ho</span> <span>hi</span> <span>he</span> <span>ha</span></div>
+          </div>
+          <div class="reading-set">
+            <div class="reading-row"><span>ha-da</span> <span>ho-ja</span> <span>hu-mo</span></div>
+            <div class="reading-row"><span>hada</span> <span>hoja</span> <span>humo</span></div>
+          </div>
+          <div class="reading-set">
+            <div class="reading-row"><span>hilo</span> <span>helado</span> <span>hielo</span></div>
+            <div class="reading-row"><span>harina</span> <span>huevo</span> <span>hueso</span></div>
+          </div>
+          <div class="reading-text"><span class="reading-label">Lee las frases.</span>
+            <p>Hugo toma un helado.</p>
+            <p>Una hoja cae al suelo.</p>
+          </div>
+          <div class="quiz" role="group" aria-label="Lectura y dibujo">
+            <p class="reading-label">Lee y elige el dibujo.</p>
+            <span class="quiz-prompt">helado</span>
+            <div class="picture-row">
+              <button type="button" class="picture-choice" data-correct="false" aria-label="plátano"><span class="picture" aria-hidden="true">🍌</span></button>
+              <button type="button" class="picture-choice" data-correct="true" aria-label="helado"><span class="picture" aria-hidden="true">🍦</span></button>
+            </div>
+            <div class="feedback" role="status" aria-live="polite"></div>
+          </div>
+        </article>
+        <article class="practice" id="practica-6-6" data-practice="6-6">
+          <div class="practice-head"><div><span class="practice-no">Práctica 6.6</span><h3>Leo pistas y una historia</h3></div><button type="button" class="done-btn" aria-pressed="false">He practicado</button></div>
+          <p class="reading-label">Lee en voz alta.</p>
+          <div class="reading-set">
+            <div class="reading-row"><span>rojo</span> <span>roja</span> <span>rojos</span> <span>rojas</span></div>
+            <div class="reading-row"><span>alto</span> <span>alta</span> <span>altos</span> <span>altas</span></div>
+          </div>
+          <div class="reading-set">
+            <div class="reading-row"><span>gato</span> <span>pardo</span> <span>gata</span> <span>parda</span></div>
+            <div class="reading-row"><span>hoja</span> <span>seca</span> <span>hojas</span> <span>secas</span></div>
+          </div>
+          <div class="reading-text"><span class="reading-label">Lee el pequeño texto.</span>
+            <p>Tengo hojas verdes.</p>
+            <p>Tengo ramas altas.</p>
+            <p>En verano, bajo mis ramas no da el sol.</p>
+            <p>¿Qué será?</p>
+          </div>
+          <div class="quiz" role="group" aria-label="Lectura y dibujo">
+            <p class="reading-label">Lee y elige el dibujo.</p>
+            <span class="quiz-prompt">Tengo hojas verdes.</span>
+            <div class="picture-row">
+              <button type="button" class="picture-choice" data-correct="false" aria-label="silla"><span class="picture" aria-hidden="true">🪑</span></button>
+              <button type="button" class="picture-choice" data-correct="true" aria-label="árbol"><span class="picture" aria-hidden="true">🌳</span></button>
+            </div>
+            <div class="feedback" role="status" aria-live="polite"></div>
+          </div>
+        </article>
+        <div class="block-end"><span class="progress-caption" data-count="6">0 de 6 prácticas</span><a href="#bloque-7">Bloque 7</a></div>
+      </details>
+      <!-- BLOQUE 7: LNL1.7 -->
+      <details class="reading-block" id="bloque-7">
+        <summary><span class="block-num">7</span><span>Completamos el abecedario</span></summary>
+        <div class="block-meta"><span class="block-focus">ñ · ch · ll · y · x · k · w</span><a href="/recursos/primero/lengua1/abecedario/">LNL1.7</a></div>
+        <article class="practice" id="practica-7-1" data-practice="7-1">
+          <div class="practice-head"><div><span class="practice-no">Práctica 7.1</span><h3>La ñ y la ch</h3></div><button type="button" class="done-btn" aria-pressed="false">He practicado</button></div>
+          <p class="reading-label">Lee en voz alta.</p>
+          <div class="reading-set">
+            <div class="reading-row"><span>ña</span> <span>ñe</span> <span>ñi</span> <span>ño</span> <span>ñu</span></div>
+            <div class="reading-row"><span>cha</span> <span>che</span> <span>chi</span> <span>cho</span> <span>chu</span></div>
+          </div>
+          <div class="reading-set">
+            <div class="reading-row"><span>ni-ño</span> <span>pi-ña</span> <span>co-che</span></div>
+            <div class="reading-row"><span>niño</span> <span>piña</span> <span>coche</span></div>
+          </div>
+          <div class="reading-set">
+            <div class="reading-row"><span>baño</span> <span>cabaña</span> <span>muñeca</span></div>
+            <div class="reading-row"><span>chupete</span> <span>mochila</span> <span>chocolate</span></div>
+          </div>
+          <div class="reading-text"><span class="reading-label">Lee las frases.</span>
+            <p>Toñi come piña.</p>
+            <p>Nacho mete la muñeca en la mochila.</p>
+          </div>
+          <div class="quiz" role="group" aria-label="Lectura y dibujo">
+            <p class="reading-label">Lee y elige el dibujo.</p>
+            <span class="quiz-prompt">mochila</span>
+            <div class="picture-row">
+              <button type="button" class="picture-choice" data-correct="true" aria-label="mochila"><span class="picture" aria-hidden="true">🎒</span></button>
+              <button type="button" class="picture-choice" data-correct="false" aria-label="sombrero"><span class="picture" aria-hidden="true">👒</span></button>
+            </div>
+            <div class="feedback" role="status" aria-live="polite"></div>
+          </div>
+        </article>
+        <article class="practice" id="practica-7-2" data-practice="7-2">
+          <div class="practice-head"><div><span class="practice-no">Práctica 7.2</span><h3>La ll y la y</h3></div><button type="button" class="done-btn" aria-pressed="false">He practicado</button></div>
+          <p class="reading-label">Lee en voz alta.</p>
+          <div class="reading-set">
+            <div class="reading-row"><span>lla</span> <span>lle</span> <span>lli</span> <span>llo</span> <span>llu</span></div>
+            <div class="reading-row"><span>ya</span> <span>ye</span> <span>yi</span> <span>yo</span> <span>yu</span></div>
+          </div>
+          <div class="reading-set">
+            <div class="reading-row"><span>lla-ve</span> <span>po-llo</span> <span>ya-te</span></div>
+            <div class="reading-row"><span>llave</span> <span>pollo</span> <span>yate</span></div>
+          </div>
+          <div class="reading-set">
+            <div class="reading-row"><span>lluvia</span> <span>galleta</span> <span>amarillo</span></div>
+            <div class="reading-row"><span>yema</span> <span>yogur</span> <span>yoyo</span></div>
+          </div>
+          <div class="reading-text"><span class="reading-label">Lee las frases.</span>
+            <p>Yago lleva una llave.</p>
+            <p>Llueve y Yago lleva una capucha.</p>
+          </div>
+          <div class="quiz" role="group" aria-label="Lectura y dibujo">
+            <p class="reading-label">Lee y elige el dibujo.</p>
+            <span class="quiz-prompt">llave</span>
+            <div class="picture-row">
+              <button type="button" class="picture-choice" data-correct="false" aria-label="campana"><span class="picture" aria-hidden="true">🔔</span></button>
+              <button type="button" class="picture-choice" data-correct="true" aria-label="llave"><span class="picture" aria-hidden="true">🔑</span></button>
+            </div>
+            <div class="feedback" role="status" aria-live="polite"></div>
+          </div>
+        </article>
+        <article class="practice" id="practica-7-3" data-practice="7-3">
+          <div class="practice-head"><div><span class="practice-no">Práctica 7.3</span><h3>La x, la k y la w</h3></div><button type="button" class="done-btn" aria-pressed="false">He practicado</button></div>
+          <p class="reading-label">Lee en voz alta.</p>
+          <div class="reading-set">
+            <div class="reading-row"><span>xa</span> <span>xe</span> <span>xi</span> <span>xo</span> <span>xu</span></div>
+            <div class="reading-row"><span>ka</span> <span>ke</span> <span>ki</span> <span>ko</span> <span>ku</span></div>
+          </div>
+          <div class="reading-set">
+            <div class="reading-row"><span>ta-xi</span> <span>ki-wi</span> <span>web</span></div>
+            <div class="reading-row"><span>taxi</span> <span>kiwi</span> <span>web</span></div>
+          </div>
+          <div class="reading-set">
+            <div class="reading-row"><span>kilo</span> <span>karate</span> <span>koala</span></div>
+            <div class="reading-row"><span>xilófono</span> <span>examen</span> <span>wifi</span></div>
+          </div>
+          <div class="reading-text"><span class="reading-label">Lee las frases.</span>
+            <p>Kiko come un kiwi.</p>
+            <p>Kiko toca el xilófono.</p>
+          </div>
+          <div class="quiz" role="group" aria-label="Lectura y dibujo">
+            <p class="reading-label">Lee y elige el dibujo.</p>
+            <span class="quiz-prompt">kiwi</span>
+            <div class="picture-row">
+              <button type="button" class="picture-choice" data-correct="false" aria-label="piña"><span class="picture" aria-hidden="true">🍍</span></button>
+              <button type="button" class="picture-choice" data-correct="true" aria-label="kiwi"><span class="picture" aria-hidden="true">🥝</span></button>
+            </div>
+            <div class="feedback" role="status" aria-live="polite"></div>
+          </div>
+        </article>
+        <article class="practice" id="practica-7-4" data-practice="7-4">
+          <div class="practice-head"><div><span class="practice-no">Práctica 7.4</span><h3>El abecedario</h3></div><button type="button" class="done-btn" aria-pressed="false">He practicado</button></div>
+          <p class="reading-label">Lee en voz alta.</p>
+          <div class="reading-set">
+            <div class="reading-row"><span>a</span> <span>b</span> <span>c</span> <span>d</span> <span>e</span> <span>f</span> <span>g</span></div>
+            <div class="reading-row"><span>h</span> <span>i</span> <span>j</span> <span>k</span> <span>l</span> <span>m</span> <span>n</span> <span>ñ</span></div>
+            <div class="reading-row"><span>o</span> <span>p</span> <span>q</span> <span>r</span> <span>s</span> <span>t</span> <span>u</span></div>
+            <div class="reading-row"><span>v</span> <span>w</span> <span>x</span> <span>y</span> <span>z</span></div>
+          </div>
+          <div class="reading-set">
+            <div class="reading-row"><span>ch</span> <span>ll</span> <span>rr</span> <span>qu</span> <span>gu</span></div>
+          </div>
+          <div class="reading-set">
+            <div class="reading-row"><span>coche</span> <span>llave</span> <span>perro</span> <span>queso</span> <span>guitarra</span></div>
+          </div>
+          <div class="reading-text"><span class="reading-label">Lee las frases.</span>
+            <p>Lee la ñ y la n.</p>
+            <p>Lee la ch y la ll.</p>
+          </div>
+          <div class="quiz" role="group" aria-label="Lectura y dibujo">
+            <p class="reading-label">Lee y elige el dibujo.</p>
+            <span class="quiz-prompt">coche</span>
+            <div class="picture-row">
+              <button type="button" class="picture-choice" data-correct="true" aria-label="coche"><span class="picture" aria-hidden="true">🚗</span></button>
+              <button type="button" class="picture-choice" data-correct="false" aria-label="bicicleta"><span class="picture" aria-hidden="true">🚲</span></button>
+            </div>
+            <div class="feedback" role="status" aria-live="polite"></div>
+          </div>
+        </article>
+        <article class="practice" id="practica-7-5" data-practice="7-5">
+          <div class="practice-head"><div><span class="practice-no">Práctica 7.5</span><h3>Leo un diálogo</h3></div><button type="button" class="done-btn" aria-pressed="false">He practicado</button></div>
+          <p class="reading-label">Lee en voz alta.</p>
+          <div class="reading-set">
+            <div class="reading-row"><span>¿Qué?</span> <span>¿Quién?</span> <span>¿Cómo?</span></div>
+            <div class="reading-row"><span>¡Hola!</span> <span>¡Qué</span> <span>bien!</span></div>
+          </div>
+          <div class="reading-text"><span class="reading-label">Lee el pequeño texto.</span>
+            <p>—¿Vas al cine, Nacho?</p>
+            <p>—No, voy al parque.</p>
+            <p>—¿Llevas la cometa?</p>
+            <p>—Sí. ¡Hace viento!</p>
+            <p>—¡Vamos!</p>
+          </div>
+          <div class="quiz" role="group" aria-label="Lectura y dibujo">
+            <p class="reading-label">Lee y elige el dibujo.</p>
+            <span class="quiz-prompt">cometa</span>
+            <div class="picture-row">
+              <button type="button" class="picture-choice" data-correct="true" aria-label="cometa"><span class="picture" aria-hidden="true">🪁</span></button>
+              <button type="button" class="picture-choice" data-correct="false" aria-label="globo"><span class="picture" aria-hidden="true">🎈</span></button>
+            </div>
+            <div class="feedback" role="status" aria-live="polite"></div>
+          </div>
+        </article>
+        <div class="block-end"><span class="progress-caption" data-count="7">0 de 5 prácticas</span><a href="#bloque-8">Bloque 8</a></div>
+      </details>
+      <!-- BLOQUE 8: LNL1.8 -->
+      <details class="reading-block" id="bloque-8">
+        <summary><span class="block-num">8</span><span>Leo grupos consonánticos y textos</span></summary>
+        <div class="block-meta"><span class="block-focus">pl · bl · cl · gl · fl · pr · br · tr · dr · cr · gr · fr</span><a href="/recursos/primero/lengua1/consolidacion-lectura/">LNL1.8</a></div>
+        <article class="practice" id="practica-8-1" data-practice="8-1">
+          <div class="practice-head"><div><span class="practice-no">Práctica 8.1</span><h3>Pl, bl y cl</h3></div><button type="button" class="done-btn" aria-pressed="false">He practicado</button></div>
+          <p class="reading-label">Lee en voz alta.</p>
+          <div class="reading-set">
+            <div class="reading-row"><span>pla</span> <span>ple</span> <span>pli</span> <span>plo</span> <span>plu</span></div>
+            <div class="reading-row"><span>bla</span> <span>ble</span> <span>bli</span> <span>blo</span> <span>blu</span></div>
+            <div class="reading-row"><span>cla</span> <span>cle</span> <span>cli</span> <span>clo</span> <span>clu</span></div>
+          </div>
+          <div class="reading-set">
+            <div class="reading-row"><span>pla-to</span> <span>blan-co</span> <span>cla-vo</span></div>
+            <div class="reading-row"><span>plato</span> <span>blanco</span> <span>clavo</span></div>
+          </div>
+          <div class="reading-set">
+            <div class="reading-row"><span>pluma</span> <span>cable</span> <span>clase</span></div>
+            <div class="reading-row"><span>planta</span> <span>blusa</span> <span>tecla</span></div>
+          </div>
+          <div class="reading-text"><span class="reading-label">Lee las frases.</span>
+            <p>Clara lleva un plato blanco.</p>
+            <p>Pablo planta una semilla.</p>
+          </div>
+          <div class="quiz" role="group" aria-label="Lectura y dibujo">
+            <p class="reading-label">Lee y elige el dibujo.</p>
+            <span class="quiz-prompt">pluma</span>
+            <div class="picture-row">
+              <button type="button" class="picture-choice" data-correct="false" aria-label="oso"><span class="picture" aria-hidden="true">🧸</span></button>
+              <button type="button" class="picture-choice" data-correct="true" aria-label="pluma"><span class="picture" aria-hidden="true">🪶</span></button>
+            </div>
+            <div class="feedback" role="status" aria-live="polite"></div>
+          </div>
+        </article>
+        <article class="practice" id="practica-8-2" data-practice="8-2">
+          <div class="practice-head"><div><span class="practice-no">Práctica 8.2</span><h3>Gl y fl</h3></div><button type="button" class="done-btn" aria-pressed="false">He practicado</button></div>
+          <p class="reading-label">Lee en voz alta.</p>
+          <div class="reading-set">
+            <div class="reading-row"><span>gla</span> <span>gle</span> <span>gli</span> <span>glo</span> <span>glu</span></div>
+            <div class="reading-row"><span>fla</span> <span>fle</span> <span>fli</span> <span>flo</span> <span>flu</span></div>
+          </div>
+          <div class="reading-set">
+            <div class="reading-row"><span>glo-bo</span> <span>fle-cha</span> <span>flo-res</span></div>
+            <div class="reading-row"><span>globo</span> <span>flecha</span> <span>flores</span></div>
+          </div>
+          <div class="reading-set">
+            <div class="reading-row"><span>regla</span> <span>iglesia</span> <span>jungla</span></div>
+            <div class="reading-row"><span>flan</span> <span>flor</span> <span>flauta</span></div>
+          </div>
+          <div class="reading-text"><span class="reading-label">Lee las frases.</span>
+            <p>Gloria tiene un globo.</p>
+            <p>Flavia toca la flauta.</p>
+          </div>
+          <div class="quiz" role="group" aria-label="Lectura y dibujo">
+            <p class="reading-label">Lee y elige el dibujo.</p>
+            <span class="quiz-prompt">globo</span>
+            <div class="picture-row">
+              <button type="button" class="picture-choice" data-correct="false" aria-label="flor"><span class="picture" aria-hidden="true">🌷</span></button>
+              <button type="button" class="picture-choice" data-correct="true" aria-label="globo"><span class="picture" aria-hidden="true">🎈</span></button>
+            </div>
+            <div class="feedback" role="status" aria-live="polite"></div>
+          </div>
+        </article>
+        <article class="practice" id="practica-8-3" data-practice="8-3">
+          <div class="practice-head"><div><span class="practice-no">Práctica 8.3</span><h3>Pr, br, tr y dr</h3></div><button type="button" class="done-btn" aria-pressed="false">He practicado</button></div>
+          <p class="reading-label">Lee en voz alta.</p>
+          <div class="reading-set">
+            <div class="reading-row"><span>pra</span> <span>pre</span> <span>pri</span> <span>pro</span> <span>pru</span></div>
+            <div class="reading-row"><span>bra</span> <span>bre</span> <span>bri</span> <span>bro</span> <span>bru</span></div>
+          </div>
+          <div class="reading-set">
+            <div class="reading-row"><span>tra</span> <span>tre</span> <span>tri</span> <span>tro</span> <span>tru</span></div>
+            <div class="reading-row"><span>dra</span> <span>dre</span> <span>dri</span> <span>dro</span> <span>dru</span></div>
+          </div>
+          <div class="reading-set">
+            <div class="reading-row"><span>prado</span> <span>brazo</span> <span>tren</span> <span>dragón</span></div>
+            <div class="reading-row"><span>primo</span> <span>brisa</span> <span>trigo</span> <span>piedra</span></div>
+          </div>
+          <div class="reading-text"><span class="reading-label">Lee las frases.</span>
+            <p>Bruno trae tres piedras.</p>
+            <p>Pedro las pone en un plato.</p>
+          </div>
+          <div class="quiz" role="group" aria-label="Lectura y dibujo">
+            <p class="reading-label">Lee y elige el dibujo.</p>
+            <span class="quiz-prompt">tren</span>
+            <div class="picture-row">
+              <button type="button" class="picture-choice" data-correct="false" aria-label="taxi"><span class="picture" aria-hidden="true">🚕</span></button>
+              <button type="button" class="picture-choice" data-correct="true" aria-label="tren"><span class="picture" aria-hidden="true">🚂</span></button>
+            </div>
+            <div class="feedback" role="status" aria-live="polite"></div>
+          </div>
+        </article>
+        <article class="practice" id="practica-8-4" data-practice="8-4">
+          <div class="practice-head"><div><span class="practice-no">Práctica 8.4</span><h3>Cr, gr y fr</h3></div><button type="button" class="done-btn" aria-pressed="false">He practicado</button></div>
+          <p class="reading-label">Lee en voz alta.</p>
+          <div class="reading-set">
+            <div class="reading-row"><span>cra</span> <span>cre</span> <span>cri</span> <span>cro</span> <span>cru</span></div>
+            <div class="reading-row"><span>gra</span> <span>gre</span> <span>gri</span> <span>gro</span> <span>gru</span></div>
+            <div class="reading-row"><span>fra</span> <span>fre</span> <span>fri</span> <span>fro</span> <span>fru</span></div>
+          </div>
+          <div class="reading-set">
+            <div class="reading-row"><span>cre-ma</span> <span>gri-llo</span> <span>fre-sa</span></div>
+            <div class="reading-row"><span>crema</span> <span>grillo</span> <span>fresa</span></div>
+          </div>
+          <div class="reading-set">
+            <div class="reading-row"><span>cruz</span> <span>grano</span> <span>fruta</span></div>
+            <div class="reading-row"><span>cristal</span> <span>grúa</span> <span>frío</span></div>
+          </div>
+          <div class="reading-text"><span class="reading-label">Lee las frases.</span>
+            <p>Cris come fresas.</p>
+            <p>Un grillo canta en el prado.</p>
+          </div>
+          <div class="quiz" role="group" aria-label="Lectura y dibujo">
+            <p class="reading-label">Lee y elige el dibujo.</p>
+            <span class="quiz-prompt">fresa</span>
+            <div class="picture-row">
+              <button type="button" class="picture-choice" data-correct="true" aria-label="fresa"><span class="picture" aria-hidden="true">🍓</span></button>
+              <button type="button" class="picture-choice" data-correct="false" aria-label="uva"><span class="picture" aria-hidden="true">🍇</span></button>
+            </div>
+            <div class="feedback" role="status" aria-live="polite"></div>
+          </div>
+        </article>
+        <article class="practice" id="practica-8-5" data-practice="8-5">
+          <div class="practice-head"><div><span class="practice-no">Práctica 8.5</span><h3>Leo con ritmo</h3></div><button type="button" class="done-btn" aria-pressed="false">He practicado</button></div>
+          <p class="reading-label">Lee en voz alta.</p>
+          <div class="reading-set">
+            <div class="reading-row"><span>ma</span> <span>me</span> <span>al</span> <span>es</span></div>
+            <div class="reading-row"><span>pan</span> <span>mar</span> <span>pla</span> <span>fre</span></div>
+          </div>
+          <div class="reading-set">
+            <div class="reading-row"><span>pala</span> <span>palma</span> <span>plaza</span></div>
+            <div class="reading-row"><span>copa</span> <span>copla</span> <span>compra</span></div>
+          </div>
+          <div class="reading-set">
+            <div class="reading-row"><span>caro</span> <span>carro</span> <span>claro</span></div>
+            <div class="reading-row"><span>gato</span> <span>grato</span> <span>grillo</span></div>
+          </div>
+          <div class="reading-text"><span class="reading-label">Lee el pequeño texto.</span>
+            <p>En el prado canta un grillo.</p>
+            <p>En el jardín crece una flor.</p>
+            <p>Canta, grillo, canta bajito.</p>
+            <p>La flor se abre al sol.</p>
+          </div>
+          <div class="quiz" role="group" aria-label="Lectura y dibujo">
+            <p class="reading-label">Lee y elige el dibujo.</p>
+            <span class="quiz-prompt">grillo</span>
+            <div class="picture-row">
+              <button type="button" class="picture-choice" data-correct="true" aria-label="grillo"><span class="picture" aria-hidden="true">🦗</span></button>
+              <button type="button" class="picture-choice" data-correct="false" aria-label="mariposa"><span class="picture" aria-hidden="true">🦋</span></button>
+            </div>
+            <div class="feedback" role="status" aria-live="polite"></div>
+          </div>
+        </article>
+        <article class="practice" id="practica-8-6" data-practice="8-6">
+          <div class="practice-head"><div><span class="practice-no">Práctica 8.6</span><h3>Leo un cuento completo</h3></div><button type="button" class="done-btn" aria-pressed="false">He practicado</button></div>
+          <p class="reading-label">Lee en voz alta.</p>
+          <div class="reading-set">
+            <div class="reading-row"><span>prado</span> <span>fresas</span> <span>plátanos</span></div>
+            <div class="reading-row"><span>espina</span> <span>negro</span> <span>cuidado</span></div>
+          </div>
+          <div class="reading-text"><span class="reading-label">Lee el pequeño texto.</span>
+            <p>Clara y Bruno llevan una cesta al prado.</p>
+            <p>Dentro hay fresas y plátanos.</p>
+            <p>Un perro negro se acerca.</p>
+            <p>Tiene una espina en la pata.</p>
+            <p>Clara retira la espina con cuidado.</p>
+            <p>Bruno le da agua.</p>
+            <p>—¡Ya estás bien!</p>
+          </div>
+          <div class="quiz" role="group" aria-label="Lectura y dibujo">
+            <p class="reading-label">Lee y elige el dibujo.</p>
+            <span class="quiz-prompt">¿Qué le da Bruno al perro?</span>
+            <div class="picture-row">
+              <button type="button" class="picture-choice" data-correct="false" aria-label="leche"><span class="picture" aria-hidden="true">🥛</span></button>
+              <button type="button" class="picture-choice" data-correct="true" aria-label="agua"><span class="picture" aria-hidden="true">💧</span></button>
+              <button type="button" class="picture-choice" data-correct="false" aria-label="fresas"><span class="picture" aria-hidden="true">🍓</span></button>
+            </div>
+            <div class="feedback" role="status" aria-live="polite"></div>
+          </div>
+        </article>
+        <div class="block-end"><span class="progress-caption" data-count="8">0 de 6 prácticas</span><span>¡Sigue leyendo cada día!</span></div>
+      </details>
+    </div>
+  </main>
+  <!-- Pie institucional -->
+  <footer class="site-footer">
+<div class="footer-container">
+<div class="footer-junta">
+<img alt="Junta de Andalucía - Consejería de Educación" src="/img/junta-educacion.png"/>
+</div>
+<div class="footer-school">
+<p class="footer-school-name">
+            CEIP Joaquín Tena Artigas
+          </p>
+<p>
+            Alcolea · Córdoba
+          </p>
+<a href="https://blogsaverroes.juntadeandalucia.es/ceipjoaquintenaartigas/" rel="noopener noreferrer" target="_blank">
+            Web oficial del Centro
+            <span aria-hidden="true">
+              ↗
+            </span>
+</a>
+</div>
+</div>
+</footer>
+  <script src="/js/main.js" defer></script>
+  <script>
+    /* Tamaño de lectura, comprobación visual y marcas personales. */
+    (() => {
+      'use strict';
+      const shell = document.querySelector('.cartilla-shell');
+      const practices = [...shell.querySelectorAll('[data-practice]')];
+      const blocks = [...shell.querySelectorAll('.reading-block')];
+      const key = 'ceipjta-cartilla-1-progreso-v1';
+      const sizeKey = 'ceipjta-cartilla-1-tamano-v1';
+      let completed = new Set();
+      let storageOK = true;
+      try {
+        const saved = JSON.parse(localStorage.getItem(key) || '[]');
+        if (Array.isArray(saved)) completed = new Set(saved.filter(id => practices.some(p => p.dataset.practice === id)));
+      } catch (_) { storageOK = false; }
+      function note() {
+        if (!storageOK) document.getElementById('storage-note').textContent = 'Las marcas se conservan solo mientras esta página está abierta.';
+      }
+      function save() {
+        try { localStorage.setItem(key, JSON.stringify([...completed])); } catch (_) { storageOK = false; }
+        note();
+      }
+      function update() {
+        practices.forEach(p => {
+          const done = completed.has(p.dataset.practice);
+          const button = p.querySelector('.done-btn');
+          button.setAttribute('aria-pressed', String(done));
+          button.textContent = done ? '✓ He practicado' : 'He practicado';
+        });
+        blocks.forEach((b, i) => {
+          const pages = [...b.querySelectorAll('[data-practice]')];
+          const n = pages.filter(p => completed.has(p.dataset.practice)).length;
+          shell.querySelectorAll(`[data-count="${i+1}"]`).forEach(el => {el.textContent = `${n} de ${pages.length} prácticas`;});
+        });
+        const track = shell.querySelector('.progress-track');
+        track.setAttribute('aria-valuenow', String(completed.size));
+        track.querySelector('.progress-fill').style.width = `${100*completed.size/practices.length}%`;
+        document.getElementById('total-progress').textContent = `${completed.size} de ${practices.length} prácticas realizadas.`;
+      }
+      practices.forEach(p => p.querySelector('.done-btn').addEventListener('click', () => {
+        const id = p.dataset.practice;
+        if (completed.has(id)) completed.delete(id); else completed.add(id);
+        save(); update();
+      }));
+      document.getElementById('reset-progress').addEventListener('click', () => {
+        if (!completed.size || !window.confirm('¿Quieres borrar todas tus marcas de lectura?')) return;
+        completed.clear(); save(); update();
+      });
+      function setSize(size, persist) {
+        if (!['2','2.5','3.2'].includes(size)) size = '2.5';
+        shell.style.setProperty('--reading', size + 'rem');
+        shell.querySelectorAll('.size-btn').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.size === size)));
+        if (persist) {try {localStorage.setItem(sizeKey,size);} catch (_) {}}
+      }
+      let size = '2.5';
+      try {size = localStorage.getItem(sizeKey) || size;} catch (_) {}
+      setSize(size,false);
+      shell.querySelectorAll('.size-btn').forEach(b => b.addEventListener('click', () => setSize(b.dataset.size,true)));
+      shell.querySelectorAll('.quiz').forEach(q => {
+        q.querySelectorAll('.picture-choice').forEach(button => button.addEventListener('click', () => {
+          q.querySelectorAll('.picture-choice').forEach(b => b.classList.remove('correct','wrong'));
+          const correct = button.dataset.correct === 'true';
+          button.classList.add(correct ? 'correct' : 'wrong');
+          q.querySelector('.feedback').textContent = correct ? '¡Muy bien!' : 'Prueba otra vez.';
+        }));
+      });
+      function revealHash() {
+        const id = location.hash.slice(1);
+        const target = document.getElementById(id);
+        if (!target) return;
+        const block = target.closest('.reading-block');
+        if (block) {block.open = true; requestAnimationFrame(() => target.scrollIntoView({block:'start'}));}
+      }
+      shell.querySelectorAll('a[href^="#bloque-"]').forEach(a => a.addEventListener('click', () => {
+        const block = document.getElementById(a.hash.slice(1));
+        if (block) block.open = true;
+      }));
+      window.addEventListener('hashchange', revealHash);
+      revealHash(); note(); update();
+    })();
+  </script>
+</body>
+</html>
