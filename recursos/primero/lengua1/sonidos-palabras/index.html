@@ -1,0 +1,1872 @@
+<!DOCTYPE html>
+<html lang="es">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <meta content="LNL1.6. G, gu, gü, j y h; cualidades, concordancia, descripciones y adivinanzas." name="description"/>
+  <title>
+   Jugamos con los sonidos y las palabras | Lengua 1.º | CEIP Joaquín Tena Artigas
+  </title>
+  <link href="/img/logo-centro.png" rel="icon" type="image/png"/>
+  <link href="/css/base.css" rel="stylesheet"/>
+  <style>
+   /* TIPOGRAFÍA ESCOLAR: fuentes del repositorio */
+    @font-face { font-family: Escolar; src: url('/fonts/Escolar_G.TTF') format('truetype'),
+           url('/fonts/Escolar_G.ttf') format('truetype'); font-weight: 400; font-display: swap; }
+    @font-face { font-family: Escolar; src: url('/fonts/Escolar_N.TTF') format('truetype'),
+           url('/fonts/Escolar_N.ttf') format('truetype'); font-weight: 700; font-display: swap; }
+    @font-face { font-family: EscolarP; src: url('/fonts/Escolar_P.TTF') format('truetype'),
+           url('/fonts/Escolar_P.ttf') format('truetype'); font-display: swap; }
+    @font-face { font-family: EscolarC; src: url('/fonts/Escolar_C.TTF') format('truetype'),
+           url('/fonts/Escolar_C.ttf') format('truetype'); font-display: swap; }
+    .lesson-page { background: #f3f7f4; color: #23332d; }
+    .lesson-shell { width: min(94%, 1150px); margin: 0 auto; padding: 1.5rem 0 3rem; }
+    .lesson-shell, .lesson-shell button, .lesson-shell input { font-family: Escolar, 'Comic Sans MS', cursive; }
+    .lesson-shell { font-size: 1.4rem; line-height: 1.6; }
+    .lesson-shell h1, .lesson-shell h2, .lesson-shell h3 { font-family: Escolar, 'Comic Sans MS', cursive; line-height: 1.25; }
+    .lesson-shell p { margin: .55rem 0 1rem; }
+    .lesson-hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 1.5rem; padding: clamp(1.25rem, 3vw, 2.5rem); background: linear-gradient(130deg,#005b31,#007d42); color: white; border-radius: 22px; }
+    .lesson-hero h1 { font-size: clamp(2rem,4vw,3rem); color: white; margin: .3rem 0; }
+    .topic-hero-image { width: min(19rem, 28vw); max-height: 240px; object-fit: contain; }
+    .hero-label { font-size: 1.15rem; }
+    .hero-vowels { font-size: 2.3rem; font-weight: 700; letter-spacing: .12em; }
+    .lesson-toc, .lesson-section { background: white; border: 1px solid #d5e4d9; border-radius: 18px; padding: clamp(1rem, 3vw, 1.75rem); margin: 1.4rem 0; box-shadow: 0 3px 12px #194d2b0b; scroll-margin-top: 1rem; }
+    .lesson-toc h2 { margin: 0 0 .7rem; color: #006c38; }
+    .toc-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 300px),1fr)); gap: .6rem; }
+    .toc-grid a { color: #075d34; background: #edf7ef; text-decoration: none; padding: .5rem .8rem; border-radius: 10px; }
+    .section-heading { color: #006b36; margin: 0 0 1rem; font-size: clamp(1.65rem, 3vw, 2.1rem); display: flex; align-items: center; gap: .65rem; }
+    .section-number { background: #00763c; color: white; padding: .18rem .55rem; border-radius: 8px; flex-shrink: 0; }
+    .activity-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; margin-top: 1rem; }
+    .exercise-card { background: #fff; border: 1px solid #d9e3da; border-radius: 14px; padding: 1rem; min-width: 0; }
+    .exercise-card h3 { color: #245c3b; margin: 0 0 .6rem; font-size: 1.25rem; }
+    .exercise-card p { margin: 0 0 .6rem; }
+    .type-tag { display: block; font-size: 1rem; color: #4a6054; margin-bottom: .35rem; }
+    .reading-box { background: #edf7ef; border: 1px solid #cce2d2; border-radius: 14px; padding: 1rem; margin: 1rem 0; }
+    .reading-box h3 { margin: 0 0 .6rem; color: #075d34; }
+    .story-pics { font-family: sans-serif; font-size: clamp(2rem,6vw,3rem); text-align: center; line-height: 1.5; }
+    audio { display: block; width: min(100%, 500px); margin: .8rem auto; }
+    .hint { color: #465e51; font-size: 1.1rem; }
+    .letters { font-size: clamp(2rem,5vw,3rem); font-weight: 400; line-height: 1.4; }
+    .picture { display: inline-block; font: 2.8rem/1.35 'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif; }
+    .vowel-grid { display: flex; flex-wrap: wrap; gap: .7rem; justify-content: center; }
+    .vowel-card { flex: 1 1 110px; max-width: 200px; display: flex; align-items: center; justify-content: center; flex-direction: column; background: white; border: 2px solid #cde2d3; border-radius: 14px; padding: .65rem; }
+    .read-rows > div { display: flex; align-items: center; gap: 1.3rem; border-bottom: 1px solid #cde2d3; padding: .5rem; }
+    .read-rows > div:last-child { border-bottom: 0; }
+    .centered { text-align: center; }
+    .answer-options { display: flex; flex-wrap: wrap; gap: .5rem; margin: .75rem 0; }
+    .answer-option, .action-button, .self-option { cursor: pointer; border: 2px solid #b6d2be; background: #f9fcfa; color: #203c2a; border-radius: 12px; padding: .45rem .8rem; min-height: 48px; font-size: 1.25rem; }
+    .answer-option { flex: 1 1 70px; }
+    .answer-option:hover, .action-button:hover, .self-option:hover { background: #e6f4ea; }
+    .answer-option.is-right { border-color: #16783a; background: #e1f4e7; }
+    .answer-option.is-wrong { border-color: #bc543f; background: #fff0ec; }
+    .feedback { min-height: 1.6em; color: #245c3b; font-size: 1.15rem; }
+    .answer-input { width: 4.5rem; padding: .2rem; font-size: 2rem; border: 2px solid #b6d2be; border-radius: 10px; text-align: center; }
+
+    .model, .dotted { text-align: center; overflow-wrap: anywhere; }
+    .dotted { font-family: EscolarP, Escolar, cursive; color: #647d6c; }
+    .outline { font-family: EscolarC, Escolar, cursive; }
+    .worksheet { border: 1px solid #d6e5da; border-radius: 14px; margin: .9rem 0; padding: 1rem; background: #fbfdfb; }
+    .worksheet h3 { margin: 0 0 .5rem; color: #006b36; }
+    .worksheet li { margin: .5rem 0; }
+    .self-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(200px,330px); gap: 1rem; align-items: center; }
+    .self-row { padding: .7rem 0; border-bottom: 1px solid #d6e5da; }
+    .self-options { display: flex; flex-wrap: wrap; gap: .45rem; }
+    .self-option { font-size: 1.08rem; text-align: left; }
+    .self-option[aria-pressed='true'] { background: #d7eddd; border-color: #00763c; box-shadow: inset 0 0 0 1px #00763c; }
+    .target { width: 100%; max-width: 330px; margin: auto; }
+    .lesson-shell :focus-visible { outline: 3px solid #be7117; outline-offset: 3px; }
+    .check-card { background: #f8fbf8; }
+    .breadcrumbs { font-size: 1rem; }
+    @media (max-width: 700px) { .activity-grid,.self-grid,.lesson-hero { grid-template-columns: 1fr; } .topic-hero-image { width: min(180px,55vw); margin: auto; } .lesson-shell { font-size: 1.3rem; } }
+    
+    /* Ajustes para sílabas, palabras y oraciones. */
+    .answer-input { width: min(100%, 12rem); }
+    .syllables { display: flex; flex-wrap: wrap; gap: .55rem; justify-content: center; }
+    .syllables span { background: white; border: 1px solid #cde2d3; border-radius: 10px; padding: .2rem .65rem; font-size: 2rem; }
+    .reading-text { font-size: clamp(1.7rem, 4vw, 2.4rem); line-height: 1.65; }
+
+    .writing-strip .model, .writing-strip .dotted { font-size: clamp(1.4rem, 3vw, 2rem); }
+  
+    /* TIPOGRAFÍA: prioridad sobre la hoja general. Los pictogramas conservan su fuente. */
+    .lesson-page .lesson-shell,
+    .lesson-page .lesson-shell :where(h1,h2,h3,h4,p,div,span,li,ol,ul,a,button,input,label,textarea,select,option,strong,em,small,summary,figcaption,td,th) {
+      font-family: Escolar, cursive !important;
+    }
+    .lesson-page .lesson-shell .dotted,
+    .lesson-page .lesson-shell .trace-guide {
+      font-family: EscolarP, Escolar, cursive !important;
+      font-weight: 400;
+    }
+    .lesson-page .lesson-shell .outline {
+      font-family: EscolarC, Escolar, cursive !important;
+      font-weight: 400;
+    }
+    .lesson-page .lesson-shell .picture,
+    .lesson-page .lesson-shell .story-pics {
+      font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif !important;
+    }
+
+    /* CALIGRAFÍA INTERACTIVA: modelo, repaso punteado y copia libre. */
+    .writing-strip {
+      display: block;
+      background: #f7fbf8;
+      border: 1px solid #c9ded0;
+      border-radius: 12px;
+      padding: .65rem;
+      margin: .8rem 0;
+      font-size: 1.1rem;
+      line-height: 1.35;
+      min-width: 0;
+    }
+    .writing-model { display: flex; flex-wrap: wrap; align-items: baseline; gap: .45rem .8rem; }
+    .writing-model .model { font-size: clamp(1.8rem, 4vw, 2.4rem); color: #204c32; }
+    .writing-pads { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; margin-top: .5rem; }
+    .writing-strip.long .writing-pads { grid-template-columns: minmax(0, 1fr); }
+    .writing-pad { min-width: 0; }
+    .writing-pad label { display: block; color: #245c3b; margin-bottom: .2rem; font-weight: 700; }
+    .writing-board {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: #fff;
+      border: 1px solid #a8c5b1;
+      border-radius: 8px;
+      box-sizing: border-box;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: crosshair;
+    }
+    .writing-board * { pointer-events: none; }
+    .trace-guide { fill: #607d69; font-size: 76px; white-space: normal; }
+    .writing-tools { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .35rem; }
+    .writing-tools button { border: 1px solid #a8c5b1; background: white; color: #245c3b; border-radius: 8px; padding: .2rem .55rem; min-height: 40px; cursor: pointer; }
+    .writing-tools button:disabled { opacity: .45; cursor: default; }
+    .writing-note { font-size: 1rem; color: #465e51; margin: .3rem 0 0 !important; }
+    @media (max-width: 480px) { .writing-pads { grid-template-columns: minmax(0, 1fr); } }
+  
+    .lesson-page .lesson-shell .hero-vowels { font-size: clamp(1.6rem, 3.2vw, 2.3rem); overflow-wrap: anywhere; letter-spacing: normal; }
+    .answer-input { width: min(100%, 12rem); }
+    .answer-option .letters { font-size: clamp(1.35rem, 3vw, 2rem); overflow-wrap: anywhere; }
+</style>
+ </head>
+ <body>
+  <!-- ENLACE DE ACCESIBILIDAD -->
+  <a class="skip-link" href="#contenido-principal">
+   Ir al contenido principal
+  </a>
+  <!-- BANNER PRINCIPAL -->
+  <header class="site-banner">
+   <a aria-label="Ir a la página de inicio" href="/">
+    <img alt="CEIP Joaquín Tena Artigas - Alcolea, Córdoba" class="banner-image" src="/img/banner-principal.png"/>
+   </a>
+  </header>
+  <!-- NAVEGACIÓN PRINCIPAL -->
+  <div class="navigation-wrapper">
+   <div class="navigation-container">
+    <a aria-label="Ir a la página de inicio" class="navigation-logo" href="/">
+     <img alt="" src="/img/logo-centro.png"/>
+    </a>
+    <button aria-controls="main-navigation" aria-expanded="false" aria-label="Abrir menú de navegación" class="menu-toggle" type="button">
+     <span>
+     </span>
+     <span>
+     </span>
+     <span>
+     </span>
+    </button>
+    <nav aria-label="Navegación principal" class="main-navigation" id="main-navigation">
+     <ul>
+      <li class="nav-green">
+       <a href="/">
+        Inicio
+       </a>
+      </li>
+      <li class="nav-yellow">
+       <a href="/familias/">
+        Familias
+       </a>
+      </li>
+      <li class="nav-blue">
+       <a aria-current="page" href="/recursos/">
+        LNL1.6
+       </a>
+      </li>
+      <li class="nav-red">
+       <a href="https://profesorado.ceipjta.com/" rel="noopener noreferrer" target="_blank">
+        <span aria-hidden="true">
+         🔒
+        </span>
+        Área privada Profesorado
+       </a>
+      </li>
+     </ul>
+    </nav>
+   </div>
+  </div>
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="lesson-page" id="contenido-principal">
+   <div class="lesson-shell">
+    <nav aria-label="Migas de pan" class="breadcrumbs">
+     <ol>
+      <li>
+       <a href="/">
+        Inicio
+       </a>
+      </li>
+      <li>
+       <a href="/recursos/">
+        Recursos educativos
+       </a>
+      </li>
+      <li>
+       <a href="/recursos/primero/">
+        1.º de Primaria
+       </a>
+      </li>
+      <li>
+       <a href="/recursos/primero/lengua1/">
+        Lengua
+       </a>
+      </li>
+      <li aria-current="page">
+       LNL1.6
+      </li>
+     </ol>
+    </nav>
+    <!-- PORTADA -->
+    <section aria-labelledby="lesson-title" class="lesson-hero">
+     <div>
+      <span class="hero-label">
+       Lengua · 1.º de Primaria · LNL1.6
+      </span>
+      <h1 id="lesson-title">
+       Jugamos con los sonidos y las palabras
+      </h1>
+      <p>
+       Aprendemos nuevas grafías, describimos y jugamos con las adivinanzas.
+      </p>
+      <div class="hero-vowels">
+       g · gu · gü · j · h
+      </div>
+     </div>
+     <img alt="Tomatito" class="topic-hero-image" onerror="this.onerror=null;this.src='/img/tomatito/lengua.png'" src="/img/tomatito/tomatito-sonidos-palabras.png"/>
+    </section>
+    <div class="reading-box">
+     <p>
+      <strong>
+       Para empezar:
+      </strong>
+      el docente o la familia lee los enunciados y las palabras de apoyo oral. Lee tú las palabras y oraciones con las letras que ya conoces.
+     </p>
+     <p>
+      <strong>
+       Nuestro reto:
+      </strong>
+      crear un libro de adivinanzas ilustradas.
+     </p>
+    </div>
+    <!-- ÍNDICE DE CONTENIDOS -->
+    <nav aria-label="Índice de contenidos" class="lesson-toc">
+     <h2>
+      ¿Qué vamos a aprender?
+     </h2>
+     <div class="toc-grid">
+      <a href="#sec-1">1.1 Recordamos lo aprendido y escuchamos</a>
+      <a href="#sec-2">1.2 La g: ga, go y gu</a>
+      <a href="#sec-3">1.3 Gue, gui, güe y güi. Primera lectura</a>
+      <a href="#sec-4">1.4 Ge, gi y la letra j</a>
+      <a href="#sec-5">1.5 La letra h</a>
+      <a href="#sec-6">1.6 Las palabras que expresan cualidades</a>
+      <a href="#sec-7">1.7 Concordancia. Segunda lectura</a>
+      <a href="#sec-8">1.8 Descripciones, adivinanzas y poemas</a>
+      <a href="#repaso">
+       Repasamos lo aprendido
+      </a>
+      <a href="#comprueba">
+       Comprueba lo aprendido
+      </a>
+      <a href="#autoevaluacion">
+       Autoevaluación
+      </a>
+     </div>
+    </nav>
+    <!-- APARTADO 1.1 -->
+    <section class="lesson-section" id="sec-1">
+  <h2 class="section-heading"><span class="section-number">1.1</span> Recordamos lo aprendido y escuchamos</h2>
+  <p>Repasamos las sílabas de la unidad anterior. Escucha después el cuento.</p><div class="syllables"><span>casa</span><span>queso</span><span>cinta</span><span>taza</span><span>zumo</span><span>coco</span></div><div class="reading-box"><h3>Escucha el cuento: El juego de las pistas</h3><div class="story-pics" aria-hidden="true">🎧</div><audio controls preload="none" src="/media/lnl-1.6-juego-pistas.mp3">Tu navegador no admite audio.</audio><p class="hint">Escucha dos veces. No tienes que leer el cuento.</p><details><summary>Texto para el docente o la familia</summary><p>Tomatito y Julia preparan un juego de adivinanzas. Julia dibuja un gato de color gris y esconde el dibujo dentro de una caja. Tomatito da tres pistas: tiene bigotes, cuatro patas y una cola. Hugo escucha con atención y adivina que es un gato. Después Hugo dibuja una guitarra y todos inventan pistas sobre ella. Al final reúnen los dibujos y las adivinanzas en un libro para la biblioteca de clase.</p></details></div>
+  <div class="activity-grid">
+    <article class="exercise-card interactive">
+      <span class="type-tag">En la pantalla</span>
+      <h3>Actividad 1</h3>
+      <p>¿Qué animal dibuja Julia?</p>
+      <div class="answer-options" role="group" aria-label="Opciones de respuesta">
+  <button type="button" class="answer-option" aria-pressed="false" data-correct="true"><span class="picture" role="img" aria-label="gato">🐈</span></button>
+  <button type="button" class="answer-option" aria-pressed="false" data-correct="false"><span class="picture" role="img" aria-label="perro">🐕</span></button>
+  <button type="button" class="answer-option" aria-pressed="false" data-correct="false"><span class="picture" role="img" aria-label="pez">🐟</span></button>
+</div><div aria-live="polite" class="feedback" role="status"></div>
+    </article>
+    <article class="exercise-card interactive">
+      <span class="type-tag">En la pantalla</span>
+      <h3>Actividad 2</h3>
+      <p>¿Qué dibuja Hugo?</p>
+      <div class="answer-options" role="group" aria-label="Opciones de respuesta">
+  <button type="button" class="answer-option" aria-pressed="false" data-correct="false"><span class="picture" role="img" aria-label="piano">🎹</span></button>
+  <button type="button" class="answer-option" aria-pressed="false" data-correct="true"><span class="picture" role="img" aria-label="guitarra">🎸</span></button>
+  <button type="button" class="answer-option" aria-pressed="false" data-correct="false"><span class="picture" role="img" aria-label="tambor">🥁</span></button>
+</div><div aria-live="polite" class="feedback" role="status"></div>
+    </article>
+    <article class="exercise-card interactive">
+      <span class="type-tag">En la pantalla</span>
+      <h3>Actividad 3</h3>
+      <p>¿Qué palabra tiene que?</p>
+      <div class="answer-options" role="group" aria-label="Opciones de respuesta">
+  <button type="button" class="answer-option" aria-pressed="false" data-correct="false"><span class="letters">coco</span></button>
+  <button type="button" class="answer-option" aria-pressed="false" data-correct="false"><span class="letters">cinta</span></button>
+  <button type="button" class="answer-option" aria-pressed="false" data-correct="true"><span class="letters">queso</span></button>
+</div><div aria-live="polite" class="feedback" role="status"></div>
+    </article>
+    <article class="exercise-card interactive">
+      <span class="type-tag">En la pantalla</span>
+      <h3>Actividad 4</h3>
+      <p>Une ta + za. Escribe la palabra.</p>
+      <div class="answer-options"><input class="answer-input" aria-label="Escribe tu respuesta" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-answer="taza"><button type="button" class="action-button check-input">Comprobar</button></div><div aria-live="polite" class="feedback" role="status"></div>
+    </article>
+    <article class="exercise-card">
+      <span class="type-tag">Oral · cuaderno</span>
+      <h3>Actividad 5</h3>
+      <p>Cuenta las tres pistas del gato. Inventa otra pista.</p>
+      
+    </article>
+    <article class="exercise-card">
+      <span class="type-tag">En la pantalla · cuaderno</span>
+      <h3>Actividad 6</h3>
+      <p>Repasa y copia las palabras de la unidad anterior.</p>
+      <p class="writing-note">Repasa y copia con el dedo, el ratón o el lápiz digital. También puedes hacerlo en el cuaderno.</p>
+<div class="writing-strip">
+  <div class="writing-model"><span>Modelo:</span> <span class="model">queso</span></div>
+  <div class="writing-pads">
+    <div class="writing-pad">
+      <label id="writing-1-trace-label">Repasa</label>
+      <svg class="writing-board" role="img" aria-labelledby="writing-1-trace-label writing-1-trace-title" viewBox="0 0 245 112">
+        <title id="writing-1-trace-title">Pauta de escritura: queso</title>
+        <path d="M 0 25 H 245 M 0 102 H 245" fill="none" stroke="#d5e4d9" stroke-width="1"/>
+        <path d="M 0 50 H 245 M 0 76 H 245" fill="none" stroke="#9abca4" stroke-width="1"/>
+        <text class="trace-guide" x="16" y="76" xml:space="default">queso</text>
+        <g class="writing-ink"></g>
+      </svg>
+      <div class="writing-tools"><button class="writing-undo" type="button" disabled>Deshacer</button> <button class="writing-clear" type="button" disabled>Borrar</button></div>
+    </div>
+    <div class="writing-pad">
+      <label id="writing-1-copy-label">Copia</label>
+      <svg class="writing-board" role="img" aria-labelledby="writing-1-copy-label writing-1-copy-title" viewBox="0 0 245 112">
+        <title id="writing-1-copy-title">Pauta de escritura: queso</title>
+        <path d="M 0 25 H 245 M 0 102 H 245" fill="none" stroke="#d5e4d9" stroke-width="1"/>
+        <path d="M 0 50 H 245 M 0 76 H 245" fill="none" stroke="#9abca4" stroke-width="1"/>
+        
+        <g class="writing-ink"></g>
+      </svg>
+      <div class="writing-tools"><button class="writing-undo" type="button" disabled>Deshacer</button> <button class="writing-clear" type="button" disabled>Borrar</button></div>
+    </div>
+  </div>
+</div>
+<div class="writing-strip">
+  <div class="writing-model"><span>Modelo:</span> <span class="model">cinta</span></div>
+  <div class="writing-pads">
+    <div class="writing-pad">
+      <label id="writing-2-trace-label">Repasa</label>
+      <svg class="writing-board" role="img" aria-labelledby="writing-2-trace-label writing-2-trace-title" viewBox="0 0 245 112">
+        <title id="writing-2-trace-title">Pauta de escritura: cinta</title>
+        <path d="M 0 25 H 245 M 0 102 H 245" fill="none" stroke="#d5e4d9" stroke-width="1"/>
+        <path d="M 0 50 H 245 M 0 76 H 245" fill="none" stroke="#9abca4" stroke-width="1"/>
+        <text class="trace-guide" x="16" y="76" xml:space="default">cinta</text>
+        <g class="writing-ink"></g>
+      </svg>
+      <div class="writing-tools"><button class="writing-undo" type="button" disabled>Deshacer</button> <button class="writing-clear" type="button" disabled>Borrar</button></div>
+    </div>
+    <div class="writing-pad">
+      <label id="writing-2-copy-label">Copia</label>
+      <svg class="writing-board" role="img" aria-labelledby="writing-2-copy-label writing-2-copy-title" viewBox="0 0 245 112">
+        <title id="writing-2-copy-title">Pauta de escritura: cinta</title>
+        <path d="M 0 25 H 245 M 0 102 H 245" fill="none" stroke="#d5e4d9" stroke-width="1"/>
+        <path d="M 0 50 H 245 M 0 76 H 245" fill="none" stroke="#9abca4" stroke-width="1"/>
+        
+        <g class="writing-ink"></g>
+      </svg>
+      <div class="writing-tools"><button class="writing-undo" type="button" disabled>Deshacer</button> <button class="writing-clear" type="button" disabled>Borrar</button></div>
+    </div>
+  </div>
+</div>
+
+    </article>
+  </div>
+</section>
+    <!-- APARTADO 1.2 -->
+    <section class="lesson-section" id="sec-2">
+  <h2 class="section-heading"><span class="section-number">1.2</span> La g: ga, go y gu</h2>
+  <p>La g con a, o y u suena como en gato. Lee las sílabas y las palabras.</p><div class="reading-box"><div class="syllables"><span>G g</span><span>ga</span><span>go</span><span>gu</span></div><div class="syllables"><span>gato</span><span>goma</span><span>gusano</span><span>gota</span><span>lago</span></div><div class="story-pics">🐈 💧 🐛</div></div>
+  <div class="activity-grid">
+    <article class="exercise-card interactive">
+      <span class="type-tag">En la pantalla</span>
+      <h3>Actividad 1</h3>
+      <p>¿Con qué sílaba empieza gato?</p>
+      <div class="answer-options" role="group" aria-label="Opciones de respuesta">
+  <button type="button" class="answer-option" aria-pressed="false" data-correct="false"><span class="letters">go</span></button>
+  <button type="button" class="answer-option" aria-pressed="false" data-correct="true"><span class="letters">ga</span></button>
+  <button type="button" class="answer-option" aria-pressed="false" data-correct="false"><span class="letters">gu</span></button>
+</div><div aria-live="polite" class="feedback" role="status"></div>
+    </article>
+    <article class="exercise-card interactive">
+      <span class="type-tag">En la pantalla</span>
+      <h3>Actividad 2</h3>
+      <p>Lee gusano y señala el dibujo.</p>
+      <div class="answer-options" role="group" aria-label="Opciones de respuesta">
+  <button type="button" class="answer-option" aria-pressed="false" data-correct="false"><span class="picture" role="img" aria-label="gato">🐈</span></button>
+  <button type="button" class="answer-option" aria-pressed="false" data-correct="true"><span class="picture" role="img" aria-label="gusano">🐛</span></button>
+  <button type="button" class="answer-option" aria-pressed="false" data-correct="false"><span class="picture" role="img" aria-label="gota">💧</span></button>
+</div><div aria-live="polite" class="feedback" role="status"></div>
+    </article>
+    <article class="exercise-card interactive">
+      <span class="type-tag">En la pantalla</span>
+      <h3>Actividad 3</h3>
+      <p>Completa: go + ma.</p>
+      <div class="answer-options"><input class="answer-input" aria-label="Escribe tu respuesta" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-answer="goma"><button type="button" class="action-button check-input">Comprobar</button></div><div aria-live="polite" class="feedback" role="status"></div>
+    </article>
+    <article class="exercise-card">
+      <span class="type-tag">Oral</span>
+      <h3>Actividad 4</h3>
+      <p>Di palabras que comiencen como gato, goma y gusano. Da una palmada por cada sílaba.</p>
+      
+    </article>
+    <article class="exercise-card">
+      <span class="type-tag">En la pantalla · cuaderno</span>
+      <h3>Actividad 5</h3>
+      <p>Repasa y copia la letra y las sílabas.</p>
+      <p class="writing-note">Repasa y copia con el dedo, el ratón o el lápiz digital. También puedes hacerlo en el cuaderno.</p>
+<div class="writing-strip">
+  <div class="writing-model"><span>Modelo:</span> <span class="model">G g</span></div>
+  <div class="writing-pads">
+    <div class="writing-pad">
+      <label id="writing-3-trace-label">Repasa</label>
+      <svg class="writing-board" role="img" aria-labelledby="writing-3-trace-label writing-3-trace-title" viewBox="0 0 245 112">
+        <title id="writing-3-trace-title">Pauta de escritura: G g</title>
+        <path d="M 0 25 H 245 M 0 102 H 245" fill="none" stroke="#d5e4d9" stroke-width="1"/>
+        <path d="M 0 50 H 245 M 0 76 H 245" fill="none" stroke="#9abca4" stroke-width="1"/>
+        <text class="trace-guide" x="16" y="76" xml:space="default">G g</text>
+        <g class="writing-ink"></g>
+      </svg>
+      <div class="writing-tools"><button class="writing-undo" type="button" disabled>Deshacer</button> <button class="writing-clear" type="button" disabled>Borrar</button></div>
+    </div>
+    <div class="writing-pad">
+      <label id="writing-3-copy-label">Copia</label>
+      <svg class="writing-board" role="img" aria-labelledby="writing-3-copy-label writing-3-copy-title" viewBox="0 0 245 112">
+        <title id="writing-3-copy-title">Pauta de escritura: G g</title>
+        <path d="M 0 25 H 245 M 0 102 H 245" fill="none" stroke="#d5e4d9" stroke-width="1"/>
+        <path d="M 0 50 H 245 M 0 76 H 245" fill="none" stroke="#9abca4" stroke-width="1"/>
+        
+        <g class="writing-ink"></g>
+      </svg>
+      <div class="writing-tools"><button class="writing-undo" type="button" disabled>Deshacer</button> <button class="writing-clear" type="button" disabled>Borrar</button></div>
+    </div>
+  </div>
+</div>
+<div class="writing-strip long">
+  <div class="writing-model"><span>Modelo:</span> <span class="model">ga go gu</span></div>
+  <div class="writing-pads">
+    <div class="writing-pad">
+      <label id="writing-4-trace-label">Repasa</label>
+      <svg class="writing-board" role="img" aria-labelledby="writing-4-trace-label writing-4-trace-title" viewBox="0 0 313 112">
+        <title id="writing-4-trace-title">Pauta de escritura: ga go gu</title>
+        <path d="M 0 25 H 313 M 0 102 H 313" fill="none" stroke="#d5e4d9" stroke-width="1"/>
+        <path d="M 0 50 H 313 M 0 76 H 313" fill="none" stroke="#9abca4" stroke-width="1"/>
+        <text class="trace-guide" x="16" y="76" xml:space="default">ga go gu</text>
+        <g class="writing-ink"></g>
+      </svg>
+      <div class="writing-tools"><button class="writing-undo" type="button" disabled>Deshacer</button> <button class="writing-clear" type="button" disabled>Borrar</button></div>
+    </div>
+    <div class="writing-pad">
+      <label id="writing-4-copy-label">Copia</label>
+      <svg class="writing-board" role="img" aria-labelledby="writing-4-copy-label writing-4-copy-title" viewBox="0 0 313 112">
+        <title id="writing-4-copy-title">Pauta de escritura: ga go gu</title>
+        <path d="M 0 25 H 313 M 0 102 H 313" fill="none" stroke="#d5e4d9" stroke-width="1"/>
+        <path d="M 0 50 H 313 M 0 76 H 313" fill="none" stroke="#9abca4" stroke-width="1"/>
+        
+        <g class="writing-ink"></g>
+      </svg>
+      <div class="writing-tools"><button class="writing-undo" type="button" disabled>Deshacer</button> <button class="writing-clear" type="button" disabled>Borrar</button></div>
+    </div>
+  </div>
+</div>
+
+    </article>
+    <article class="exercise-card">
+      <span class="type-tag">En la pantalla · cuaderno</span>
+      <h3>Actividad 6</h3>
+      <p>Repasa y copia las palabras.</p>
+      <p class="writing-note">Repasa y copia con el dedo, el ratón o el lápiz digital. También puedes hacerlo en el cuaderno.</p>
+<div class="writing-strip">
+  <div class="writing-model"><span>Modelo:</span> <span class="model">gato</span></div>
+  <div class="writing-pads">
+    <div class="writing-pad">
+      <label id="writing-5-trace-label">Repasa</label>
+      <svg class="writing-board" role="img" aria-labelledby="writing-5-trace-label writing-5-trace-title" viewBox="0 0 245 112">
+        <title id="writing-5-trace-title">Pauta de escritura: gato</title>
+        <path d="M 0 25 H 245 M 0 102 H 245" fill="none" stroke="#d5e4d9" stroke-width="1"/>
+        <path d="M 0 50 H 245 M 0 76 H 245" fill="none" stroke="#9abca4" stroke-width="1"/>
+        <text class="trace-guide" x="16" y="76" xml:space="default">gato</text>
+        <g class="writing-ink"></g>
+      </svg>
+      <div class="writing-tools"><button class="writing-undo" type="button" disabled>Deshacer</button> <button class="writing-clear" type="button" disabled>Borrar</button></div>
+    </div>
+    <div class="writing-pad">
+      <label id="writing-5-copy-label">Copia</label>
+      <svg class="writing-board" role="img" aria-labelledby="writing-5-copy-label writing-5-copy-title" viewBox="0 0 245 112">
+        <title id="writing-5-copy-title">Pauta de escritura: gato</title>
+        <path d="M 0 25 H 245 M 0 102 H 245" fill="none" stroke="#d5e4d9" stroke-width="1"/>
+        <path d="M 0 50 H 245 M 0 76 H 245" fill="none" stroke="#9abca4" stroke-width="1"/>
+        
+        <g class="writing-ink"></g>
+      </svg>
+      <div class="writing-tools"><button class="writing-undo" type="button" disabled>Deshacer</button> <button class="writing-clear" type="button" disabled>Borrar</button></div>
+    </div>
+  </div>
+</div>
+<div class="writing-strip">
+  <div class="writing-model"><span>Modelo:</span> <span class="model">gusano</span></div>
+  <div class="writing-pads">
+    <div class="writing-pad">
+      <label id="writing-6-trace-label">Repasa</label>
+      <svg class="writing-board" role="img" aria-labelledby="writing-6-trace-label writing-6-trace-title" viewBox="0 0 277 112">
+        <title id="writing-6-trace-title">Pauta de escritura: gusano</title>
+        <path d="M 0 25 H 277 M 0 102 H 277" fill="none" stroke="#d5e4d9" stroke-width="1"/>
+        <path d="M 0 50 H 277 M 0 76 H 277" fill="none" stroke="#9abca4" stroke-width="1"/>
+        <text class="trace-guide" x="16" y="76" xml:space="default">gusano</text>
+        <g class="writing-ink"></g>
+      </svg>
+      <div class="writing-tools"><button class="writing-undo" type="button" disabled>Deshacer</button> <button class="writing-clear" type="button" disabled>Borrar</button></div>
+    </div>
+    <div class="writing-pad">
+      <label id="writing-6-copy-label">Copia</label>
+      <svg class="writing-board" role="img" aria-labelledby="writing-6-copy-label writing-6-copy-title" viewBox="0 0 277 112">
+        <title id="writing-6-copy-title">Pauta de escritura: gusano</title>
+        <path d="M 0 25 H 277 M 0 102 H 277" fill="none" stroke="#d5e4d9" stroke-width="1"/>
+        <path d="M 0 50 H 277 M 0 76 H 277" fill="none" stroke="#9abca4" stroke-width="1"/>
+        
+        <g class="writing-ink"></g>
+      </svg>
+      <div class="writing-tools"><button class="writing-undo" type="button" disabled>Deshacer</button> <button class="writing-clear" type="button" disabled>Borrar</button></div>
+    </div>
+  </div>
+</div>
+
+    </article>
+  </div>
+</section>
+    <!-- APARTADO 1.3 -->
+    <section class="lesson-section" id="sec-3">
+  <h2 class="section-heading"><span class="section-number">1.3</span> Gue, gui, güe y güi. Primera lectura</h2>
+  <p>En gue y gui la u no suena. En güe y güi sí suena: los dos puntitos se llaman diéresis.</p><div class="reading-box"><div class="syllables"><span>gue</span><span>gui</span><span>güe</span><span>güi</span></div><div class="syllables"><span>manguera</span><span>guitarra</span><span>pingüino</span><span>desagüe</span></div></div><div class="reading-box"><h3>Primera lectura: El pingüino de papel</h3><div class="read-rows letters"><div>Guido toca la guitarra.</div><div>Gabi mira un pingüino de papel.</div><div>El pingüino está en una mesa.</div></div></div>
+  <div class="activity-grid">
+    <article class="exercise-card interactive">
+      <span class="type-tag">En la pantalla</span>
+      <h3>Actividad 1</h3>
+      <p>¿En qué sílaba suena la u?</p>
+      <div class="answer-options" role="group" aria-label="Opciones de respuesta">
+  <button type="button" class="answer-option" aria-pressed="false" data-correct="false"><span class="letters">gui</span></button>
+  <button type="button" class="answer-option" aria-pressed="false" data-correct="false"><span class="letters">gue</span></button>
+  <button type="button" class="answer-option" aria-pressed="false" data-correct="true"><span class="letters">güi</span></button>
+</div><div aria-live="polite" class="feedback" role="status"></div>
+    </article>
+    <article class="exercise-card interactive">
+      <span class="type-tag">En la pantalla</span>
+      <h3>Actividad 2</h3>
+      <p>Completa: man___ra.</p>
+      <div class="answer-options" role="group" aria-label="Opciones de respuesta">
+  <button type="button" class="answer-option" aria-pressed="false" data-correct="false"><span class="letters">ge</span></button>
+  <button type="button" class="answer-option" aria-pressed="false" data-correct="true"><span class="letters">gue</span></button>
+  <button type="button" class="answer-option" aria-pressed="false" data-correct="false"><span class="letters">güe</span></button>
+</div><div aria-live="polite" class="feedback" role="status"></div>
+    </article>
+    <article class="exercise-card interactive">
+      <span class="type-tag">En la pantalla</span>
+      <h3>Actividad 3</h3>
+      <p>¿Qué toca Guido?</p>
+      <div class="answer-options" role="group" aria-label="Opciones de respuesta">
+  <button type="button" class="answer-option" aria-pressed="false" data-correct="true"><span class="letters">una guitarra</span></button>
+  <button type="button" class="answer-option" aria-pressed="false" data-correct="false"><span class="letters">una goma</span></button>
+  <button type="button" class="answer-option" aria-pressed="false" data-correct="false"><span class="letters">un tambor</span></button>
+</div><div aria-live="polite" class="feedback" role="status"></div>
+    </article>
+    <article class="exercise-card interactive">
+      <span class="type-tag">En la pantalla</span>
+      <h3>Actividad 4</h3>
+      <p>¿Dónde está el pingüino?</p>
+      <div class="answer-options" role="group" aria-label="Opciones de respuesta">
+  <button type="button" class="answer-option" aria-pressed="false" data-correct="false"><span class="letters">en una cama</span></button>
+  <button type="button" class="answer-option" aria-pressed="false" data-correct="true"><span class="letters">en una mesa</span></button>
+  <button type="button" class="answer-option" aria-pressed="false" data-correct="false"><span class="letters">en una maleta</span></button>
+</div><div aria-live="polite" class="feedback" role="status"></div>
+    </article>
+    <article class="exercise-card">
+      <span class="type-tag">En la pantalla · cuaderno</span>
+      <h3>Actividad 5</h3>
+      <p>Repasa y copia las combinaciones.</p>
+      <p class="writing-note">Repasa y copia con el dedo, el ratón o el lápiz digital. También puedes hacerlo en el cuaderno.</p>
+<div class="writing-strip">
+  <div class="writing-model"><span>Modelo:</span> <span class="model">gue gui</span></div>
+  <div class="writing-pads">
+    <div class="writing-pad">
+      <label id="writing-7-trace-label">Repasa</label>
+      <svg class="writing-board" role="img" aria-labelledby="writing-7-trace-label writing-7-trace-title" viewBox="0 0 274 112">
+        <title id="writing-7-trace-title">Pauta de escritura: gue gui</title>
+        <path d="M 0 25 H 274 M 0 102 H 274" fill="none" stroke="#d5e4d9" stroke-width="1"/>
+        <path d="M 0 50 H 274 M 0 76 H 274" fill="none" stroke="#9abca4" stroke-width="1"/>
+        <text class="trace-guide" x="16" y="76" xml:space="default">gue gui</text>
+        <g class="writing-ink"></g>
+      </svg>
+      <div class="writing-tools"><button class="writing-undo" type="button" disabled>Deshacer</button> <button class="writing-clear" type="button" disabled>Borrar</button></div>
+    </div>
+    <div class="writing-pad">
+      <label id="writing-7-copy-label">Copia</label>
+      <svg class="writing-board" role="img" aria-labelledby="writing-7-copy-label writing-7-copy-title" viewBox="0 0 274 112">
+        <title id="writing-7-copy-title">Pauta de escritura: gue gui</title>
+        <path d="M 0 25 H 274 M 0 102 H 274" fill="none" stroke="#d5e4d9" stroke-width="1"/>
+        <path d="M 0 50 H 274 M 0 76 H 274" fill="none" stroke="#9abca4" stroke-width="1"/>
+        
+        <g class="writing-ink"></g>
+      </svg>
+      <div class="writing-tools"><button class="writing-undo" type="button" disabled>Deshacer</button> <button class="writing-clear" type="button" disabled>Borrar</button></div>
+    </div>
+  </div>
+</div>
+<div class="writing-strip">
+  <div class="writing-model"><span>Modelo:</span> <span class="model">güe güi</span></div>
+  <div class="writing-pads">
+    <div class="writing-pad">
+      <label id="writing-8-trace-label">Repasa</label>
+      <svg class="writing-board" role="img" aria-labelledby="writing-8-trace-label writing-8-trace-title" viewBox="0 0 274 112">
+        <title id="writing-8-trace-title">Pauta de escritura: güe güi</title>
+        <path d="M 0 25 H 274 M 0 102 H 274" fill="none" stroke="#d5e4d9" stroke-width="1"/>
+        <path d="M 0 50 H 274 M 0 76 H 274" fill="none" stroke="#9abca4" stroke-width="1"/>
+        <text class="trace-guide" x="16" y="76" xml:space="default">güe güi</text>
+        <g class="writing-ink"></g>
+      </svg>
+      <div class="writing-tools"><button class="writing-undo" type="button" disabled>Deshacer</button> <button class="writing-clear" type="button" disabled>Borrar</button></div>
+    </div>
+    <div class="writing-pad">
+      <label id="writing-8-copy-label">Copia</label>
+      <svg class="writing-board" role="img" aria-labelledby="writing-8-copy-label writing-8-copy-title" viewBox="0 0 274 112">
+        <title id="writing-8-copy-title">Pauta de escritura: güe güi</title>
+        <path d="M 0 25 H 274 M 0 102 H 274" fill="none" stroke="#d5e4d9" stroke-width="1"/>
+        <path d="M 0 50 H 274 M 0 76 H 274" fill="none" stroke="#9abca4" stroke-width="1"/>
+        
+        <g class="writing-ink"></g>
+      </svg>
+      <div class="writing-tools"><button class="writing-undo" type="button" disabled>Deshacer</button> <button class="writing-clear" type="button" disabled>Borrar</button></div>
+    </div>
+  </div>
+</div>
+
+    </article>
+    <article class="exercise-card">
+      <span class="type-tag">En la pantalla · cuaderno</span>
+      <h3>Actividad 6</h3>
+      <p>Repasa y copia las palabras de la lectura.</p>
+      <p class="writing-note">Repasa y copia con el dedo, el ratón o el lápiz digital. También puedes hacerlo en el cuaderno.</p>
+<div class="writing-strip long">
+  <div class="writing-model"><span>Modelo:</span> <span class="model">guitarra</span></div>
+  <div class="writing-pads">
+    <div class="writing-pad">
+      <label id="writing-9-trace-label">Repasa</label>
+      <svg class="writing-board" role="img" aria-labelledby="writing-9-trace-label writing-9-trace-title" viewBox="0 0 307 112">
+        <title id="writing-9-trace-title">Pauta de escritura: guitarra</title>
+        <path d="M 0 25 H 307 M 0 102 H 307" fill="none" stroke="#d5e4d9" stroke-width="1"/>
+        <path d="M 0 50 H 307 M 0 76 H 307" fill="none" stroke="#9abca4" stroke-width="1"/>
+        <text class="trace-guide" x="16" y="76" xml:space="default">guitarra</text>
+        <g class="writing-ink"></g>
+      </svg>
+      <div class="writing-tools"><button class="writing-undo" type="button" disabled>Deshacer</button> <button class="writing-clear" type="button" disabled>Borrar</button></div>
+    </div>
+    <div class="writing-pad">
+      <label id="writing-9-copy-label">Copia</label>
+      <svg class="writing-board" role="img" aria-labelledby="writing-9-copy-label writing-9-copy-title" viewBox="0 0 307 112">
+        <title id="writing-9-copy-title">Pauta de escritura: guitarra</title>
+        <path d="M 0 25 H 307 M 0 102 H 307" fill="none" stroke="#d5e4d9" stroke-width="1"/>
+        <path d="M 0 50 H 307 M 0 76 H 307" fill="none" stroke="#9abca4" stroke-width="1"/>
+        
+        <g class="writing-ink"></g>
+      </svg>
+      <div class="writing-tools"><button class="writing-undo" type="button" disabled>Deshacer</button> <button class="writing-clear" type="button" disabled>Borrar</button></div>
+    </div>
+  </div>
+</div>
+<div class="writing-strip long">
+  <div class="writing-model"><span>Modelo:</span> <span class="model">pingüino</span></div>
+  <div class="writing-pads">
+    <div class="writing-pad">
+      <label id="writing-10-trace-label">Repasa</label>
+      <svg class="writing-board" role="img" aria-labelledby="writing-10-trace-label writing-10-trace-title" viewBox="0 0 332 112">
+        <title id="writing-10-trace-title">Pauta de escritura: pingüino</title>
+        <path d="M 0 25 H 332 M 0 102 H 332" fill="none" stroke="#d5e4d9" stroke-width="1"/>
+        <path d="M 0 50 H 332 M 0 76 H 332" fill="none" stroke="#9abca4" stroke-width="1"/>
+        <text class="trace-guide" x="16" y="76" xml:space="default">pingüino</text>
+        <g class="writing-ink"></g>
+      </svg>
+      <div class="writing-tools"><button class="writing-undo" type="button" disabled>Deshacer</button> <button class="writing-clear" type="button" disabled>Borrar</button></div>
+    </div>
+    <div class="writing-pad">
+      <label id="writing-10-copy-label">Copia</label>
+      <svg class="writing-board" role="img" aria-labelledby="writing-10-copy-label writing-10-copy-title" viewBox="0 0 332 112">
+        <title id="writing-10-copy-title">Pauta de escritura: pingüino</title>
+        <path d="M 0 25 H 332 M 0 102 H 332" fill="none" stroke="#d5e4d9" stroke-width="1"/>
+        <path d="M 0 50 H 332 M 0 76 H 332" fill="none" stroke="#9abca4" stroke-width="1"/>
+        
+        <g class="writing-ink"></g>
+      </svg>
+      <div class="writing-tools"><button class="writing-undo" type="button" disabled>Deshacer</button> <button class="writing-clear" type="button" disabled>Borrar</button></div>
+    </div>
+  </div>
+</div>
+
+    </article>
+  </div>
+</section>
+    <!-- APARTADO 1.4 -->
+    <section class="lesson-section" id="sec-4">
+  <h2 class="section-heading"><span class="section-number">1.4</span> Ge, gi y la letra j</h2>
+  <p>La g con e o i suena como la j. La j puede ir con las cinco vocales. Escucha y lee.</p><div class="reading-box"><div class="syllables"><span>ge</span><span>gi</span><span>J j</span><span>ja</span><span>je</span><span>ji</span><span>jo</span><span>ju</span></div><div class="syllables"><span>gel</span><span>girasol</span><span>caja</span><span>jefe</span><span>jirafa</span><span>ojo</span><span>jugo</span></div><p class="hint">Para escribir cada palabra, fíjate en su modelo: ge y je, gi y ji suenan igual.</p></div>
+  <div class="activity-grid">
+    <article class="exercise-card interactive">
+      <span class="type-tag">En la pantalla</span>
+      <h3>Actividad 1</h3>
+      <p>Lee gel. ¿Cómo empieza?</p>
+      <div class="answer-options" role="group" aria-label="Opciones de respuesta">
+  <button type="button" class="answer-option" aria-pressed="false" data-correct="true"><span class="letters">ge</span></button>
+  <button type="button" class="answer-option" aria-pressed="false" data-correct="false"><span class="letters">gue</span></button>
+  <button type="button" class="answer-option" aria-pressed="false" data-correct="false"><span class="letters">je</span></button>
+</div><div aria-live="polite" class="feedback" role="status"></div>
+    </article>
+    <article class="exercise-card interactive">
+      <span class="type-tag">En la pantalla</span>
+      <h3>Actividad 2</h3>
+      <p>¿Qué palabra tiene j?</p>
+      <div class="answer-options" role="group" aria-label="Opciones de respuesta">
+  <button type="button" class="answer-option" aria-pressed="false" data-correct="false"><span class="letters">girasol</span></button>
+  <button type="button" class="answer-option" aria-pressed="false" data-correct="true"><span class="letters">caja</span></button>
+  <button type="button" class="answer-option" aria-pressed="false" data-correct="false"><span class="letters">gato</span></button>
+</div><div aria-live="polite" class="feedback" role="status"></div>
+    </article>
+    <article class="exercise-card interactive">
+      <span class="type-tag">En la pantalla</span>
+      <h3>Actividad 3</h3>
+      <p>Elige el nombre del dibujo: 🦒.</p>
+      <div class="answer-options" role="group" aria-label="Opciones de respuesta">
+  <button type="button" class="answer-option" aria-pressed="false" data-correct="false"><span class="letters">girafa</span></button>
+  <button type="button" class="answer-option" aria-pressed="false" data-correct="false"><span class="letters">girasol</span></button>
+  <button type="button" class="answer-option" aria-pressed="false" data-correct="true"><span class="letters">jirafa</span></button>
+</div><div aria-live="polite" class="feedback" role="status"></div>
+    </article>
+    <article class="exercise-card interactive">
+      <span class="type-tag">En la pantalla</span>
+      <h3>Actividad 4</h3>
+      <p>Une ca + ja.</p>
+      <div class="answer-options"><input class="answer-input" aria-label="Escribe tu respuesta" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-answer="caja"><button type="button" class="action-button check-input">Comprobar</button></div><div aria-live="polite" class="feedback" role="status"></div>
+    </article>
+    <article class="exercise-card">
+      <span class="type-tag">En la pantalla · cuaderno</span>
+      <h3>Actividad 5</h3>
+      <p>Repasa y copia las sílabas.</p>
+      <p class="writing-note">Repasa y copia con el dedo, el ratón o el lápiz digital. También puedes hacerlo en el cuaderno.</p>
+<div class="writing-strip">
+  <div class="writing-model"><span>Modelo:</span> <span class="model">ge gi</span></div>
+  <div class="writing-pads">
+    <div class="writing-pad">
+      <label id="writing-11-trace-label">Repasa</label>
+      <svg class="writing-board" role="img" aria-labelledby="writing-11-trace-label writing-11-trace-title" viewBox="0 0 245 112">
+        <title id="writing-11-trace-title">Pauta de escritura: ge gi</title>
+        <path d="M 0 25 H 245 M 0 102 H 245" fill="none" stroke="#d5e4d9" stroke-width="1"/>
+        <path d="M 0 50 H 245 M 0 76 H 245" fill="none" stroke="#9abca4" stroke-width="1"/>
+        <text class="trace-guide" x="16" y="76" xml:space="default">ge gi</text>
+        <g class="writing-ink"></g>
+      </svg>
+      <div class="writing-tools"><button class="writing-undo" type="button" disabled>Deshacer</button> <button class="writing-clear" type="button" disabled>Borrar</button></div>
+    </div>
+    <div class="writing-pad">
+      <label id="writing-11-copy-label">Copia</label>
+      <svg class="writing-board" role="img" aria-labelledby="writing-11-copy-label writing-11-copy-title" viewBox="0 0 245 112">
+        <title id="writing-11-copy-title">Pauta de escritura: ge gi</title>
+        <path d="M 0 25 H 245 M 0 102 H 245" fill="none" stroke="#d5e4d9" stroke-width="1"/>
+        <path d="M 0 50 H 245 M 0 76 H 245" fill="none" stroke="#9abca4" stroke-width="1"/>
+        
+        <g class="writing-ink"></g>
+      </svg>
+      <div class="writing-tools"><button class="writing-undo" type="button" disabled>Deshacer</button> <button class="writing-clear" type="button" disabled>Borrar</button></div>
+    </div>
+  </div>
+</div>
+<div class="writing-strip">
+  <div class="writing-model"><span>Modelo:</span> <span class="model">J j</span></div>
+  <div class="writing-pads">
+    <div class="writing-pad">
+      <label id="writing-12-trace-label">Repasa</label>
+      <svg class="writing-board" role="img" aria-labelledby="writing-12-trace-label writing-12-trace-title" viewBox="0 0 245 112">
+        <title id="writing-12-trace-title">Pauta de escritura: J j</title>
+        <path d="M 0 25 H 245 M 0 102 H 245" fill="none" stroke="#d5e4d9" stroke-width="1"/>
+        <path d="M 0 50 H 245 M 0 76 H 245" fill="none" stroke="#9abca4" stroke-width="1"/>
+        <text class="trace-guide" x="16" y="76" xml:space="default">J j</text>
+        <g class="writing-ink"></g>
+      </svg>
+      <div class="writing-tools"><button class="writing-undo" type="button" disabled>Deshacer</button> <button class="writing-clear" type="button" disabled>Borrar</button></div>
+    </div>
+    <div class="writing-pad">
+      <label id="writing-12-copy-label">Copia</label>
+      <svg class="writing-board" role="img" aria-labelledby="writing-12-copy-label writing-12-copy-title" viewBox="0 0 245 112">
+        <title id="writing-12-copy-title">Pauta de escritura: J j</title>
+        <path d="M 0 25 H 245 M 0 102 H 245" fill="none" stroke="#d5e4d9" stroke-width="1"/>
+        <path d="M 0 50 H 245 M 0 76 H 245" fill="none" stroke="#9abca4" stroke-width="1"/>
+        
+        <g class="writing-ink"></g>
+      </svg>
+      <div class="writing-tools"><button class="writing-undo" type="button" disabled>Deshacer</button> <button class="writing-clear" type="button" disabled>Borrar</button></div>
+    </div>
+  </div>
+</div>
+<div class="writing-strip">
+  <div class="writing-model"><span>Modelo:</span> <span class="model">ja je ji</span></div>
+  <div class="writing-pads">
+    <div class="writing-pad">
+      <label id="writing-13-trace-label">Repasa</label>
+      <svg class="writing-board" role="img" aria-labelledby="writing-13-trace-label writing-13-trace-title" viewBox="0 0 245 112">
+        <title id="writing-13-trace-title">Pauta de escritura: ja je ji</title>
+        <path d="M 0 25 H 245 M 0 102 H 245" fill="none" stroke="#d5e4d9" stroke-width="1"/>
+        <path d="M 0 50 H 245 M 0 76 H 245" fill="none" stroke="#9abca4" stroke-width="1"/>
+        <text class="trace-guide" x="16" y="76" xml:space="default">ja je ji</text>
+        <g class="writing-ink"></g>
+      </svg>
+      <div class="writing-tools"><button class="writing-undo" type="button" disabled>Deshacer</button> <button class="writing-clear" type="button" disabled>Borrar</button></div>
+    </div>
+    <div class="writing-pad">
+      <label id="writing-13-copy-label">Copia</label>
+      <svg class="writing-board" role="img" aria-labelledby="writing-13-copy-label writing-13-copy-title" viewBox="0 0 245 112">
+        <title id="writing-13-copy-title">Pauta de escritura: ja je ji</title>
+        <path d="M 0 25 H 245 M 0 102 H 245" fill="none" stroke="#d5e4d9" stroke-width="1"/>
+        <path d="M 0 50 H 245 M 0 76 H 245" fill="none" stroke="#9abca4" stroke-width="1"/>
+        
+        <g class="writing-ink"></g>
+      </svg>
+      <div class="writing-tools"><button class="writing-undo" type="button" disabled>Deshacer</button> <button class="writing-clear" type="button" disabled>Borrar</button></div>
+    </div>
+  </div>
+</div>
+<div class="writing-strip">
+  <div class="writing-model"><span>Modelo:</span> <span class="model">jo ju</span></div>
+  <div class="writing-pads">
+    <div class="writing-pad">
+      <label id="writing-14-trace-label">Repasa</label>
+      <svg class="writing-board" role="img" aria-labelledby="writing-14-trace-label writing-14-trace-title" viewBox="0 0 245 112">
+        <title id="writing-14-trace-title">Pauta de escritura: jo ju</title>
+        <path d="M 0 25 H 245 M 0 102 H 245" fill="none" stroke="#d5e4d9" stroke-width="1"/>
+        <path d="M 0 50 H 245 M 0 76 H 245" fill="none" stroke="#9abca4" stroke-width="1"/>
+        <text class="trace-guide" x="16" y="76" xml:space="default">jo ju</text>
+        <g class="writing-ink"></g>
+      </svg>
+      <div class="writing-tools"><button class="writing-undo" type="button" disabled>Deshacer</button> <button class="writing-clear" type="button" disabled>Borrar</button></div>
+    </div>
+    <div class="writing-pad">
+      <label id="writing-14-copy-label">Copia</label>
+      <svg class="writing-board" role="img" aria-labelledby="writing-14-copy-label writing-14-copy-title" viewBox="0 0 245 112">
+        <title id="writing-14-copy-title">Pauta de escritura: jo ju</title>
+        <path d="M 0 25 H 245 M 0 102 H 245" fill="none" stroke="#d5e4d9" stroke-width="1"/>
+        <path d="M 0 50 H 245 M 0 76 H 245" fill="none" stroke="#9abca4" stroke-width="1"/>
+        
+        <g class="writing-ink"></g>
+      </svg>
+      <div class="writing-tools"><button class="writing-undo" type="button" disabled>Deshacer</button> <button class="writing-clear" type="button" disabled>Borrar</button></div>
+    </div>
+  </div>
+</div>
+
+    </article>
+    <article class="exercise-card">
+      <span class="type-tag">En la pantalla · cuaderno</span>
+      <h3>Actividad 6</h3>
+      <p>Repasa y copia las palabras.</p>
+      <p class="writing-note">Repasa y copia con el dedo, el ratón o el lápiz digital. También puedes hacerlo en el cuaderno.</p>
+<div class="writing-strip">
+  <div class="writing-model"><span>Modelo:</span> <span class="model">girasol</span></div>
+  <div class="writing-pads">
+    <div class="writing-pad">
+      <label id="writing-15-trace-label">Repasa</label>
+      <svg class="writing-board" role="img" aria-labelledby="writing-15-trace-label writing-15-trace-title" viewBox="0 0 265 112">
+        <title id="writing-15-trace-title">Pauta de escritura: girasol</title>
+        <path d="M 0 25 H 265 M 0 102 H 265" fill="none" stroke="#d5e4d9" stroke-width="1"/>
+        <path d="M 0 50 H 265 M 0 76 H 265" fill="none" stroke="#9abca4" stroke-width="1"/>
+        <text class="trace-guide" x="16" y="76" xml:space="default">girasol</text>
+        <g class="writing-ink"></g>
+      </svg>
+      <div class="writing-tools"><button class="writing-undo" type="button" disabled>Deshacer</button> <button class="writing-clear" type="button" disabled>Borrar</button></div>
+    </div>
+    <div class="writing-pad">
+      <label id="writing-15-copy-label">Copia</label>
+      <svg class="writing-board" role="img" aria-labelledby="writing-15-copy-label writing-15-copy-title" viewBox="0 0 265 112">
+        <title id="writing-15-copy-title">Pauta de escritura: girasol</title>
+        <path d="M 0 25 H 265 M 0 102 H 265" fill="none" stroke="#d5e4d9" stroke-width="1"/>
+        <path d="M 0 50 H 265 M 0 76 H 265" fill="none" stroke="#9abca4" stroke-width="1"/>
+        
+        <g class="writing-ink"></g>
+      </svg>
+      <div class="writing-tools"><button class="writing-undo" type="button" disabled>Deshacer</button> <button class="writing-clear" type="button" disabled>Borrar</button></div>
+    </div>
+  </div>
+</div>
+<div class="writing-strip">
+  <div class="writing-model"><span>Modelo:</span> <span class="model">jirafa</span></div>
+  <div class="writing-pads">
+    <div class="writing-pad">
+      <label id="writing-16-trace-label">Repasa</label>
+      <svg class="writing-board" role="img" aria-labelledby="writing-16-trace-label writing-16-trace-title" viewBox="0 0 245 112">
+        <title id="writing-16-trace-title">Pauta de escritura: jirafa</title>
+        <path d="M 0 25 H 245 M 0 102 H 245" fill="none" stroke="#d5e4d9" stroke-width="1"/>
+        <path d="M 0 50 H 245 M 0 76 H 245" fill="none" stroke="#9abca4" stroke-width="1"/>
+        <text class="trace-guide" x="16" y="76" xml:space="default">jirafa</text>
+        <g class="writing-ink"></g>
+      </svg>
+      <div class="writing-tools"><button class="writing-undo" type="button" disabled>Deshacer</button> <button class="writing-clear" type="button" disabled>Borrar</button></div>
+    </div>
+    <div class="writing-pad">
+      <label id="writing-16-copy-label">Copia</label>
+      <svg class="writing-board" role="img" aria-labelledby="writing-16-copy-label writing-16-copy-title" viewBox="0 0 245 112">
+        <title id="writing-16-copy-title">Pauta de escritura: jirafa</title>
+        <path d="M 0 25 H 245 M 0 102 H 245" fill="none" stroke="#d5e4d9" stroke-width="1"/>
+        <path d="M 0 50 H 245 M 0 76 H 245" fill="none" stroke="#9abca4" stroke-width="1"/>
+        
+        <g class="writing-ink"></g>
+      </svg>
+      <div class="writing-tools"><button class="writing-undo" type="button" disabled>Deshacer</button> <button class="writing-clear" type="button" disabled>Borrar</button></div>
+    </div>
+  </div>
+</div>
+
+    </article>
+  </div>
+</section>
+    <!-- APARTADO 1.5 -->
+    <section class="lesson-section" id="sec-5">
+  <h2 class="section-heading"><span class="section-number">1.5</span> La letra h</h2>
+  <p>La h se escribe, pero normalmente no suena. Mira cómo se escriben estas palabras.</p><div class="reading-box"><div class="syllables"><span>H h</span><span>ha</span><span>he</span><span>hi</span><span>ho</span><span>hu</span></div><div class="syllables"><span>hada</span><span>helado</span><span>hilo</span><span>hoja</span><span>humo</span></div><div class="story-pics">🍦 🧵 🍃</div></div>
+  <div class="activity-grid">
+    <article class="exercise-card interactive">
+      <span class="type-tag">En la pantalla</span>
+      <h3>Actividad 1</h3>
+      <p>¿Qué palabra está escrita correctamente?</p>
+      <div class="answer-options" role="group" aria-label="Opciones de respuesta">
+  <button type="button" class="answer-option" aria-pressed="false" data-correct="false"><span class="letters">elado</span></button>
+  <button type="button" class="answer-option" aria-pressed="false" data-correct="true"><span class="letters">helado</span></button>
+  <button type="button" class="answer-option" aria-pressed="false" data-correct="false"><span class="letters">gelado</span></button>
+</div><div aria-live="polite" class="feedback" role="status"></div>
+    </article>
+    <article class="exercise-card interactive">
+      <span class="type-tag">En la pantalla</span>
+      <h3>Actividad 2</h3>
+      <p>¿Cuál empieza por h?</p>
+      <div class="answer-options" role="group" aria-label="Opciones de respuesta">
+  <button type="button" class="answer-option" aria-pressed="false" data-correct="false"><span class="letters">gato</span></button>
+  <button type="button" class="answer-option" aria-pressed="false" data-correct="false"><span class="letters">pera</span></button>
+  <button type="button" class="answer-option" aria-pressed="false" data-correct="true"><span class="letters">humo</span></button>
+</div><div aria-live="polite" class="feedback" role="status"></div>
+    </article>
+    <article class="exercise-card interactive">
+      <span class="type-tag">En la pantalla</span>
+      <h3>Actividad 3</h3>
+      <p>Escribe la palabra del dibujo: 🍃.</p>
+      <div class="answer-options"><input class="answer-input" aria-label="Escribe tu respuesta" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-answer="hoja"><button type="button" class="action-button check-input">Comprobar</button></div><div aria-live="polite" class="feedback" role="status"></div>
+    </article>
+    <article class="exercise-card">
+      <span class="type-tag">Oral</span>
+      <h3>Actividad 4</h3>
+      <p>Lee hada y hoja sin pronunciar la h. Di qué ocurre con esa letra. Busca otras palabras con h.</p>
+      
+    </article>
+    <article class="exercise-card">
+      <span class="type-tag">En la pantalla · cuaderno</span>
+      <h3>Actividad 5</h3>
+      <p>Repasa y copia la letra y las sílabas.</p>
+      <p class="writing-note">Repasa y copia con el dedo, el ratón o el lápiz digital. También puedes hacerlo en el cuaderno.</p>
+<div class="writing-strip">
+  <div class="writing-model"><span>Modelo:</span> <span class="model">H h</span></div>
+  <div class="writing-pads">
+    <div class="writing-pad">
+      <label id="writing-17-trace-label">Repasa</label>
+      <svg class="writing-board" role="img" aria-labelledby="writing-17-trace-label writing-17-trace-title" viewBox="0 0 245 112">
+        <title id="writing-17-trace-title">Pauta de escritura: H h</title>
+        <path d="M 0 25 H 245 M 0 102 H 245" fill="none" stroke="#d5e4d9" stroke-width="1"/>
+        <path d="M 0 50 H 245 M 0 76 H 245" fill="none" stroke="#9abca4" stroke-width="1"/>
+        <text class="trace-guide" x="16" y="76" xml:space="default">H h</text>
+        <g class="writing-ink"></g>
+      </svg>
+      <div class="writing-tools"><button class="writing-undo" type="button" disabled>Deshacer</button> <button class="writing-clear" type="button" disabled>Borrar</button></div>
+    </div>
+    <div class="writing-pad">
+      <label id="writing-17-copy-label">Copia</label>
+      <svg class="writing-board" role="img" aria-labelledby="writing-17-copy-label writing-17-copy-title" viewBox="0 0 245 112">
+        <title id="writing-17-copy-title">Pauta de escritura: H h</title>
+        <path d="M 0 25 H 245 M 0 102 H 245" fill="none" stroke="#d5e4d9" stroke-width="1"/>
+        <path d="M 0 50 H 245 M 0 76 H 245" fill="none" stroke="#9abca4" stroke-width="1"/>
+        
+        <g class="writing-ink"></g>
+      </svg>
+      <div class="writing-tools"><button class="writing-undo" type="button" disabled>Deshacer</button> <button class="writing-clear" type="button" disabled>Borrar</button></div>
+    </div>
+  </div>
+</div>
+<div class="writing-strip">
+  <div class="writing-model"><span>Modelo:</span> <span class="model">ha he hi</span></div>
+  <div class="writing-pads">
+    <div class="writing-pad">
+      <label id="writing-18-trace-label">Repasa</label>
+      <svg class="writing-board" role="img" aria-labelledby="writing-18-trace-label writing-18-trace-title" viewBox="0 0 300 112">
+        <title id="writing-18-trace-title">Pauta de escritura: ha he hi</title>
+        <path d="M 0 25 H 300 M 0 102 H 300" fill="none" stroke="#d5e4d9" stroke-width="1"/>
+        <path d="M 0 50 H 300 M 0 76 H 300" fill="none" stroke="#9abca4" stroke-width="1"/>
+        <text class="trace-guide" x="16" y="76" xml:space="default">ha he hi</text>
+        <g class="writing-ink"></g>
+      </svg>
+      <div class="writing-tools"><button class="writing-undo" type="button" disabled>Deshacer</button> <button class="writing-clear" type="button" disabled>Borrar</button></div>
+    </div>
+    <div class="writing-pad">
+      <label id="writing-18-copy-label">Copia</label>
+      <svg class="writing-board" role="img" aria-labelledby="writing-18-copy-label writing-18-copy-title" viewBox="0 0 300 112">
+        <title id="writing-18-copy-title">Pauta de escritura: ha he hi</title>
+        <path d="M 0 25 H 300 M 0 102 H 300" fill="none" stroke="#d5e4d9" stroke-width="1"/>
+        <path d="M 0 50 H 300 M 0 76 H 300" fill="none" stroke="#9abca4" stroke-width="1"/>
+        
+        <g class="writing-ink"></g>
+      </svg>
+      <div class="writing-tools"><button class="writing-undo" type="button" disabled>Deshacer</button> <button class="writing-clear" type="button" disabled>Borrar</button></div>
+    </div>
+  </div>
+</div>
+<div class="writing-strip">
+  <div class="writing-model"><span>Modelo:</span> <span class="model">ho hu</span></div>
+  <div class="writing-pads">
+    <div class="writing-pad">
+      <label id="writing-19-trace-label">Repasa</label>
+      <svg class="writing-board" role="img" aria-labelledby="writing-19-trace-label writing-19-trace-title" viewBox="0 0 245 112">
+        <title id="writing-19-trace-title">Pauta de escritura: ho hu</title>
+        <path d="M 0 25 H 245 M 0 102 H 245" fill="none" stroke="#d5e4d9" stroke-width="1"/>
+        <path d="M 0 50 H 245 M 0 76 H 245" fill="none" stroke="#9abca4" stroke-width="1"/>
+        <text class="trace-guide" x="16" y="76" xml:space="default">ho hu</text>
+        <g class="writing-ink"></g>
+      </svg>
+      <div class="writing-tools"><button class="writing-undo" type="button" disabled>Deshacer</button> <button class="writing-clear" type="button" disabled>Borrar</button></div>
+    </div>
+    <div class="writing-pad">
+      <label id="writing-19-copy-label">Copia</label>
+      <svg class="writing-board" role="img" aria-labelledby="writing-19-copy-label writing-19-copy-title" viewBox="0 0 245 112">
+        <title id="writing-19-copy-title">Pauta de escritura: ho hu</title>
+        <path d="M 0 25 H 245 M 0 102 H 245" fill="none" stroke="#d5e4d9" stroke-width="1"/>
+        <path d="M 0 50 H 245 M 0 76 H 245" fill="none" stroke="#9abca4" stroke-width="1"/>
+        
+        <g class="writing-ink"></g>
+      </svg>
+      <div class="writing-tools"><button class="writing-undo" type="button" disabled>Deshacer</button> <button class="writing-clear" type="button" disabled>Borrar</button></div>
+    </div>
+  </div>
+</div>
+
+    </article>
+    <article class="exercise-card">
+      <span class="type-tag">En la pantalla · cuaderno</span>
+      <h3>Actividad 6</h3>
+      <p>Repasa y copia las palabras.</p>
+      <p class="writing-note">Repasa y copia con el dedo, el ratón o el lápiz digital. También puedes hacerlo en el cuaderno.</p>
+<div class="writing-strip">
+  <div class="writing-model"><span>Modelo:</span> <span class="model">helado</span></div>
+  <div class="writing-pads">
+    <div class="writing-pad">
+      <label id="writing-20-trace-label">Repasa</label>
+      <svg class="writing-board" role="img" aria-labelledby="writing-20-trace-label writing-20-trace-title" viewBox="0 0 251 112">
+        <title id="writing-20-trace-title">Pauta de escritura: helado</title>
+        <path d="M 0 25 H 251 M 0 102 H 251" fill="none" stroke="#d5e4d9" stroke-width="1"/>
+        <path d="M 0 50 H 251 M 0 76 H 251" fill="none" stroke="#9abca4" stroke-width="1"/>
+        <text class="trace-guide" x="16" y="76" xml:space="default">helado</text>
+        <g class="writing-ink"></g>
+      </svg>
+      <div class="writing-tools"><button class="writing-undo" type="button" disabled>Deshacer</button> <button class="writing-clear" type="button" disabled>Borrar</button></div>
+    </div>
+    <div class="writing-pad">
+      <label id="writing-20-copy-label">Copia</label>
+      <svg class="writing-board" role="img" aria-labelledby="writing-20-copy-label writing-20-copy-title" viewBox="0 0 251 112">
+        <title id="writing-20-copy-title">Pauta de escritura: helado</title>
+        <path d="M 0 25 H 251 M 0 102 H 251" fill="none" stroke="#d5e4d9" stroke-width="1"/>
+        <path d="M 0 50 H 251 M 0 76 H 251" fill="none" stroke="#9abca4" stroke-width="1"/>
+        
+        <g class="writing-ink"></g>
+      </svg>
+      <div class="writing-tools"><button class="writing-undo" type="button" disabled>Deshacer</button> <button class="writing-clear" type="button" disabled>Borrar</button></div>
+    </div>
+  </div>
+</div>
+<div class="writing-strip">
+  <div class="writing-model"><span>Modelo:</span> <span class="model">hoja</span></div>
+  <div class="writing-pads">
+    <div class="writing-pad">
+      <label id="writing-21-trace-label">Repasa</label>
+      <svg class="writing-board" role="img" aria-labelledby="writing-21-trace-label writing-21-trace-title" viewBox="0 0 245 112">
+        <title id="writing-21-trace-title">Pauta de escritura: hoja</title>
+        <path d="M 0 25 H 245 M 0 102 H 245" fill="none" stroke="#d5e4d9" stroke-width="1"/>
+        <path d="M 0 50 H 245 M 0 76 H 245" fill="none" stroke="#9abca4" stroke-width="1"/>
+        <text class="trace-guide" x="16" y="76" xml:space="default">hoja</text>
+        <g class="writing-ink"></g>
+      </svg>
+      <div class="writing-tools"><button class="writing-undo" type="button" disabled>Deshacer</button> <button class="writing-clear" type="button" disabled>Borrar</button></div>
+    </div>
+    <div class="writing-pad">
+      <label id="writing-21-copy-label">Copia</label>
+      <svg class="writing-board" role="img" aria-labelledby="writing-21-copy-label writing-21-copy-title" viewBox="0 0 245 112">
+        <title id="writing-21-copy-title">Pauta de escritura: hoja</title>
+        <path d="M 0 25 H 245 M 0 102 H 245" fill="none" stroke="#d5e4d9" stroke-width="1"/>
+        <path d="M 0 50 H 245 M 0 76 H 245" fill="none" stroke="#9abca4" stroke-width="1"/>
+        
+        <g class="writing-ink"></g>
+      </svg>
+      <div class="writing-tools"><button class="writing-undo" type="button" disabled>Deshacer</button> <button class="writing-clear" type="button" disabled>Borrar</button></div>
+    </div>
+  </div>
+</div>
+
+    </article>
+  </div>
+</section>
+    <!-- APARTADO 1.6 -->
+    <section class="lesson-section" id="sec-6">
+  <h2 class="section-heading"><span class="section-number">1.6</span> Las palabras que expresan cualidades</h2>
+  <p>Las palabras que dicen cómo es algo expresan cualidades. Por ejemplo, una mesa alta o un gato pardo.</p><div class="reading-box"><div class="syllables"><span>gato pardo</span><span>mesa alta</span><span>sopa caliente</span><span>pera madura</span></div></div>
+  <div class="activity-grid">
+    <article class="exercise-card interactive">
+      <span class="type-tag">En la pantalla</span>
+      <h3>Actividad 1</h3>
+      <p>¿Qué palabra dice cómo es el gato?</p>
+      <div class="answer-options" role="group" aria-label="Opciones de respuesta">
+  <button type="button" class="answer-option" aria-pressed="false" data-correct="false"><span class="letters">gato</span></button>
+  <button type="button" class="answer-option" aria-pressed="false" data-correct="true"><span class="letters">pardo</span></button>
+  <button type="button" class="answer-option" aria-pressed="false" data-correct="false"><span class="letters">una</span></button>
+</div><div aria-live="polite" class="feedback" role="status"></div>
+    </article>
+    <article class="exercise-card interactive">
+      <span class="type-tag">En la pantalla</span>
+      <h3>Actividad 2</h3>
+      <p>¿Cómo puede ser un helado?</p>
+      <div class="answer-options" role="group" aria-label="Opciones de respuesta">
+  <button type="button" class="answer-option" aria-pressed="false" data-correct="true"><span class="letters">dulce</span></button>
+  <button type="button" class="answer-option" aria-pressed="false" data-correct="false"><span class="letters">peludo</span></button>
+  <button type="button" class="answer-option" aria-pressed="false" data-correct="false"><span class="letters">alto</span></button>
+</div><div aria-live="polite" class="feedback" role="status"></div>
+    </article>
+    <article class="exercise-card interactive">
+      <span class="type-tag">En la pantalla</span>
+      <h3>Actividad 3</h3>
+      <p>Completa: la sopa está…</p>
+      <div class="answer-options" role="group" aria-label="Opciones de respuesta">
+  <button type="button" class="answer-option" aria-pressed="false" data-correct="false"><span class="letters">rojo</span></button>
+  <button type="button" class="answer-option" aria-pressed="false" data-correct="false"><span class="letters">peludo</span></button>
+  <button type="button" class="answer-option" aria-pressed="false" data-correct="true"><span class="letters">caliente</span></button>
+</div><div aria-live="polite" class="feedback" role="status"></div>
+    </article>
+    <article class="exercise-card">
+      <span class="type-tag">Oral</span>
+      <h3>Actividad 4</h3>
+      <p>Describe oralmente un animal, una fruta y un objeto del aula. Di dos cualidades de cada uno.</p>
+      
+    </article>
+    <article class="exercise-card">
+      <span class="type-tag">En la pantalla · cuaderno</span>
+      <h3>Actividad 5</h3>
+      <p>Repasa y copia estas expresiones.</p>
+      <p class="writing-note">Repasa y copia con el dedo, el ratón o el lápiz digital. También puedes hacerlo en el cuaderno.</p>
+<div class="writing-strip long">
+  <div class="writing-model"><span>Modelo:</span> <span class="model">gato pardo</span></div>
+  <div class="writing-pads">
+    <div class="writing-pad">
+      <label id="writing-22-trace-label">Repasa</label>
+      <svg class="writing-board" role="img" aria-labelledby="writing-22-trace-label writing-22-trace-title" viewBox="0 0 379 112">
+        <title id="writing-22-trace-title">Pauta de escritura: gato pardo</title>
+        <path d="M 0 25 H 379 M 0 102 H 379" fill="none" stroke="#d5e4d9" stroke-width="1"/>
+        <path d="M 0 50 H 379 M 0 76 H 379" fill="none" stroke="#9abca4" stroke-width="1"/>
+        <text class="trace-guide" x="16" y="76" xml:space="default">gato pardo</text>
+        <g class="writing-ink"></g>
+      </svg>
+      <div class="writing-tools"><button class="writing-undo" type="button" disabled>Deshacer</button> <button class="writing-clear" type="button" disabled>Borrar</button></div>
+    </div>
+    <div class="writing-pad">
+      <label id="writing-22-copy-label">Copia</label>
+      <svg class="writing-board" role="img" aria-labelledby="writing-22-copy-label writing-22-copy-title" viewBox="0 0 379 112">
+        <title id="writing-22-copy-title">Pauta de escritura: gato pardo</title>
+        <path d="M 0 25 H 379 M 0 102 H 379" fill="none" stroke="#d5e4d9" stroke-width="1"/>
+        <path d="M 0 50 H 379 M 0 76 H 379" fill="none" stroke="#9abca4" stroke-width="1"/>
+        
+        <g class="writing-ink"></g>
+      </svg>
+      <div class="writing-tools"><button class="writing-undo" type="button" disabled>Deshacer</button> <button class="writing-clear" type="button" disabled>Borrar</button></div>
+    </div>
+  </div>
+</div>
+<div class="writing-strip long">
+  <div class="writing-model"><span>Modelo:</span> <span class="model">mesa alta</span></div>
+  <div class="writing-pads">
+    <div class="writing-pad">
+      <label id="writing-23-trace-label">Repasa</label>
+      <svg class="writing-board" role="img" aria-labelledby="writing-23-trace-label writing-23-trace-title" viewBox="0 0 351 112">
+        <title id="writing-23-trace-title">Pauta de escritura: mesa alta</title>
+        <path d="M 0 25 H 351 M 0 102 H 351" fill="none" stroke="#d5e4d9" stroke-width="1"/>
+        <path d="M 0 50 H 351 M 0 76 H 351" fill="none" stroke="#9abca4" stroke-width="1"/>
+        <text class="trace-guide" x="16" y="76" xml:space="default">mesa alta</text>
+        <g class="writing-ink"></g>
+      </svg>
+      <div class="writing-tools"><button class="writing-undo" type="button" disabled>Deshacer</button> <button class="writing-clear" type="button" disabled>Borrar</button></div>
+    </div>
+    <div class="writing-pad">
+      <label id="writing-23-copy-label">Copia</label>
+      <svg class="writing-board" role="img" aria-labelledby="writing-23-copy-label writing-23-copy-title" viewBox="0 0 351 112">
+        <title id="writing-23-copy-title">Pauta de escritura: mesa alta</title>
+        <path d="M 0 25 H 351 M 0 102 H 351" fill="none" stroke="#d5e4d9" stroke-width="1"/>
+        <path d="M 0 50 H 351 M 0 76 H 351" fill="none" stroke="#9abca4" stroke-width="1"/>
+        
+        <g class="writing-ink"></g>
+      </svg>
+      <div class="writing-tools"><button class="writing-undo" type="button" disabled>Deshacer</button> <button class="writing-clear" type="button" disabled>Borrar</button></div>
+    </div>
+  </div>
+</div>
+
+    </article>
+    <article class="exercise-card">
+      <span class="type-tag">Cuaderno</span>
+      <h3>Actividad 6</h3>
+      <p>Dibuja una pera madura y un vaso rojo. Escribe debajo una palabra que diga cómo son.</p>
+      
+    </article>
+  </div>
+</section>
+    <!-- APARTADO 1.7 -->
+    <section class="lesson-section" id="sec-7">
+  <h2 class="section-heading"><span class="section-number">1.7</span> Concordancia. Segunda lectura</h2>
+  <p>Las palabras que nombran y las que expresan cualidades deben concordar. Observa si nombran una cosa o varias, y si usamos el o la.</p><div class="reading-box"><div class="syllables"><span>el gato pardo</span><span>la gata parda</span><span>los gatos pardos</span><span>las gatas pardas</span></div></div><div class="reading-box"><h3>Segunda lectura: La hoja roja</h3><div class="read-rows letters"><div>Hugo mira una hoja.</div><div>La hoja es roja.</div><div>Julia toma una naranja.</div><div>Hugo guarda la hoja en una caja.</div></div></div>
+  <div class="activity-grid">
+    <article class="exercise-card interactive">
+      <span class="type-tag">En la pantalla</span>
+      <h3>Actividad 1</h3>
+      <p>Completa: la hoja…</p>
+      <div class="answer-options" role="group" aria-label="Opciones de respuesta">
+  <button type="button" class="answer-option" aria-pressed="false" data-correct="false"><span class="letters">rojo</span></button>
+  <button type="button" class="answer-option" aria-pressed="false" data-correct="true"><span class="letters">roja</span></button>
+  <button type="button" class="answer-option" aria-pressed="false" data-correct="false"><span class="letters">rojos</span></button>
+</div><div aria-live="polite" class="feedback" role="status"></div>
+    </article>
+    <article class="exercise-card interactive">
+      <span class="type-tag">En la pantalla</span>
+      <h3>Actividad 2</h3>
+      <p>Completa: los gatos…</p>
+      <div class="answer-options" role="group" aria-label="Opciones de respuesta">
+  <button type="button" class="answer-option" aria-pressed="false" data-correct="false"><span class="letters">parda</span></button>
+  <button type="button" class="answer-option" aria-pressed="false" data-correct="false"><span class="letters">pardo</span></button>
+  <button type="button" class="answer-option" aria-pressed="false" data-correct="true"><span class="letters">pardos</span></button>
+</div><div aria-live="polite" class="feedback" role="status"></div>
+    </article>
+    <article class="exercise-card interactive">
+      <span class="type-tag">En la pantalla</span>
+      <h3>Actividad 3</h3>
+      <p>¿De qué color es la hoja de Hugo?</p>
+      <div class="answer-options" role="group" aria-label="Opciones de respuesta">
+  <button type="button" class="answer-option" aria-pressed="false" data-correct="true"><span class="letters">roja</span></button>
+  <button type="button" class="answer-option" aria-pressed="false" data-correct="false"><span class="letters">verde</span></button>
+  <button type="button" class="answer-option" aria-pressed="false" data-correct="false"><span class="letters">rosa</span></button>
+</div><div aria-live="polite" class="feedback" role="status"></div>
+    </article>
+    <article class="exercise-card interactive">
+      <span class="type-tag">En la pantalla</span>
+      <h3>Actividad 4</h3>
+      <p>¿Dónde guarda Hugo la hoja?</p>
+      <div class="answer-options" role="group" aria-label="Opciones de respuesta">
+  <button type="button" class="answer-option" aria-pressed="false" data-correct="false"><span class="letters">en una cesta</span></button>
+  <button type="button" class="answer-option" aria-pressed="false" data-correct="true"><span class="letters">en una caja</span></button>
+  <button type="button" class="answer-option" aria-pressed="false" data-correct="false"><span class="letters">en una bolsa</span></button>
+</div><div aria-live="polite" class="feedback" role="status"></div>
+    </article>
+    <article class="exercise-card">
+      <span class="type-tag">En la pantalla · cuaderno</span>
+      <h3>Actividad 5</h3>
+      <p>Repasa y copia fijándote en la concordancia.</p>
+      <p class="writing-note">Repasa y copia con el dedo, el ratón o el lápiz digital. También puedes hacerlo en el cuaderno.</p>
+<div class="writing-strip long">
+  <div class="writing-model"><span>Modelo:</span> <span class="model">hoja roja</span></div>
+  <div class="writing-pads">
+    <div class="writing-pad">
+      <label id="writing-24-trace-label">Repasa</label>
+      <svg class="writing-board" role="img" aria-labelledby="writing-24-trace-label writing-24-trace-title" viewBox="0 0 323 112">
+        <title id="writing-24-trace-title">Pauta de escritura: hoja roja</title>
+        <path d="M 0 25 H 323 M 0 102 H 323" fill="none" stroke="#d5e4d9" stroke-width="1"/>
+        <path d="M 0 50 H 323 M 0 76 H 323" fill="none" stroke="#9abca4" stroke-width="1"/>
+        <text class="trace-guide" x="16" y="76" xml:space="default">hoja roja</text>
+        <g class="writing-ink"></g>
+      </svg>
+      <div class="writing-tools"><button class="writing-undo" type="button" disabled>Deshacer</button> <button class="writing-clear" type="button" disabled>Borrar</button></div>
+    </div>
+    <div class="writing-pad">
+      <label id="writing-24-copy-label">Copia</label>
+      <svg class="writing-board" role="img" aria-labelledby="writing-24-copy-label writing-24-copy-title" viewBox="0 0 323 112">
+        <title id="writing-24-copy-title">Pauta de escritura: hoja roja</title>
+        <path d="M 0 25 H 323 M 0 102 H 323" fill="none" stroke="#d5e4d9" stroke-width="1"/>
+        <path d="M 0 50 H 323 M 0 76 H 323" fill="none" stroke="#9abca4" stroke-width="1"/>
+        
+        <g class="writing-ink"></g>
+      </svg>
+      <div class="writing-tools"><button class="writing-undo" type="button" disabled>Deshacer</button> <button class="writing-clear" type="button" disabled>Borrar</button></div>
+    </div>
+  </div>
+</div>
+<div class="writing-strip long">
+  <div class="writing-model"><span>Modelo:</span> <span class="model">hojas rojas</span></div>
+  <div class="writing-pads">
+    <div class="writing-pad">
+      <label id="writing-25-trace-label">Repasa</label>
+      <svg class="writing-board" role="img" aria-labelledby="writing-25-trace-label writing-25-trace-title" viewBox="0 0 383 112">
+        <title id="writing-25-trace-title">Pauta de escritura: hojas rojas</title>
+        <path d="M 0 25 H 383 M 0 102 H 383" fill="none" stroke="#d5e4d9" stroke-width="1"/>
+        <path d="M 0 50 H 383 M 0 76 H 383" fill="none" stroke="#9abca4" stroke-width="1"/>
+        <text class="trace-guide" x="16" y="76" xml:space="default">hojas rojas</text>
+        <g class="writing-ink"></g>
+      </svg>
+      <div class="writing-tools"><button class="writing-undo" type="button" disabled>Deshacer</button> <button class="writing-clear" type="button" disabled>Borrar</button></div>
+    </div>
+    <div class="writing-pad">
+      <label id="writing-25-copy-label">Copia</label>
+      <svg class="writing-board" role="img" aria-labelledby="writing-25-copy-label writing-25-copy-title" viewBox="0 0 383 112">
+        <title id="writing-25-copy-title">Pauta de escritura: hojas rojas</title>
+        <path d="M 0 25 H 383 M 0 102 H 383" fill="none" stroke="#d5e4d9" stroke-width="1"/>
+        <path d="M 0 50 H 383 M 0 76 H 383" fill="none" stroke="#9abca4" stroke-width="1"/>
+        
+        <g class="writing-ink"></g>
+      </svg>
+      <div class="writing-tools"><button class="writing-undo" type="button" disabled>Deshacer</button> <button class="writing-clear" type="button" disabled>Borrar</button></div>
+    </div>
+  </div>
+</div>
+
+    </article>
+    <article class="exercise-card">
+      <span class="type-tag">Cuaderno</span>
+      <h3>Actividad 6</h3>
+      <p>Escribe en el cuaderno el plural de: la mesa alta; el gato pardo. Dibuja las dos escenas.</p>
+      
+    </article>
+  </div>
+</section>
+    <!-- APARTADO 1.8 -->
+    <section class="lesson-section" id="sec-8">
+  <h2 class="section-heading"><span class="section-number">1.8</span> Descripciones, adivinanzas y poemas</h2>
+  <p>Una adivinanza da pistas sin decir la solución. Un poema juega con el ritmo y los sonidos.</p><div class="reading-box"><h3>Adivinanza</h3><div class="read-rows letters"><div>Tiene patas y bigotes.</div><div>Se asoma a la mesa.</div></div></div><div class="reading-box"><h3>Poema</h3><div class="read-rows letters"><div>Una rosa roja</div><div>sale de mi maceta.</div><div>Una rosa de papel</div><div>asoma en mi maleta.</div></div></div>
+  <div class="activity-grid">
+    <article class="exercise-card interactive">
+      <span class="type-tag">En la pantalla</span>
+      <h3>Actividad 1</h3>
+      <p>¿Qué animal puede ser el de la adivinanza?</p>
+      <div class="answer-options" role="group" aria-label="Opciones de respuesta">
+  <button type="button" class="answer-option" aria-pressed="false" data-correct="true"><span class="letters">un gato</span></button>
+  <button type="button" class="answer-option" aria-pressed="false" data-correct="false"><span class="letters">una rana</span></button>
+  <button type="button" class="answer-option" aria-pressed="false" data-correct="false"><span class="letters">un pato</span></button>
+</div><div aria-live="polite" class="feedback" role="status"></div>
+    </article>
+    <article class="exercise-card">
+      <span class="type-tag">Oral</span>
+      <h3>Actividad 2</h3>
+      <p>Recita el poema con el grupo. Da una palmada al final de cada verso.</p>
+      
+    </article>
+    <article class="exercise-card interactive">
+      <span class="type-tag">En la pantalla</span>
+      <h3>Actividad 3</h3>
+      <p>¿Qué palabras riman?</p>
+      <div class="answer-options" role="group" aria-label="Opciones de respuesta">
+  <button type="button" class="answer-option" aria-pressed="false" data-correct="false"><span class="letters">gato y mesa</span></button>
+  <button type="button" class="answer-option" aria-pressed="false" data-correct="false"><span class="letters">caja y goma</span></button>
+  <button type="button" class="answer-option" aria-pressed="false" data-correct="true"><span class="letters">gato y pato</span></button>
+</div><div aria-live="polite" class="feedback" role="status"></div>
+    </article>
+    <article class="exercise-card">
+      <span class="type-tag">En la pantalla · cuaderno</span>
+      <h3>Actividad 4</h3>
+      <p>Repasa y copia palabras para tus pistas.</p>
+      <p class="writing-note">Repasa y copia con el dedo, el ratón o el lápiz digital. También puedes hacerlo en el cuaderno.</p>
+<div class="writing-strip long">
+  <div class="writing-model"><span>Modelo:</span> <span class="model">rosa roja</span></div>
+  <div class="writing-pads">
+    <div class="writing-pad">
+      <label id="writing-26-trace-label">Repasa</label>
+      <svg class="writing-board" role="img" aria-labelledby="writing-26-trace-label writing-26-trace-title" viewBox="0 0 331 112">
+        <title id="writing-26-trace-title">Pauta de escritura: rosa roja</title>
+        <path d="M 0 25 H 331 M 0 102 H 331" fill="none" stroke="#d5e4d9" stroke-width="1"/>
+        <path d="M 0 50 H 331 M 0 76 H 331" fill="none" stroke="#9abca4" stroke-width="1"/>
+        <text class="trace-guide" x="16" y="76" xml:space="default">rosa roja</text>
+        <g class="writing-ink"></g>
+      </svg>
+      <div class="writing-tools"><button class="writing-undo" type="button" disabled>Deshacer</button> <button class="writing-clear" type="button" disabled>Borrar</button></div>
+    </div>
+    <div class="writing-pad">
+      <label id="writing-26-copy-label">Copia</label>
+      <svg class="writing-board" role="img" aria-labelledby="writing-26-copy-label writing-26-copy-title" viewBox="0 0 331 112">
+        <title id="writing-26-copy-title">Pauta de escritura: rosa roja</title>
+        <path d="M 0 25 H 331 M 0 102 H 331" fill="none" stroke="#d5e4d9" stroke-width="1"/>
+        <path d="M 0 50 H 331 M 0 76 H 331" fill="none" stroke="#9abca4" stroke-width="1"/>
+        
+        <g class="writing-ink"></g>
+      </svg>
+      <div class="writing-tools"><button class="writing-undo" type="button" disabled>Deshacer</button> <button class="writing-clear" type="button" disabled>Borrar</button></div>
+    </div>
+  </div>
+</div>
+<div class="writing-strip long">
+  <div class="writing-model"><span>Modelo:</span> <span class="model">gato pardo</span></div>
+  <div class="writing-pads">
+    <div class="writing-pad">
+      <label id="writing-27-trace-label">Repasa</label>
+      <svg class="writing-board" role="img" aria-labelledby="writing-27-trace-label writing-27-trace-title" viewBox="0 0 379 112">
+        <title id="writing-27-trace-title">Pauta de escritura: gato pardo</title>
+        <path d="M 0 25 H 379 M 0 102 H 379" fill="none" stroke="#d5e4d9" stroke-width="1"/>
+        <path d="M 0 50 H 379 M 0 76 H 379" fill="none" stroke="#9abca4" stroke-width="1"/>
+        <text class="trace-guide" x="16" y="76" xml:space="default">gato pardo</text>
+        <g class="writing-ink"></g>
+      </svg>
+      <div class="writing-tools"><button class="writing-undo" type="button" disabled>Deshacer</button> <button class="writing-clear" type="button" disabled>Borrar</button></div>
+    </div>
+    <div class="writing-pad">
+      <label id="writing-27-copy-label">Copia</label>
+      <svg class="writing-board" role="img" aria-labelledby="writing-27-copy-label writing-27-copy-title" viewBox="0 0 379 112">
+        <title id="writing-27-copy-title">Pauta de escritura: gato pardo</title>
+        <path d="M 0 25 H 379 M 0 102 H 379" fill="none" stroke="#d5e4d9" stroke-width="1"/>
+        <path d="M 0 50 H 379 M 0 76 H 379" fill="none" stroke="#9abca4" stroke-width="1"/>
+        
+        <g class="writing-ink"></g>
+      </svg>
+      <div class="writing-tools"><button class="writing-undo" type="button" disabled>Deshacer</button> <button class="writing-clear" type="button" disabled>Borrar</button></div>
+    </div>
+  </div>
+</div>
+
+    </article>
+    <article class="exercise-card">
+      <span class="type-tag">Cuaderno</span>
+      <h3>Actividad 5</h3>
+      <p>Inventa una adivinanza sobre un objeto o animal. Escribe dos pistas con ayuda si la necesitas. No escribas la solución en la misma cara.</p>
+      
+    </article>
+    <article class="exercise-card">
+      <span class="type-tag">Producto final</span>
+      <h3>Actividad 6</h3>
+      <p>Dibuja la solución al dorso. Lee tus pistas a un compañero y reunid las páginas en el libro de adivinanzas ilustradas.</p>
+      
+    </article>
+  </div>
+</section>
+    <!-- REPASO: FICHAS PARA EL CUADERNO -->
+    <section class="lesson-section" id="repaso"><h2 class="section-heading">Repasamos lo aprendido</h2><p>Elige con tu docente la ficha que necesitas.</p><div class="worksheet"><h3>Ficha de refuerzo</h3><ol><li>Lee ga, go, gu, gue, gui, güe y güi con ayuda.</li><li>Copia gato, guitarra, pingüino y hoja.</li><li>Rodea la h en hada, helado, hilo y humo.</li><li>Completa en tu cuaderno: la gata pard___, los gatos pard___.</li><li>Vuelve a leer la primera lectura y dibuja el pingüino.</li><li>Di dos pistas sobre un gato.</li></ol></div><div class="worksheet"><h3>Ficha de ampliación</h3><ol><li>Escribe dos palabras con g, dos con j y dos con h.</li><li>Escribe una palabra con gue, gui y güi.</li><li>Describe tres objetos usando dos cualidades para cada uno.</li><li>Pasa al plural: el gato pardo; la hoja roja.</li><li>Inventa una adivinanza de tres pistas y dibuja su solución.</li><li>Recita un poema breve con ayuda y busca dos palabras que rimen.</li></ol></div></section>
+    <!-- COMPROBACIÓN INTERACTIVA -->
+    <section class="lesson-section" id="comprueba"><h2 class="section-heading">Comprueba lo aprendido</h2><p>Elige la respuesta o escribe la palabra. Puedes volver a intentarlo.</p><div class="activity-grid">    <article class="exercise-card interactive">
+      <span class="type-tag">En la pantalla</span>
+      <h3>Actividad 1</h3>
+      <p>Completa: ___to.</p>
+      <div class="answer-options" role="group" aria-label="Opciones de respuesta">
+  <button type="button" class="answer-option" aria-pressed="false" data-correct="true"><span class="letters">ga</span></button>
+  <button type="button" class="answer-option" aria-pressed="false" data-correct="false"><span class="letters">gue</span></button>
+  <button type="button" class="answer-option" aria-pressed="false" data-correct="false"><span class="letters">gui</span></button>
+</div><div aria-live="polite" class="feedback" role="status"></div>
+    </article>
+    <article class="exercise-card interactive">
+      <span class="type-tag">En la pantalla</span>
+      <h3>Actividad 2</h3>
+      <p>¿Qué palabra lleva diéresis?</p>
+      <div class="answer-options" role="group" aria-label="Opciones de respuesta">
+  <button type="button" class="answer-option" aria-pressed="false" data-correct="false"><span class="letters">guitarra</span></button>
+  <button type="button" class="answer-option" aria-pressed="false" data-correct="true"><span class="letters">pingüino</span></button>
+  <button type="button" class="answer-option" aria-pressed="false" data-correct="false"><span class="letters">girasol</span></button>
+</div><div aria-live="polite" class="feedback" role="status"></div>
+    </article>
+    <article class="exercise-card interactive">
+      <span class="type-tag">En la pantalla</span>
+      <h3>Actividad 3</h3>
+      <p>¿Cuál se escribe con j?</p>
+      <div class="answer-options" role="group" aria-label="Opciones de respuesta">
+  <button type="button" class="answer-option" aria-pressed="false" data-correct="false"><span class="letters">gel</span></button>
+  <button type="button" class="answer-option" aria-pressed="false" data-correct="false"><span class="letters">gato</span></button>
+  <button type="button" class="answer-option" aria-pressed="false" data-correct="true"><span class="letters">jirafa</span></button>
+</div><div aria-live="polite" class="feedback" role="status"></div>
+    </article>
+    <article class="exercise-card interactive">
+      <span class="type-tag">En la pantalla</span>
+      <h3>Actividad 4</h3>
+      <p>Escribe la palabra del dibujo: 🍃.</p>
+      <div class="answer-options"><input class="answer-input" aria-label="Escribe tu respuesta" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-answer="hoja"><button type="button" class="action-button check-input">Comprobar</button></div><div aria-live="polite" class="feedback" role="status"></div>
+    </article>
+    <article class="exercise-card interactive">
+      <span class="type-tag">En la pantalla</span>
+      <h3>Actividad 5</h3>
+      <p>Completa: las hojas…</p>
+      <div class="answer-options" role="group" aria-label="Opciones de respuesta">
+  <button type="button" class="answer-option" aria-pressed="false" data-correct="true"><span class="letters">rojas</span></button>
+  <button type="button" class="answer-option" aria-pressed="false" data-correct="false"><span class="letters">rojo</span></button>
+  <button type="button" class="answer-option" aria-pressed="false" data-correct="false"><span class="letters">roja</span></button>
+</div><div aria-live="polite" class="feedback" role="status"></div>
+    </article>
+    <article class="exercise-card interactive">
+      <span class="type-tag">En la pantalla</span>
+      <h3>Actividad 6</h3>
+      <p>¿Qué palabra expresa una cualidad?</p>
+      <div class="answer-options" role="group" aria-label="Opciones de respuesta">
+  <button type="button" class="answer-option" aria-pressed="false" data-correct="false"><span class="letters">mesa</span></button>
+  <button type="button" class="answer-option" aria-pressed="false" data-correct="true"><span class="letters">alta</span></button>
+  <button type="button" class="answer-option" aria-pressed="false" data-correct="false"><span class="letters">gato</span></button>
+</div><div aria-live="polite" class="feedback" role="status"></div>
+    </article></div><p class="feedback" id="check-total" role="status">0 de 6 actividades acertadas.</p><button class="action-button" id="reset-check" type="button">Volver a intentarlo</button></section>
+    <!-- DIANA INTERACTIVA DE AUTOEVALUACIÓN -->
+    <section class="lesson-section" id="autoevaluacion">
+     <h2 class="section-heading">
+      Autoevaluación
+     </h2>
+     <p>
+      Elige cómo te ha ido. No es una nota: sirve para saber qué necesitas practicar.
+     </p>
+     <div class="self-grid">
+      <div>
+       <div class="self-row" data-axis="0">
+        <p>
+         1. Escucho y comprendo un cuento.
+        </p>
+        <div aria-label="Escucho y comprendo un cuento." class="self-options" role="group">
+         <button aria-pressed="false" class="self-option" data-value="3" type="button">
+          Lo hago sin ayuda
+         </button>
+         <button aria-pressed="false" class="self-option" data-value="2" type="button">
+          Lo hago con ayuda
+         </button>
+         <button aria-pressed="false" class="self-option" data-value="1" type="button">
+          Me cuesta mucho hacerlo
+         </button>
+        </div>
+       </div>
+       <div class="self-row" data-axis="1">
+        <p>
+         2. Leo y escribo ga, go, gu, gue, gui, güe y güi.
+        </p>
+        <div aria-label="Leo y escribo ga, go, gu, gue, gui, güe y güi." class="self-options" role="group">
+         <button aria-pressed="false" class="self-option" data-value="3" type="button">
+          Lo hago sin ayuda
+         </button>
+         <button aria-pressed="false" class="self-option" data-value="2" type="button">
+          Lo hago con ayuda
+         </button>
+         <button aria-pressed="false" class="self-option" data-value="1" type="button">
+          Me cuesta mucho hacerlo
+         </button>
+        </div>
+       </div>
+       <div class="self-row" data-axis="2">
+        <p>
+         3. Leo y escribo palabras con g, j y h.
+        </p>
+        <div aria-label="Leo y escribo palabras con g, j y h." class="self-options" role="group">
+         <button aria-pressed="false" class="self-option" data-value="3" type="button">
+          Lo hago sin ayuda
+         </button>
+         <button aria-pressed="false" class="self-option" data-value="2" type="button">
+          Lo hago con ayuda
+         </button>
+         <button aria-pressed="false" class="self-option" data-value="1" type="button">
+          Me cuesta mucho hacerlo
+         </button>
+        </div>
+       </div>
+       <div class="self-row" data-axis="3">
+        <p>
+         4. Expreso cualidades y hago concordar las palabras.
+        </p>
+        <div aria-label="Expreso cualidades y hago concordar las palabras." class="self-options" role="group">
+         <button aria-pressed="false" class="self-option" data-value="3" type="button">
+          Lo hago sin ayuda
+         </button>
+         <button aria-pressed="false" class="self-option" data-value="2" type="button">
+          Lo hago con ayuda
+         </button>
+         <button aria-pressed="false" class="self-option" data-value="1" type="button">
+          Me cuesta mucho hacerlo
+         </button>
+        </div>
+       </div>
+       <div class="self-row" data-axis="4">
+        <p>
+         5. Leo e invento adivinanzas y descripciones.
+        </p>
+        <div aria-label="Leo e invento adivinanzas y descripciones." class="self-options" role="group">
+         <button aria-pressed="false" class="self-option" data-value="3" type="button">
+          Lo hago sin ayuda
+         </button>
+         <button aria-pressed="false" class="self-option" data-value="2" type="button">
+          Lo hago con ayuda
+         </button>
+         <button aria-pressed="false" class="self-option" data-value="1" type="button">
+          Me cuesta mucho hacerlo
+         </button>
+        </div>
+       </div>
+      </div>
+      <svg aria-labelledby="target-title target-desc" class="target" role="img" viewbox="0 0 300 300">
+       <title id="target-title">
+        Diana de autoevaluación
+       </title>
+       <desc id="target-desc">
+        Cinco ejes; el centro significa que necesito más ayuda y el borde que puedo hacerlo sin ayuda.
+       </desc>
+       <circle cx="150" cy="150" fill="#eff7f0" r="105" stroke="#74a584" stroke-width="2">
+       </circle>
+       <circle cx="150" cy="150" fill="#fff5de" r="70" stroke="#c6a567" stroke-width="2">
+       </circle>
+       <circle cx="150" cy="150" fill="#fbe9e5" r="35" stroke="#d49b8d" stroke-width="2">
+       </circle>
+       <g id="target-axes">
+       </g>
+       <polygon fill="#00763c" fill-opacity=".2" id="target-shape" stroke="#00763c" stroke-width="2" visibility="hidden">
+       </polygon>
+       <g id="target-points">
+       </g>
+      </svg>
+     </div>
+     <p class="hint" id="self-status" role="status">
+      0 de 5 aspectos valorados.
+     </p>
+     <button class="action-button" id="reset-self" type="button">
+      Borrar mis elecciones
+     </button>
+    </section>
+    <!-- RECURSO COMPLEMENTARIO -->
+    <aside class="reading-box">
+     <h3>
+      Mi cartilla de lectura
+     </h3>
+     <p>
+      Cuando esté disponible, podrás seguir practicando g, gu, gü, j y h en el bloque 6 de la cartilla.
+     </p>
+     <a href="/recursos/primero/lengua1/cartilla/">
+      Ir a mi cartilla de lectura
+     </a>
+    </aside>
+   </div>
+  </main>
+  <!-- PIE DE PÁGINA -->
+  <footer class="site-footer">
+   <div class="footer-container">
+    <div class="footer-junta">
+     <img alt="Junta de Andalucía - Consejería de Educación" src="/img/junta-educacion.png"/>
+    </div>
+    <div class="footer-school">
+     <p class="footer-school-name">
+      CEIP Joaquín Tena Artigas
+     </p>
+     <p>
+      Alcolea · Córdoba
+     </p>
+     <a href="https://blogsaverroes.juntadeandalucia.es/ceipjoaquintenaartigas/" rel="noopener noreferrer" target="_blank">
+      Web oficial del Centro
+      <span aria-hidden="true">
+       ↗
+      </span>
+     </a>
+    </div>
+   </div>
+  </footer>
+  <!-- JAVASCRIPT GENERAL DE LA WEB -->
+  <script src="/js/main.js">
+  </script>
+  <!-- INTERACTIVIDAD LOCAL: no guarda datos personales -->
+  <script>
+   (() => {
+      const checkSection = document.getElementById('comprueba');
+      function updateTotal() {
+        const n = checkSection.querySelectorAll('.interactive[data-solved="true"]').length;
+        document.getElementById('check-total').textContent = `${n} de 6 actividades acertadas.`;
+      }
+      function mark(card, correct) {
+        card.dataset.solved = String(correct);
+        card.querySelector('.feedback').textContent = correct
+          ? '¡Muy bien!' : 'Prueba otra vez. Tú puedes.';
+        updateTotal();
+      }
+      document.querySelectorAll('.answer-option').forEach(button => {
+        button.addEventListener('click', () => {
+          const card = button.closest('.exercise-card');
+          card.querySelectorAll('.answer-option').forEach(option => {
+            option.classList.remove('is-right', 'is-wrong');
+            option.setAttribute('aria-pressed', 'false');
+          });
+          const correct = button.dataset.correct === 'true';
+          button.classList.add(correct ? 'is-right' : 'is-wrong');
+          button.setAttribute('aria-pressed', 'true');
+          mark(card, correct);
+        });
+      });
+      document.querySelectorAll('.check-input').forEach(button => {
+        const card = button.closest('.exercise-card');
+        const input = card.querySelector('.answer-input');
+        button.addEventListener('click', () => {
+          if (!input.value.trim()) {
+            card.querySelector('.feedback').textContent = 'Escribe tu respuesta primero.';
+            return;
+          }
+          mark(card, input.value.trim().normalize("NFC").toLocaleLowerCase("es") === input.dataset.answer);
+        });
+        input.addEventListener('input', () => {
+          delete card.dataset.solved;
+          card.querySelector('.feedback').textContent = '';
+          updateTotal();
+        });
+        input.addEventListener('keydown', event => {
+          if (event.key === 'Enter') button.click();
+        });
+      });
+      document.getElementById('reset-check').addEventListener('click', () => {
+        checkSection.querySelectorAll('.exercise-card').forEach(card => {
+          delete card.dataset.solved;
+          card.querySelector('.feedback').textContent = '';
+          card.querySelectorAll('.answer-option').forEach(option => {
+            option.classList.remove('is-right', 'is-wrong');
+            option.setAttribute('aria-pressed', 'false');
+          });
+          const input = card.querySelector('input');
+          if (input) input.value = '';
+        });
+        updateTotal();
+      });
+      const ns = 'http://www.w3.org/2000/svg';
+      const values = Array(5).fill(null);
+      function point(i, r) {
+        const angle = -Math.PI / 2 + i * Math.PI * 2 / 5;
+        return [150 + r * Math.cos(angle), 150 + r * Math.sin(angle)];
+      }
+      function svgElement(tag, attributes) {
+        const el = document.createElementNS(ns, tag);
+        Object.entries(attributes).forEach(([key, value]) => el.setAttribute(key, value));
+        return el;
+      }
+      const axes = document.getElementById('target-axes');
+      for (let i = 0; i < 5; i++) {
+        const [x, y] = point(i, 105);
+        axes.append(svgElement('line', {x1:150,y1:150,x2:x,y2:y,stroke:'#739a80','stroke-width':1}));
+        const [lx, ly] = point(i, 125);
+        const label = svgElement('text', {x:lx,y:ly,'text-anchor':'middle','dominant-baseline':'middle',fill:'#245c3b','font-size':15});
+        label.textContent = i + 1;
+        axes.append(label);
+      }
+      function drawTarget() {
+        const dots = document.getElementById('target-points');
+        dots.replaceChildren();
+        values.forEach((value,i) => {
+          if (value === null) return;
+          const [x,y] = point(i,value * 35);
+          dots.append(svgElement('circle',{cx:x,cy:y,r:6,fill:'#00763c',stroke:'#fff','stroke-width':2}));
+        });
+        const shape = document.getElementById('target-shape');
+        const count = values.filter(v => v !== null).length;
+        shape.setAttribute('visibility',count === 5 ? 'visible' : 'hidden');
+        if (count === 5) shape.setAttribute('points',values.map((v,i)=>point(i,v*35).join(',')).join(' '));
+        document.getElementById('self-status').textContent = `${count} de 5 aspectos valorados.`;
+      }
+      document.querySelectorAll('.self-option').forEach(button => {
+        button.addEventListener('click', () => {
+          const row = button.closest('.self-row');
+          row.querySelectorAll('.self-option').forEach(b => b.setAttribute('aria-pressed','false'));
+          button.setAttribute('aria-pressed','true');
+          values[Number(row.dataset.axis)] = Number(button.dataset.value);
+          drawTarget();
+        });
+      });
+      document.getElementById('reset-self').addEventListener('click', () => {
+        values.fill(null);
+        document.querySelectorAll('.self-option').forEach(b => b.setAttribute('aria-pressed','false'));
+        drawTarget();
+      });
+      drawTarget();
+    })();
+  </script>
+  <!-- CALIGRAFÍA: trazos libres mediante ratón, dedo o lápiz digital. -->
+  <script>
+   (() => {
+        const ns = 'http://www.w3.org/2000/svg';
+        document.querySelectorAll('.writing-pad').forEach(pad => {
+          const board = pad.querySelector('.writing-board');
+          const ink = board.querySelector('.writing-ink');
+          const undo = pad.querySelector('.writing-undo');
+          const clear = pad.querySelector('.writing-clear');
+          let active = null;
+          let path = null;
+          let commands = '';
+          const refresh = () => {
+            undo.disabled = clear.disabled = !ink.childElementCount;
+          };
+          // Convertir coordenadas de pantalla en coordenadas de la pauta,
+          // incluso si cambia el tamaño de la ventana o el nivel de zoom.
+          function position(event) {
+            const matrix = board.getScreenCTM();
+            if (!matrix) return null;
+            const p = new DOMPoint(event.clientX, event.clientY).matrixTransform(matrix.inverse());
+            const v = board.viewBox.baseVal;
+            return [Math.max(0, Math.min(v.width, p.x)), Math.max(0, Math.min(v.height, p.y))];
+          }
+          board.addEventListener('pointerdown', event => {
+            if (active !== null || (event.pointerType === 'mouse' && event.button !== 0)) return;
+            const p = position(event);
+            if (!p) return;
+            event.preventDefault();
+            active = event.pointerId;
+            board.setPointerCapture(active);
+            path = document.createElementNS(ns, 'path');
+            path.setAttribute('fill', 'none');
+            path.setAttribute('stroke', '#193f80');
+            path.setAttribute('stroke-width', '3.2');
+            path.setAttribute('stroke-linecap', 'round');
+            path.setAttribute('stroke-linejoin', 'round');
+            commands = `M ${p[0]} ${p[1]} l 0.01 0`;
+            path.setAttribute('d', commands);
+            ink.append(path);
+            refresh();
+          });
+          board.addEventListener('pointermove', event => {
+            if (event.pointerId !== active || !path) return;
+            event.preventDefault();
+            const samples = event.getCoalescedEvents?.() || [];
+            for (const sample of samples.length ? samples : [event]) {
+              const p = position(sample);
+              if (p) commands += ` L ${p[0]} ${p[1]}`;
+            }
+            path.setAttribute('d', commands);
+          });
+          function finish(event) {
+            if (event.pointerId !== active) return;
+            active = null;
+            path = null;
+            if (board.hasPointerCapture(event.pointerId)) board.releasePointerCapture(event.pointerId);
+          }
+          ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(type => {
+            board.addEventListener(type, finish);
+          });
+          undo.addEventListener('click', () => {
+            if (active === null) ink.lastElementChild?.remove();
+            refresh();
+          });
+          clear.addEventListener('click', () => {
+            if (active === null) ink.replaceChildren();
+            refresh();
+          });
+          refresh();
+        });
+      })();
+  </script>
+ </body>
+</html>
