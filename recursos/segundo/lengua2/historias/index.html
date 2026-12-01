@@ -1,0 +1,1371 @@
+<!DOCTYPE html>
+<html lang="es">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <meta content="LNL2.2. Cuentos, sustantivos, género, número, artículos y preguntas." name="description"/>
+  <title>
+   Leemos y construimos historias | Lengua 2.º | CEIP Joaquín Tena Artigas
+  </title>
+  <link href="/img/logo-centro.png" rel="icon" type="image/png"/>
+  <link href="/css/base.css" rel="stylesheet"/>
+  <style>
+   /* TIPOGRAFÍA ESCOLAR: fuentes del repositorio */
+    @font-face { font-family: Escolar; src: url('/fonts/Escolar_G.TTF') format('truetype'),
+           url('/fonts/Escolar_G.ttf') format('truetype'); font-weight: 400; font-display: swap; }
+    @font-face { font-family: Escolar; src: url('/fonts/Escolar_N.TTF') format('truetype'),
+           url('/fonts/Escolar_N.ttf') format('truetype'); font-weight: 700; font-display: swap; }
+    @font-face { font-family: EscolarP; src: url('/fonts/Escolar_P.TTF') format('truetype'),
+           url('/fonts/Escolar_P.ttf') format('truetype'); font-display: swap; }
+    @font-face { font-family: EscolarC; src: url('/fonts/Escolar_C.TTF') format('truetype'),
+           url('/fonts/Escolar_C.ttf') format('truetype'); font-display: swap; }
+    .lesson-page { background: #f3f7f4; color: #23332d; }
+    .lesson-shell { width: min(94%, 1150px); margin: 0 auto; padding: 1.5rem 0 3rem; }
+    .lesson-shell, .lesson-shell button, .lesson-shell input { font-family: Escolar, 'Comic Sans MS', cursive; }
+    .lesson-shell { font-size: 1.4rem; line-height: 1.6; }
+    .lesson-shell h1, .lesson-shell h2, .lesson-shell h3 { font-family: Escolar, 'Comic Sans MS', cursive; line-height: 1.25; }
+    .lesson-shell p { margin: .55rem 0 1rem; }
+    .lesson-hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 1.5rem; padding: clamp(1.25rem, 3vw, 2.5rem); background: linear-gradient(130deg,#005b31,#007d42); color: white; border-radius: 22px; }
+    .lesson-hero h1 { font-size: clamp(2rem,4vw,3rem); color: white; margin: .3rem 0; }
+    .topic-hero-image { width: min(19rem, 28vw); max-height: 240px; object-fit: contain; }
+    .hero-label { font-size: 1.15rem; }
+    .hero-vowels { font-size: 2.3rem; font-weight: 700; letter-spacing: .12em; }
+    .lesson-toc, .lesson-section { background: white; border: 1px solid #d5e4d9; border-radius: 18px; padding: clamp(1rem, 3vw, 1.75rem); margin: 1.4rem 0; box-shadow: 0 3px 12px #194d2b0b; scroll-margin-top: 1rem; }
+    .lesson-toc h2 { margin: 0 0 .7rem; color: #006c38; }
+    .toc-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 300px),1fr)); gap: .6rem; }
+    .toc-grid a { color: #075d34; background: #edf7ef; text-decoration: none; padding: .5rem .8rem; border-radius: 10px; }
+    .section-heading { color: #006b36; margin: 0 0 1rem; font-size: clamp(1.65rem, 3vw, 2.1rem); display: flex; align-items: center; gap: .65rem; }
+    .section-number { background: #00763c; color: white; padding: .18rem .55rem; border-radius: 8px; flex-shrink: 0; }
+    .activity-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; margin-top: 1rem; }
+    .exercise-card { background: #fff; border: 1px solid #d9e3da; border-radius: 14px; padding: 1rem; min-width: 0; }
+    .exercise-card h3 { color: #245c3b; margin: 0 0 .6rem; font-size: 1.25rem; }
+    .exercise-card p { margin: 0 0 .6rem; }
+    .type-tag { display: block; font-size: 1rem; color: #4a6054; margin-bottom: .35rem; }
+    .reading-box { background: #edf7ef; border: 1px solid #cce2d2; border-radius: 14px; padding: 1rem; margin: 1rem 0; }
+    .reading-box h3 { margin: 0 0 .6rem; color: #075d34; }
+    .story-pics { font-family: sans-serif; font-size: clamp(2rem,6vw,3rem); text-align: center; line-height: 1.5; }
+    audio { display: block; width: min(100%, 500px); margin: .8rem auto; }
+    .hint { color: #465e51; font-size: 1.1rem; }
+    .letters { font-size: clamp(2rem,5vw,3rem); font-weight: 400; line-height: 1.4; }
+    .picture { display: inline-block; font: 2.8rem/1.35 'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif; }
+    .vowel-grid { display: flex; flex-wrap: wrap; gap: .7rem; justify-content: center; }
+    .vowel-card { flex: 1 1 110px; max-width: 200px; display: flex; align-items: center; justify-content: center; flex-direction: column; background: white; border: 2px solid #cde2d3; border-radius: 14px; padding: .65rem; }
+    .read-rows > div { display: flex; align-items: center; gap: 1.3rem; border-bottom: 1px solid #cde2d3; padding: .5rem; }
+    .read-rows > div:last-child { border-bottom: 0; }
+    .centered { text-align: center; }
+    .answer-options { display: flex; flex-wrap: wrap; gap: .5rem; margin: .75rem 0; }
+    .answer-option, .action-button, .self-option { cursor: pointer; border: 2px solid #b6d2be; background: #f9fcfa; color: #203c2a; border-radius: 12px; padding: .45rem .8rem; min-height: 48px; font-size: 1.25rem; }
+    .answer-option { flex: 1 1 70px; }
+    .answer-option:hover, .action-button:hover, .self-option:hover { background: #e6f4ea; }
+    .answer-option.is-right { border-color: #16783a; background: #e1f4e7; }
+    .answer-option.is-wrong { border-color: #bc543f; background: #fff0ec; }
+    .feedback { min-height: 1.6em; color: #245c3b; font-size: 1.15rem; }
+    .answer-input { width: 4.5rem; padding: .2rem; font-size: 2rem; border: 2px solid #b6d2be; border-radius: 10px; text-align: center; }
+
+    .model, .dotted { text-align: center; overflow-wrap: anywhere; }
+    .dotted { font-family: EscolarP, Escolar, cursive; color: #647d6c; }
+    .outline { font-family: EscolarC, Escolar, cursive; }
+    .worksheet { border: 1px solid #d6e5da; border-radius: 14px; margin: .9rem 0; padding: 1rem; background: #fbfdfb; }
+    .worksheet h3 { margin: 0 0 .5rem; color: #006b36; }
+    .worksheet li { margin: .5rem 0; }
+    .self-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(200px,330px); gap: 1rem; align-items: center; }
+    .self-row { padding: .7rem 0; border-bottom: 1px solid #d6e5da; }
+    .self-options { display: flex; flex-wrap: wrap; gap: .45rem; }
+    .self-option { font-size: 1.08rem; text-align: left; }
+    .self-option[aria-pressed='true'] { background: #d7eddd; border-color: #00763c; box-shadow: inset 0 0 0 1px #00763c; }
+    .target { width: 100%; max-width: 330px; margin: auto; }
+    .lesson-shell :focus-visible { outline: 3px solid #be7117; outline-offset: 3px; }
+    .check-card { background: #f8fbf8; }
+    .breadcrumbs { font-size: 1rem; }
+    @media (max-width: 700px) { .activity-grid,.self-grid,.lesson-hero { grid-template-columns: 1fr; } .topic-hero-image { width: min(180px,55vw); margin: auto; } .lesson-shell { font-size: 1.3rem; } }
+    
+    /* Ajustes para sílabas, palabras y oraciones. */
+    .answer-input { width: min(100%, 12rem); }
+    .syllables { display: flex; flex-wrap: wrap; gap: .55rem; justify-content: center; }
+    .syllables span { background: white; border: 1px solid #cde2d3; border-radius: 10px; padding: .2rem .65rem; font-size: 2rem; }
+    .reading-text { font-size: clamp(1.7rem, 4vw, 2.4rem); line-height: 1.65; }
+
+    .writing-strip .model, .writing-strip .dotted { font-size: clamp(1.4rem, 3vw, 2rem); }
+  
+    /* TIPOGRAFÍA: prioridad sobre la hoja general. Los pictogramas conservan su fuente. */
+    .lesson-page .lesson-shell,
+    .lesson-page .lesson-shell :where(h1,h2,h3,h4,p,div,span,li,ol,ul,a,button,input,label,textarea,select,option,strong,em,small,summary,figcaption,td,th) {
+      font-family: Escolar, cursive !important;
+    }
+    .lesson-page .lesson-shell .dotted,
+    .lesson-page .lesson-shell .trace-guide {
+      font-family: EscolarP, Escolar, cursive !important;
+      font-weight: 400;
+    }
+    .lesson-page .lesson-shell .outline {
+      font-family: EscolarC, Escolar, cursive !important;
+      font-weight: 400;
+    }
+    .lesson-page .lesson-shell .picture,
+    .lesson-page .lesson-shell .story-pics {
+      font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif !important;
+    }
+
+    /* CALIGRAFÍA INTERACTIVA: modelo, repaso punteado y copia libre. */
+    .writing-strip {
+      display: block;
+      background: #f7fbf8;
+      border: 1px solid #c9ded0;
+      border-radius: 12px;
+      padding: .65rem;
+      margin: .8rem 0;
+      font-size: 1.1rem;
+      line-height: 1.35;
+      min-width: 0;
+    }
+    .writing-model { display: flex; flex-wrap: wrap; align-items: baseline; gap: .45rem .8rem; }
+    .writing-model .model { font-size: clamp(1.8rem, 4vw, 2.4rem); color: #204c32; }
+    .writing-pads { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; margin-top: .5rem; }
+    .writing-strip.long .writing-pads { grid-template-columns: minmax(0, 1fr); }
+    .writing-pad { min-width: 0; }
+    .writing-pad label { display: block; color: #245c3b; margin-bottom: .2rem; font-weight: 700; }
+    .writing-board {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: #fff;
+      border: 1px solid #a8c5b1;
+      border-radius: 8px;
+      box-sizing: border-box;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: crosshair;
+    }
+    .writing-board * { pointer-events: none; }
+    .trace-guide { fill: #607d69; font-size: 76px; white-space: normal; }
+    .writing-tools { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .35rem; }
+    .writing-tools button { border: 1px solid #a8c5b1; background: white; color: #245c3b; border-radius: 8px; padding: .2rem .55rem; min-height: 40px; cursor: pointer; }
+    .writing-tools button:disabled { opacity: .45; cursor: default; }
+    .writing-note { font-size: 1rem; color: #465e51; margin: .3rem 0 0 !important; }
+    @media (max-width: 480px) { .writing-pads { grid-template-columns: minmax(0, 1fr); } }
+  
+    .lesson-page .lesson-shell .hero-vowels { font-size: clamp(1.6rem, 3.2vw, 2.3rem); overflow-wrap: anywhere; letter-spacing: normal; }
+    .answer-input { width: min(100%, 12rem); }
+    .answer-option .letters { font-size: clamp(1.35rem, 3vw, 2rem); overflow-wrap: anywhere; }
+    /* Letras, sílabas y palabras móviles: ratón, tacto y teclado. */
+    .mobile-build { margin: .85rem 0; padding: .65rem; border: 1px solid #c9ded0; border-radius: 12px; background: #f7fbf8; }
+    .mobile-build .build-model { font-size: 1.65rem; color: #245c3b; margin: 0 0 .45rem; }
+    .tile-bank, .tile-slots { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; min-height: 3.2rem; margin: .35rem 0 .65rem; }
+    .tile-bank { padding: .4rem; border: 1px dashed #9abca4; border-radius: 8px; background: white; }
+    .mobile-tile, .tile-slot { box-sizing: border-box; min-width: 46px; min-height: 50px; border: 2px solid #9abca4; border-radius: 9px; font-size: 1.9rem; line-height: 1.2; text-align: center; }
+    .mobile-tile { background: #e3f2e7; color: #174e2d; padding: .25rem .4rem; cursor: grab; touch-action: none; user-select: none; }
+    .mobile-tile[aria-pressed="true"] { outline: 3px solid #be7117; outline-offset: 1px; background: #fff3d4; }
+    .tile-slot { display: inline-flex; align-items: center; justify-content: center; background: white; color: #245c3b; padding: .25rem .4rem; cursor: pointer; min-width: 48px; }
+    .tile-slot.word-slot { min-width: 65px; }
+    .tile-slot.is-filled { background: #e3f2e7; touch-action: none; cursor: grab; }
+    .tile-slot.is-right { border-color: #16783a; background: #e1f4e7; }
+    .tile-slot.is-wrong { border-color: #bc543f; background: #fff0ec; }
+    .mobile-build .build-tools { display: flex; flex-wrap: wrap; gap: .4rem; }
+    .mobile-build .build-tools button { font-size: 1.1rem; }
+    .mobile-build .build-feedback { margin: .3rem 0 0; min-height: 1.5em; color: #245c3b; font-size: 1.1rem; }
+    .tile-ghost { position: fixed; z-index: 9999; pointer-events: none; transform: translate(-50%, -50%); opacity: .9; font-family: Escolar, cursive !important; }
+    .inline-completion { display: flex; align-items: center; justify-content: center; gap: 0; margin: .75rem 0; }
+    .inline-completion .word-start { font-size: 2.4rem; line-height: 1; }
+    .inline-completion .answer-input { box-sizing: border-box; width: 3.3rem; min-height: 52px; font-size: 2.4rem; padding: 0 .15rem; }
+    
+    /* Clasificación con fichas: el orden dentro de cada grupo es libre. */
+    .category-slots { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 125px), 1fr)); gap: .55rem; margin-bottom: .65rem; }
+    .category-group { border: 1px solid #c9ded0; padding: .4rem; border-radius: 9px; background: #fff; min-width: 0; }
+    .category-group h4 { font-size: 1.3rem; text-align: center; margin: .2rem 0; color: #245c3b; }
+    .category-group .tile-slot { display: flex; width: 100%; margin-top: .35rem; }
+    .mobile-build .build-model { overflow-wrap: anywhere; }
+    .mobile-build .mobile-tile, .mobile-build .tile-slot { font-family: Escolar, cursive !important; }
+  
+    .inline-completion .answer-input { width: var(--gap-width, 4.2rem); max-width: 100%; }
+    .inline-completion { flex-wrap: wrap; }
+    .category-group .tile-slot { overflow-wrap: anywhere; min-width: 0; }
+
+
+    /* Las fichas largas pueden ocupar todo el ancho sin desbordar. */
+    .mobile-build .mobile-tile, .mobile-build .tile-slot { max-width: 100%; overflow-wrap: anywhere; white-space: normal; }
+    .mobile-build .tile-slot { min-width: min(48px, 100%); }
+    .mobile-build .category-group .tile-slot { min-width: 0; }
+
+    .lesson-shell .tile-slot, .lesson-shell .mobile-tile { max-width: 100%; overflow-wrap: anywhere; }
+    .lesson-shell .tile-slot { min-height: 50px; }
+  </style>
+ </head>
+ <body>
+  <!-- ENLACE DE ACCESIBILIDAD -->
+  <a class="skip-link" href="#contenido-principal">
+   Ir al contenido principal
+  </a>
+  <!-- BANNER PRINCIPAL -->
+  <header class="site-banner">
+   <a aria-label="Ir a la página de inicio" href="/">
+    <img alt="CEIP Joaquín Tena Artigas - Alcolea, Córdoba" class="banner-image" src="/img/banner-principal.png"/>
+   </a>
+  </header>
+  <!-- NAVEGACIÓN PRINCIPAL -->
+  <div class="navigation-wrapper">
+   <div class="navigation-container">
+    <a aria-label="Ir a la página de inicio" class="navigation-logo" href="/">
+     <img alt="" src="/img/logo-centro.png"/>
+    </a>
+    <button aria-controls="main-navigation" aria-expanded="false" aria-label="Abrir menú de navegación" class="menu-toggle" type="button">
+     <span>
+     </span>
+     <span>
+     </span>
+     <span>
+     </span>
+    </button>
+    <nav aria-label="Navegación principal" class="main-navigation" id="main-navigation">
+     <ul>
+      <li class="nav-green">
+       <a href="/">
+        Inicio
+       </a>
+      </li>
+      <li class="nav-yellow">
+       <a href="/familias/">
+        Familias
+       </a>
+      </li>
+      <li class="nav-blue">
+       <a aria-current="page" href="/recursos/">Recursos educativos</a>
+      </li>
+      <li class="nav-red">
+       <a href="https://profesorado.ceipjta.com/" rel="noopener noreferrer" target="_blank">
+        <span aria-hidden="true">
+         🔒
+        </span>
+        Área privada Profesorado
+       </a>
+      </li>
+     </ul>
+    </nav>
+   </div>
+  </div>
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="lesson-page" id="contenido-principal">
+   <div class="lesson-shell">
+    <nav aria-label="Migas de pan" class="breadcrumbs">
+     <ol>
+      <li>
+       <a href="/">
+        Inicio
+       </a>
+      </li>
+      <li>
+       <a href="/recursos/">
+        Recursos educativos
+       </a>
+      </li>
+      <li>
+       <a href="/recursos/segundo/">
+        2.º de Primaria
+       </a>
+      </li>
+      <li>
+       <a href="/recursos/segundo/lengua2/">
+        Lengua
+       </a>
+      </li>
+      <li aria-current="page">
+       LNL2.2
+      </li>
+     </ol>
+    </nav>
+    <!-- PORTADA -->
+    <section aria-labelledby="lesson-title" class="lesson-hero">
+     <div>
+      <span class="hero-label">
+       Lengua · 2.º de Primaria · LNL2.2
+      </span>
+      <h1 id="lesson-title">
+       Leemos y construimos historias
+      </h1>
+      <p>
+       Descubrimos cómo se construyen las historias, aprendemos sobre los sustantivos y creamos un cuento ilustrado.
+      </p>
+      <div class="hero-vowels">
+       Inicio · desarrollo · desenlace
+      </div>
+     </div>
+     <img alt="Tomatito" class="topic-hero-image" onerror="this.onerror=null;this.src='/img/tomatito/lengua.png'" src="/img/tomatito/tomatito-historias.png"/>
+    </section>
+    <div class="reading-box"><p><strong>Para empezar:</strong> Lee con calma, escucha y comparte lo que sabes. <strong>Nuestro reto:</strong> crear un cuento colectivo ilustrado.</p></div>
+    <!-- ÍNDICE DE CONTENIDOS -->
+    <nav aria-label="Índice de contenidos" class="lesson-toc">
+     <h2>
+      ¿Qué vamos a aprender?
+     </h2>
+     <div class="toc-grid">
+      <a href="#sec-1">1.1 Escuchamos y contamos historias</a>
+      <a href="#sec-2">1.2 El cuento: inicio, desarrollo y desenlace</a>
+      <a href="#sec-3">1.3 Los sustantivos: nombres comunes y propios</a>
+      <a href="#sec-4">1.4 El género y el número de los sustantivos</a>
+      <a href="#sec-5">1.5 Los artículos y la concordancia</a>
+      <a href="#sec-6">1.6 Escribimos preguntas y oraciones</a>
+      <a href="#sec-7">1.7 Disfrutamos de las fábulas y los cuentos populares</a>
+      <a href="#sec-8">1.8 Creamos nuestro cuento colectivo ilustrado</a>
+      <a href="#repaso">
+       Repasamos lo aprendido
+      </a>
+      <a href="#comprueba">
+       Comprueba lo aprendido
+      </a>
+      <a href="#autoevaluacion">
+       Autoevaluación
+      </a>
+     </div>
+    </nav>
+    <!-- APARTADO 1.1 -->
+    <section class="lesson-section" id="sec-1">
+  <h2 class="section-heading"><span class="section-number">1.1</span> Escuchamos y contamos historias</h2>
+  <p>Los cuentos narran lo que les sucede a unos personajes. Escucha esta historia y fíjate en quién aparece, dónde sucede y qué problema deben resolver.</p><div class="reading-box"><h3>Escucha el cuento: La llave del parque</h3><div class="story-pics" aria-hidden="true">🎧 🔑 🌳</div><audio controls preload="none" src="/media/lnl-2.2-llave-parque.mp3">Tu navegador no admite audio.</audio><p class="hint">Escucha dos veces. Después responde.</p><details><summary>Leer el cuento</summary><p>Una mañana, Alba encontró una llave pequeña junto a la fuente del parque. Se la enseñó a su amigo Leo. Los dos buscaron a la persona que había perdido la llave. Preguntaron a una jardinera y a un señor que paseaba a su perro. Al final, la jardinera recordó que su compañero había perdido la llave del cobertizo. Alba y Leo se la devolvieron. El jardinero les dio las gracias y les enseñó las flores que cuidaba cada día.</p></details></div>
+  <div class="activity-grid">
+      <article class="exercise-card interactive">
+        <span class="type-tag">En la pantalla</span>
+        <h3>Actividad 1</h3>
+        <p>¿Qué encontró Alba?</p>
+        <div class="answer-options" role="group" aria-label="Opciones de respuesta"><button type="button" class="answer-option" aria-pressed="false" data-correct="false"><span class="letters">Una moneda.</span></button><button type="button" class="answer-option" aria-pressed="false" data-correct="true"><span class="letters">Una llave.</span></button><button type="button" class="answer-option" aria-pressed="false" data-correct="false"><span class="letters">Una carta.</span></button></div><div aria-live="polite" class="feedback" role="status"></div>
+      </article>
+      <article class="exercise-card interactive">
+        <span class="type-tag">En la pantalla</span>
+        <h3>Actividad 2</h3>
+        <p>¿Dónde estaba la llave?</p>
+        <div class="answer-options" role="group" aria-label="Opciones de respuesta"><button type="button" class="answer-option" aria-pressed="false" data-correct="true"><span class="letters">Junto a la fuente.</span></button><button type="button" class="answer-option" aria-pressed="false" data-correct="false"><span class="letters">En el colegio.</span></button><button type="button" class="answer-option" aria-pressed="false" data-correct="false"><span class="letters">En una tienda.</span></button></div><div aria-live="polite" class="feedback" role="status"></div>
+      </article>
+      <article class="exercise-card interactive">
+        <span class="type-tag">En la pantalla</span>
+        <h3>Actividad 3</h3>
+        <p>¿A quién pertenecía la llave?</p>
+        <div class="answer-options" role="group" aria-label="Opciones de respuesta"><button type="button" class="answer-option" aria-pressed="false" data-correct="false"><span class="letters">A Leo.</span></button><button type="button" class="answer-option" aria-pressed="false" data-correct="false"><span class="letters">Al señor del perro.</span></button><button type="button" class="answer-option" aria-pressed="false" data-correct="true"><span class="letters">Al jardinero.</span></button></div><div aria-live="polite" class="feedback" role="status"></div>
+      </article>
+      <article class="exercise-card">
+        <span class="type-tag">Con material y en la pantalla</span>
+        <h3>Actividad 4</h3>
+        <p>Ordena los hechos del cuento. Puedes utilizar fichas de papel. Después, arrastra las fichas digitales o pulsa una ficha y un cuadro.</p>
+        <div class="mobile-build" role="group" aria-label="Primero, después y al final.">
+  <p class="build-model">Primero, después y al final.</p>
+  <div class="tile-bank" aria-label="Fichas móviles"><button type="button" aria-pressed="false" class="mobile-tile" data-tile="0">Los amigos preguntaron a varias personas.</button><button type="button" aria-pressed="false" class="mobile-tile" data-tile="1">Devolvieron la llave.</button><button type="button" aria-pressed="false" class="mobile-tile" data-tile="2">Alba encontró una llave.</button></div>
+  <div class="tile-slots" aria-label="Coloca las fichas en orden"><button type="button" class="tile-slot word-slot" data-expected="Alba encontró una llave." aria-label="Hueco 1, vacío"></button><button type="button" class="tile-slot word-slot" data-expected="Los amigos preguntaron a varias personas." aria-label="Hueco 2, vacío"></button><button type="button" class="tile-slot word-slot" data-expected="Devolvieron la llave." aria-label="Hueco 3, vacío"></button></div>
+  <div class="build-tools"><button type="button" class="action-button build-check">Comprobar</button><button type="button" class="action-button build-reset">Empezar de nuevo</button></div>
+  <p class="build-feedback" role="status" aria-live="polite"></p>
+</div>
+      </article>
+      <article class="exercise-card">
+        <span class="type-tag">Escritura en la pantalla</span>
+        <h3>Actividad 5</h3>
+        <p>Repasa y copia las palabras del cuento.</p>
+        <div class="writing-strip"><div class="writing-model"><span>Modelo:</span> <span class="model">llave</span></div><div class="writing-pads"><div class="writing-pad"><label id="writing-1-trace-label">Repasa</label>
+<svg class="writing-board" viewBox="0 0 245 112" role="img" aria-labelledby="writing-1-trace-label writing-1-trace-title"><title id="writing-1-trace-title">Pauta de escritura: llave</title>
+<path d="M 0 25 H 245 M 0 102 H 245" fill="none" stroke="#d5e4d9" stroke-width="1"/><path d="M 0 50 H 245 M 0 76 H 245" fill="none" stroke="#9abca4" stroke-width="1"/>
+<text class="trace-guide" x="16" y="76" xml:space="default">llave</text><g class="writing-ink"></g></svg>
+<div class="writing-tools"><button type="button" class="writing-undo" disabled>Deshacer</button> <button type="button" class="writing-clear" disabled>Borrar</button></div></div><div class="writing-pad"><label id="writing-1-copy-label">Copia</label>
+<svg class="writing-board" viewBox="0 0 245 112" role="img" aria-labelledby="writing-1-copy-label writing-1-copy-title"><title id="writing-1-copy-title">Pauta de escritura: llave</title>
+<path d="M 0 25 H 245 M 0 102 H 245" fill="none" stroke="#d5e4d9" stroke-width="1"/><path d="M 0 50 H 245 M 0 76 H 245" fill="none" stroke="#9abca4" stroke-width="1"/>
+<g class="writing-ink"></g></svg>
+<div class="writing-tools"><button type="button" class="writing-undo" disabled>Deshacer</button> <button type="button" class="writing-clear" disabled>Borrar</button></div></div></div></div><div class="writing-strip"><div class="writing-model"><span>Modelo:</span> <span class="model">fuente</span></div><div class="writing-pads"><div class="writing-pad"><label id="writing-2-trace-label">Repasa</label>
+<svg class="writing-board" viewBox="0 0 245 112" role="img" aria-labelledby="writing-2-trace-label writing-2-trace-title"><title id="writing-2-trace-title">Pauta de escritura: fuente</title>
+<path d="M 0 25 H 245 M 0 102 H 245" fill="none" stroke="#d5e4d9" stroke-width="1"/><path d="M 0 50 H 245 M 0 76 H 245" fill="none" stroke="#9abca4" stroke-width="1"/>
+<text class="trace-guide" x="16" y="76" xml:space="default">fuente</text><g class="writing-ink"></g></svg>
+<div class="writing-tools"><button type="button" class="writing-undo" disabled>Deshacer</button> <button type="button" class="writing-clear" disabled>Borrar</button></div></div><div class="writing-pad"><label id="writing-2-copy-label">Copia</label>
+<svg class="writing-board" viewBox="0 0 245 112" role="img" aria-labelledby="writing-2-copy-label writing-2-copy-title"><title id="writing-2-copy-title">Pauta de escritura: fuente</title>
+<path d="M 0 25 H 245 M 0 102 H 245" fill="none" stroke="#d5e4d9" stroke-width="1"/><path d="M 0 50 H 245 M 0 76 H 245" fill="none" stroke="#9abca4" stroke-width="1"/>
+<g class="writing-ink"></g></svg>
+<div class="writing-tools"><button type="button" class="writing-undo" disabled>Deshacer</button> <button type="button" class="writing-clear" disabled>Borrar</button></div></div></div></div><div class="writing-strip"><div class="writing-model"><span>Modelo:</span> <span class="model">jardinero</span></div><div class="writing-pads"><div class="writing-pad"><label id="writing-3-trace-label">Repasa</label>
+<svg class="writing-board" viewBox="0 0 321 112" role="img" aria-labelledby="writing-3-trace-label writing-3-trace-title"><title id="writing-3-trace-title">Pauta de escritura: jardinero</title>
+<path d="M 0 25 H 321 M 0 102 H 321" fill="none" stroke="#d5e4d9" stroke-width="1"/><path d="M 0 50 H 321 M 0 76 H 321" fill="none" stroke="#9abca4" stroke-width="1"/>
+<text class="trace-guide" x="16" y="76" xml:space="default">jardinero</text><g class="writing-ink"></g></svg>
+<div class="writing-tools"><button type="button" class="writing-undo" disabled>Deshacer</button> <button type="button" class="writing-clear" disabled>Borrar</button></div></div><div class="writing-pad"><label id="writing-3-copy-label">Copia</label>
+<svg class="writing-board" viewBox="0 0 321 112" role="img" aria-labelledby="writing-3-copy-label writing-3-copy-title"><title id="writing-3-copy-title">Pauta de escritura: jardinero</title>
+<path d="M 0 25 H 321 M 0 102 H 321" fill="none" stroke="#d5e4d9" stroke-width="1"/><path d="M 0 50 H 321 M 0 76 H 321" fill="none" stroke="#9abca4" stroke-width="1"/>
+<g class="writing-ink"></g></svg>
+<div class="writing-tools"><button type="button" class="writing-undo" disabled>Deshacer</button> <button type="button" class="writing-clear" disabled>Borrar</button></div></div></div></div>
+      </article>
+      <article class="exercise-card">
+        <span class="type-tag">En pareja</span>
+        <h3>Actividad 6</h3>
+        <p>Cuenta a tu pareja qué problema tuvieron Alba y Leo y cómo lo resolvieron. Después escucha su versión.</p>
+        
+      </article>
+  </div>
+</section>
+    <!-- APARTADO 1.2 -->
+    <section class="lesson-section" id="sec-2">
+  <h2 class="section-heading"><span class="section-number">1.2</span> El cuento: inicio, desarrollo y desenlace</h2>
+  <p>En el <strong>inicio</strong> conocemos a los personajes y el lugar. En el <strong>desarrollo</strong> sucede algo que hace avanzar la historia. En el <strong>desenlace</strong> descubrimos cómo termina.</p><div class="reading-box"><h3>Primera lectura: El mapa de la ardilla</h3><div class="reading-text"><p>Una tarde de otoño, Vera paseaba por el bosque con su abuelo. Bajo un árbol encontró un papel con el dibujo de una bellota y una flecha.</p><p>Vera siguió las señales hasta un tronco hueco. Allí vio a una ardilla que intentaba sacar una bellota de una grieta. Con ayuda de su abuelo, Vera apartó una rama y la bellota quedó libre.</p><p>La ardilla recogió su alimento y saltó entre las ramas. Vera guardó el mapa como recuerdo de aquella aventura. Al volver a casa, contó lo ocurrido a su familia.</p></div></div>
+  <div class="activity-grid">
+      <article class="exercise-card interactive">
+        <span class="type-tag">En la pantalla</span>
+        <h3>Actividad 1</h3>
+        <p>¿Quién acompañaba a Vera?</p>
+        <div class="answer-options" role="group" aria-label="Opciones de respuesta"><button type="button" class="answer-option" aria-pressed="false" data-correct="false"><span class="letters">Su hermana.</span></button><button type="button" class="answer-option" aria-pressed="false" data-correct="true"><span class="letters">Su abuelo.</span></button><button type="button" class="answer-option" aria-pressed="false" data-correct="false"><span class="letters">Su amiga.</span></button></div><div aria-live="polite" class="feedback" role="status"></div>
+      </article>
+      <article class="exercise-card interactive">
+        <span class="type-tag">En la pantalla</span>
+        <h3>Actividad 2</h3>
+        <p>¿Dónde sucede la aventura?</p>
+        <div class="answer-options" role="group" aria-label="Opciones de respuesta"><button type="button" class="answer-option" aria-pressed="false" data-correct="true"><span class="letters">En el bosque.</span></button><button type="button" class="answer-option" aria-pressed="false" data-correct="false"><span class="letters">En el mar.</span></button><button type="button" class="answer-option" aria-pressed="false" data-correct="false"><span class="letters">En una biblioteca.</span></button></div><div aria-live="polite" class="feedback" role="status"></div>
+      </article>
+      <article class="exercise-card interactive">
+        <span class="type-tag">En la pantalla</span>
+        <h3>Actividad 3</h3>
+        <p>¿Qué problema tenía la ardilla?</p>
+        <div class="answer-options" role="group" aria-label="Opciones de respuesta"><button type="button" class="answer-option" aria-pressed="false" data-correct="false"><span class="letters">No sabía saltar.</span></button><button type="button" class="answer-option" aria-pressed="false" data-correct="false"><span class="letters">Había perdido su mapa.</span></button><button type="button" class="answer-option" aria-pressed="false" data-correct="true"><span class="letters">No podía sacar la bellota.</span></button></div><div aria-live="polite" class="feedback" role="status"></div>
+      </article>
+      <article class="exercise-card">
+        <span class="type-tag">Con material y en la pantalla</span>
+        <h3>Actividad 4</h3>
+        <p>Coloca cada acontecimiento en la parte del cuento. Puedes utilizar fichas de papel. Después, arrastra las fichas digitales o pulsa una ficha y un cuadro.</p>
+        <div class="mobile-build" role="group" aria-label="Agrupa los acontecimientos.">
+  <p class="build-model">Agrupa los acontecimientos.</p>
+  <div class="tile-bank" aria-label="Fichas móviles"><button type="button" aria-pressed="false" class="mobile-tile" data-tile="0" data-category="Desenlace">Vera cuenta la aventura en casa.</button><button type="button" aria-pressed="false" class="mobile-tile" data-tile="1" data-category="Desarrollo">Ayudan a sacar la bellota.</button><button type="button" aria-pressed="false" class="mobile-tile" data-tile="2" data-category="Inicio">Vera pasea con su abuelo.</button></div>
+  <div class="category-slots"><div class="category-group" role="group" aria-label="Inicio"><h4>Inicio</h4><button type="button" class="tile-slot word-slot" data-category="Inicio" aria-label="Inicio, hueco 1, vacío"></button></div><div class="category-group" role="group" aria-label="Desarrollo"><h4>Desarrollo</h4><button type="button" class="tile-slot word-slot" data-category="Desarrollo" aria-label="Desarrollo, hueco 1, vacío"></button></div><div class="category-group" role="group" aria-label="Desenlace"><h4>Desenlace</h4><button type="button" class="tile-slot word-slot" data-category="Desenlace" aria-label="Desenlace, hueco 1, vacío"></button></div></div>
+  <div class="build-tools"><button type="button" class="action-button build-check">Comprobar</button><button type="button" class="action-button build-reset">Empezar de nuevo</button></div>
+  <p class="build-feedback" role="status" aria-live="polite"></p>
+</div>
+      </article>
+      <article class="exercise-card">
+        <span class="type-tag">En el cuaderno</span>
+        <h3>Actividad 5</h3>
+        <p>Escribe el nombre de la protagonista, otro personaje y el lugar de la historia.</p>
+        
+      </article>
+      <article class="exercise-card">
+        <span class="type-tag">En pareja</span>
+        <h3>Actividad 6</h3>
+        <p>Inventa otro título para el cuento. Explica a tu pareja por qué lo has elegido.</p>
+        
+      </article>
+  </div>
+</section>
+    <!-- APARTADO 1.3 -->
+    <section class="lesson-section" id="sec-3">
+  <h2 class="section-heading"><span class="section-number">1.3</span> Los sustantivos: nombres comunes y propios</h2>
+  <p>Los <strong>sustantivos</strong> son palabras que nombran personas, animales, lugares, cosas o ideas. Los nombres comunes nombran seres u objetos de una clase: niña, perro, ciudad. Los nombres propios identifican a alguien o a un lugar en particular: Vera, Toby, Córdoba. Empiezan con mayúscula.</p><div class="syllables"><span>niña → Vera</span><span>perro → Toby</span><span>ciudad → Córdoba</span></div>
+  <div class="activity-grid">
+      <article class="exercise-card interactive">
+        <span class="type-tag">En la pantalla</span>
+        <h3>Actividad 1</h3>
+        <p>¿Qué palabra es un sustantivo?</p>
+        <div class="answer-options" role="group" aria-label="Opciones de respuesta"><button type="button" class="answer-option" aria-pressed="false" data-correct="false"><span class="letters">saltar</span></button><button type="button" class="answer-option" aria-pressed="false" data-correct="true"><span class="letters">árbol</span></button><button type="button" class="answer-option" aria-pressed="false" data-correct="false"><span class="letters">verde</span></button></div><div aria-live="polite" class="feedback" role="status"></div>
+      </article>
+      <article class="exercise-card">
+        <span class="type-tag">Con material y en la pantalla</span>
+        <h3>Actividad 2</h3>
+        <p>Clasifica los sustantivos. Puedes utilizar fichas de papel. Después, arrastra las fichas digitales o pulsa una ficha y un cuadro.</p>
+        <div class="mobile-build" role="group" aria-label="Nombres comunes y propios.">
+  <p class="build-model">Nombres comunes y propios.</p>
+  <div class="tile-bank" aria-label="Fichas móviles"><button type="button" aria-pressed="false" class="mobile-tile" data-tile="0" data-category="Propios">Toby</button><button type="button" aria-pressed="false" class="mobile-tile" data-tile="1" data-category="Propios">Alba</button><button type="button" aria-pressed="false" class="mobile-tile" data-tile="2" data-category="Propios">Córdoba</button><button type="button" aria-pressed="false" class="mobile-tile" data-tile="3" data-category="Comunes">perro</button><button type="button" aria-pressed="false" class="mobile-tile" data-tile="4" data-category="Comunes">niña</button><button type="button" aria-pressed="false" class="mobile-tile" data-tile="5" data-category="Comunes">ciudad</button></div>
+  <div class="category-slots"><div class="category-group" role="group" aria-label="Comunes"><h4>Comunes</h4><button type="button" class="tile-slot word-slot" data-category="Comunes" aria-label="Comunes, hueco 1, vacío"></button><button type="button" class="tile-slot word-slot" data-category="Comunes" aria-label="Comunes, hueco 2, vacío"></button><button type="button" class="tile-slot word-slot" data-category="Comunes" aria-label="Comunes, hueco 3, vacío"></button></div><div class="category-group" role="group" aria-label="Propios"><h4>Propios</h4><button type="button" class="tile-slot word-slot" data-category="Propios" aria-label="Propios, hueco 1, vacío"></button><button type="button" class="tile-slot word-slot" data-category="Propios" aria-label="Propios, hueco 2, vacío"></button><button type="button" class="tile-slot word-slot" data-category="Propios" aria-label="Propios, hueco 3, vacío"></button></div></div>
+  <div class="build-tools"><button type="button" class="action-button build-check">Comprobar</button><button type="button" class="action-button build-reset">Empezar de nuevo</button></div>
+  <p class="build-feedback" role="status" aria-live="polite"></p>
+</div>
+      </article>
+      <article class="exercise-card interactive">
+        <span class="type-tag">En la pantalla</span>
+        <h3>Actividad 3</h3>
+        <p>Completa el nombre propio Vera con su inicial.</p>
+        <div class="inline-completion" style="--gap-width: 3.3rem"><span class="word-start"></span><input type="text" class="answer-input" aria-label="Completa el nombre propio Vera con su inicial." data-answer="V" data-case="true" autocomplete="off" autocapitalize="off" spellcheck="false"/><span class="word-start">era</span></div><div class="answer-options"><button class="action-button check-input" type="button">Comprobar</button></div><div aria-live="polite" class="feedback" role="status"></div>
+      </article>
+      <article class="exercise-card">
+        <span class="type-tag">Con material y en la pantalla</span>
+        <h3>Actividad 4</h3>
+        <p>Relaciona cada nombre común con un nombre propio. Puedes utilizar fichas de papel. Después, arrastra las fichas digitales o pulsa una ficha y un cuadro.</p>
+        <div class="mobile-build" role="group" aria-label="Clasifica cada ejemplo.">
+  <p class="build-model">Clasifica cada ejemplo.</p>
+  <div class="tile-bank" aria-label="Fichas móviles"><button type="button" aria-pressed="false" class="mobile-tile" data-tile="0" data-category="Persona">Alba</button><button type="button" aria-pressed="false" class="mobile-tile" data-tile="1" data-category="Animal">Toby</button><button type="button" aria-pressed="false" class="mobile-tile" data-tile="2" data-category="Lugar">Sevilla</button><button type="button" aria-pressed="false" class="mobile-tile" data-tile="3" data-category="Animal">Luna</button><button type="button" aria-pressed="false" class="mobile-tile" data-tile="4" data-category="Persona">Leo</button><button type="button" aria-pressed="false" class="mobile-tile" data-tile="5" data-category="Lugar">Córdoba</button></div>
+  <div class="category-slots"><div class="category-group" role="group" aria-label="Persona"><h4>Persona</h4><button type="button" class="tile-slot word-slot" data-category="Persona" aria-label="Persona, hueco 1, vacío"></button><button type="button" class="tile-slot word-slot" data-category="Persona" aria-label="Persona, hueco 2, vacío"></button></div><div class="category-group" role="group" aria-label="Lugar"><h4>Lugar</h4><button type="button" class="tile-slot word-slot" data-category="Lugar" aria-label="Lugar, hueco 1, vacío"></button><button type="button" class="tile-slot word-slot" data-category="Lugar" aria-label="Lugar, hueco 2, vacío"></button></div><div class="category-group" role="group" aria-label="Animal"><h4>Animal</h4><button type="button" class="tile-slot word-slot" data-category="Animal" aria-label="Animal, hueco 1, vacío"></button><button type="button" class="tile-slot word-slot" data-category="Animal" aria-label="Animal, hueco 2, vacío"></button></div></div>
+  <div class="build-tools"><button type="button" class="action-button build-check">Comprobar</button><button type="button" class="action-button build-reset">Empezar de nuevo</button></div>
+  <p class="build-feedback" role="status" aria-live="polite"></p>
+</div>
+      </article>
+      <article class="exercise-card">
+        <span class="type-tag">Escritura en la pantalla</span>
+        <h3>Actividad 5</h3>
+        <p>Repasa y copia. Fíjate en las mayúsculas.</p>
+        <div class="writing-strip"><div class="writing-model"><span>Modelo:</span> <span class="model">Alba</span></div><div class="writing-pads"><div class="writing-pad"><label id="writing-4-trace-label">Repasa</label>
+<svg class="writing-board" viewBox="0 0 245 112" role="img" aria-labelledby="writing-4-trace-label writing-4-trace-title"><title id="writing-4-trace-title">Pauta de escritura: Alba</title>
+<path d="M 0 25 H 245 M 0 102 H 245" fill="none" stroke="#d5e4d9" stroke-width="1"/><path d="M 0 50 H 245 M 0 76 H 245" fill="none" stroke="#9abca4" stroke-width="1"/>
+<text class="trace-guide" x="16" y="76" xml:space="default">Alba</text><g class="writing-ink"></g></svg>
+<div class="writing-tools"><button type="button" class="writing-undo" disabled>Deshacer</button> <button type="button" class="writing-clear" disabled>Borrar</button></div></div><div class="writing-pad"><label id="writing-4-copy-label">Copia</label>
+<svg class="writing-board" viewBox="0 0 245 112" role="img" aria-labelledby="writing-4-copy-label writing-4-copy-title"><title id="writing-4-copy-title">Pauta de escritura: Alba</title>
+<path d="M 0 25 H 245 M 0 102 H 245" fill="none" stroke="#d5e4d9" stroke-width="1"/><path d="M 0 50 H 245 M 0 76 H 245" fill="none" stroke="#9abca4" stroke-width="1"/>
+<g class="writing-ink"></g></svg>
+<div class="writing-tools"><button type="button" class="writing-undo" disabled>Deshacer</button> <button type="button" class="writing-clear" disabled>Borrar</button></div></div></div></div><div class="writing-strip"><div class="writing-model"><span>Modelo:</span> <span class="model">Córdoba</span></div><div class="writing-pads"><div class="writing-pad"><label id="writing-5-trace-label">Repasa</label>
+<svg class="writing-board" viewBox="0 0 284 112" role="img" aria-labelledby="writing-5-trace-label writing-5-trace-title"><title id="writing-5-trace-title">Pauta de escritura: Córdoba</title>
+<path d="M 0 25 H 284 M 0 102 H 284" fill="none" stroke="#d5e4d9" stroke-width="1"/><path d="M 0 50 H 284 M 0 76 H 284" fill="none" stroke="#9abca4" stroke-width="1"/>
+<text class="trace-guide" x="16" y="76" xml:space="default">Córdoba</text><g class="writing-ink"></g></svg>
+<div class="writing-tools"><button type="button" class="writing-undo" disabled>Deshacer</button> <button type="button" class="writing-clear" disabled>Borrar</button></div></div><div class="writing-pad"><label id="writing-5-copy-label">Copia</label>
+<svg class="writing-board" viewBox="0 0 284 112" role="img" aria-labelledby="writing-5-copy-label writing-5-copy-title"><title id="writing-5-copy-title">Pauta de escritura: Córdoba</title>
+<path d="M 0 25 H 284 M 0 102 H 284" fill="none" stroke="#d5e4d9" stroke-width="1"/><path d="M 0 50 H 284 M 0 76 H 284" fill="none" stroke="#9abca4" stroke-width="1"/>
+<g class="writing-ink"></g></svg>
+<div class="writing-tools"><button type="button" class="writing-undo" disabled>Deshacer</button> <button type="button" class="writing-clear" disabled>Borrar</button></div></div></div></div><div class="writing-strip"><div class="writing-model"><span>Modelo:</span> <span class="model">La niña lee.</span></div><div class="writing-pads"><div class="writing-pad"><label id="writing-6-trace-label">Repasa</label>
+<svg class="writing-board" viewBox="0 0 385 112" role="img" aria-labelledby="writing-6-trace-label writing-6-trace-title"><title id="writing-6-trace-title">Pauta de escritura: La niña lee.</title>
+<path d="M 0 25 H 385 M 0 102 H 385" fill="none" stroke="#d5e4d9" stroke-width="1"/><path d="M 0 50 H 385 M 0 76 H 385" fill="none" stroke="#9abca4" stroke-width="1"/>
+<text class="trace-guide" x="16" y="76" xml:space="default">La niña lee.</text><g class="writing-ink"></g></svg>
+<div class="writing-tools"><button type="button" class="writing-undo" disabled>Deshacer</button> <button type="button" class="writing-clear" disabled>Borrar</button></div></div><div class="writing-pad"><label id="writing-6-copy-label">Copia</label>
+<svg class="writing-board" viewBox="0 0 385 112" role="img" aria-labelledby="writing-6-copy-label writing-6-copy-title"><title id="writing-6-copy-title">Pauta de escritura: La niña lee.</title>
+<path d="M 0 25 H 385 M 0 102 H 385" fill="none" stroke="#d5e4d9" stroke-width="1"/><path d="M 0 50 H 385 M 0 76 H 385" fill="none" stroke="#9abca4" stroke-width="1"/>
+<g class="writing-ink"></g></svg>
+<div class="writing-tools"><button type="button" class="writing-undo" disabled>Deshacer</button> <button type="button" class="writing-clear" disabled>Borrar</button></div></div></div></div>
+      </article>
+      <article class="exercise-card">
+        <span class="type-tag">En el cuaderno</span>
+        <h3>Actividad 6</h3>
+        <p>Escribe tres nombres comunes y tres nombres propios. Inventa una oración con uno de cada tipo.</p>
+        
+      </article>
+  </div>
+</section>
+    <!-- APARTADO 1.4 -->
+    <section class="lesson-section" id="sec-4">
+  <h2 class="section-heading"><span class="section-number">1.4</span> El género y el número de los sustantivos</h2>
+  <p>Los sustantivos tienen <strong>género</strong> masculino o femenino: el gato, la gata, el árbol, la flor. También tienen <strong>número</strong>: singular si nombran uno y plural si nombran varios. Muchos plurales terminan en -s o -es. No todos los femeninos terminan en -a ni todos los masculinos en -o.</p><div class="syllables"><span>gato · gata</span><span>flor · flores</span><span>árbol · árboles</span></div>
+  <div class="activity-grid">
+      <article class="exercise-card">
+        <span class="type-tag">Con material y en la pantalla</span>
+        <h3>Actividad 1</h3>
+        <p>Clasifica los sustantivos según su género. Puedes utilizar fichas de papel. Después, arrastra las fichas digitales o pulsa una ficha y un cuadro.</p>
+        <div class="mobile-build" role="group" aria-label="Masculino y femenino.">
+  <p class="build-model">Masculino y femenino.</p>
+  <div class="tile-bank" aria-label="Fichas móviles"><button type="button" aria-pressed="false" class="mobile-tile" data-tile="0" data-category="Masculino">mapa</button><button type="button" aria-pressed="false" class="mobile-tile" data-tile="1" data-category="Femenino">mesa</button><button type="button" aria-pressed="false" class="mobile-tile" data-tile="2" data-category="Masculino">libro</button><button type="button" aria-pressed="false" class="mobile-tile" data-tile="3" data-category="Masculino">árbol</button><button type="button" aria-pressed="false" class="mobile-tile" data-tile="4" data-category="Femenino">flor</button><button type="button" aria-pressed="false" class="mobile-tile" data-tile="5" data-category="Femenino">mano</button></div>
+  <div class="category-slots"><div class="category-group" role="group" aria-label="Masculino"><h4>Masculino</h4><button type="button" class="tile-slot word-slot" data-category="Masculino" aria-label="Masculino, hueco 1, vacío"></button><button type="button" class="tile-slot word-slot" data-category="Masculino" aria-label="Masculino, hueco 2, vacío"></button><button type="button" class="tile-slot word-slot" data-category="Masculino" aria-label="Masculino, hueco 3, vacío"></button></div><div class="category-group" role="group" aria-label="Femenino"><h4>Femenino</h4><button type="button" class="tile-slot word-slot" data-category="Femenino" aria-label="Femenino, hueco 1, vacío"></button><button type="button" class="tile-slot word-slot" data-category="Femenino" aria-label="Femenino, hueco 2, vacío"></button><button type="button" class="tile-slot word-slot" data-category="Femenino" aria-label="Femenino, hueco 3, vacío"></button></div></div>
+  <div class="build-tools"><button type="button" class="action-button build-check">Comprobar</button><button type="button" class="action-button build-reset">Empezar de nuevo</button></div>
+  <p class="build-feedback" role="status" aria-live="polite"></p>
+</div>
+      </article>
+      <article class="exercise-card">
+        <span class="type-tag">Con material y en la pantalla</span>
+        <h3>Actividad 2</h3>
+        <p>Clasifica los sustantivos según su número. Puedes utilizar fichas de papel. Después, arrastra las fichas digitales o pulsa una ficha y un cuadro.</p>
+        <div class="mobile-build" role="group" aria-label="Singular y plural.">
+  <p class="build-model">Singular y plural.</p>
+  <div class="tile-bank" aria-label="Fichas móviles"><button type="button" aria-pressed="false" class="mobile-tile" data-tile="0" data-category="Plural">cuentos</button><button type="button" aria-pressed="false" class="mobile-tile" data-tile="1" data-category="Singular">cuento</button><button type="button" aria-pressed="false" class="mobile-tile" data-tile="2" data-category="Singular">flor</button><button type="button" aria-pressed="false" class="mobile-tile" data-tile="3" data-category="Plural">papeles</button><button type="button" aria-pressed="false" class="mobile-tile" data-tile="4" data-category="Singular">papel</button><button type="button" aria-pressed="false" class="mobile-tile" data-tile="5" data-category="Plural">flores</button></div>
+  <div class="category-slots"><div class="category-group" role="group" aria-label="Singular"><h4>Singular</h4><button type="button" class="tile-slot word-slot" data-category="Singular" aria-label="Singular, hueco 1, vacío"></button><button type="button" class="tile-slot word-slot" data-category="Singular" aria-label="Singular, hueco 2, vacío"></button><button type="button" class="tile-slot word-slot" data-category="Singular" aria-label="Singular, hueco 3, vacío"></button></div><div class="category-group" role="group" aria-label="Plural"><h4>Plural</h4><button type="button" class="tile-slot word-slot" data-category="Plural" aria-label="Plural, hueco 1, vacío"></button><button type="button" class="tile-slot word-slot" data-category="Plural" aria-label="Plural, hueco 2, vacío"></button><button type="button" class="tile-slot word-slot" data-category="Plural" aria-label="Plural, hueco 3, vacío"></button></div></div>
+  <div class="build-tools"><button type="button" class="action-button build-check">Comprobar</button><button type="button" class="action-button build-reset">Empezar de nuevo</button></div>
+  <p class="build-feedback" role="status" aria-live="polite"></p>
+</div>
+      </article>
+      <article class="exercise-card interactive">
+        <span class="type-tag">En la pantalla</span>
+        <h3>Actividad 3</h3>
+        <p>Completa el plural de flor.</p>
+        <div class="inline-completion" style="--gap-width: 3.3rem"><span class="word-start">flor</span><input type="text" class="answer-input" aria-label="Completa el plural de flor." data-answer="es" autocomplete="off" autocapitalize="off" spellcheck="false"/><span class="word-start"></span></div><div class="answer-options"><button class="action-button check-input" type="button">Comprobar</button></div><div aria-live="polite" class="feedback" role="status"></div>
+      </article>
+      <article class="exercise-card interactive">
+        <span class="type-tag">En la pantalla</span>
+        <h3>Actividad 4</h3>
+        <p>Completa el plural de cuento.</p>
+        <div class="inline-completion" style="--gap-width: 3.3rem"><span class="word-start">cuento</span><input type="text" class="answer-input" aria-label="Completa el plural de cuento." data-answer="s" autocomplete="off" autocapitalize="off" spellcheck="false"/><span class="word-start"></span></div><div class="answer-options"><button class="action-button check-input" type="button">Comprobar</button></div><div aria-live="polite" class="feedback" role="status"></div>
+      </article>
+      <article class="exercise-card">
+        <span class="type-tag">Escritura en la pantalla</span>
+        <h3>Actividad 5</h3>
+        <p>Repasa y copia los cambios de género y número.</p>
+        <div class="writing-strip"><div class="writing-model"><span>Modelo:</span> <span class="model">gato · gata</span></div><div class="writing-pads"><div class="writing-pad"><label id="writing-7-trace-label">Repasa</label>
+<svg class="writing-board" viewBox="0 0 350 112" role="img" aria-labelledby="writing-7-trace-label writing-7-trace-title"><title id="writing-7-trace-title">Pauta de escritura: gato · gata</title>
+<path d="M 0 25 H 350 M 0 102 H 350" fill="none" stroke="#d5e4d9" stroke-width="1"/><path d="M 0 50 H 350 M 0 76 H 350" fill="none" stroke="#9abca4" stroke-width="1"/>
+<text class="trace-guide" x="16" y="76" xml:space="default">gato · gata</text><g class="writing-ink"></g></svg>
+<div class="writing-tools"><button type="button" class="writing-undo" disabled>Deshacer</button> <button type="button" class="writing-clear" disabled>Borrar</button></div></div><div class="writing-pad"><label id="writing-7-copy-label">Copia</label>
+<svg class="writing-board" viewBox="0 0 350 112" role="img" aria-labelledby="writing-7-copy-label writing-7-copy-title"><title id="writing-7-copy-title">Pauta de escritura: gato · gata</title>
+<path d="M 0 25 H 350 M 0 102 H 350" fill="none" stroke="#d5e4d9" stroke-width="1"/><path d="M 0 50 H 350 M 0 76 H 350" fill="none" stroke="#9abca4" stroke-width="1"/>
+<g class="writing-ink"></g></svg>
+<div class="writing-tools"><button type="button" class="writing-undo" disabled>Deshacer</button> <button type="button" class="writing-clear" disabled>Borrar</button></div></div></div></div><div class="writing-strip"><div class="writing-model"><span>Modelo:</span> <span class="model">flor · flores</span></div><div class="writing-pads"><div class="writing-pad"><label id="writing-8-trace-label">Repasa</label>
+<svg class="writing-board" viewBox="0 0 361 112" role="img" aria-labelledby="writing-8-trace-label writing-8-trace-title"><title id="writing-8-trace-title">Pauta de escritura: flor · flores</title>
+<path d="M 0 25 H 361 M 0 102 H 361" fill="none" stroke="#d5e4d9" stroke-width="1"/><path d="M 0 50 H 361 M 0 76 H 361" fill="none" stroke="#9abca4" stroke-width="1"/>
+<text class="trace-guide" x="16" y="76" xml:space="default">flor · flores</text><g class="writing-ink"></g></svg>
+<div class="writing-tools"><button type="button" class="writing-undo" disabled>Deshacer</button> <button type="button" class="writing-clear" disabled>Borrar</button></div></div><div class="writing-pad"><label id="writing-8-copy-label">Copia</label>
+<svg class="writing-board" viewBox="0 0 361 112" role="img" aria-labelledby="writing-8-copy-label writing-8-copy-title"><title id="writing-8-copy-title">Pauta de escritura: flor · flores</title>
+<path d="M 0 25 H 361 M 0 102 H 361" fill="none" stroke="#d5e4d9" stroke-width="1"/><path d="M 0 50 H 361 M 0 76 H 361" fill="none" stroke="#9abca4" stroke-width="1"/>
+<g class="writing-ink"></g></svg>
+<div class="writing-tools"><button type="button" class="writing-undo" disabled>Deshacer</button> <button type="button" class="writing-clear" disabled>Borrar</button></div></div></div></div><div class="writing-strip"><div class="writing-model"><span>Modelo:</span> <span class="model">papel · papeles</span></div><div class="writing-pads"><div class="writing-pad"><label id="writing-9-trace-label">Repasa</label>
+<svg class="writing-board" viewBox="0 0 469 112" role="img" aria-labelledby="writing-9-trace-label writing-9-trace-title"><title id="writing-9-trace-title">Pauta de escritura: papel · papeles</title>
+<path d="M 0 25 H 469 M 0 102 H 469" fill="none" stroke="#d5e4d9" stroke-width="1"/><path d="M 0 50 H 469 M 0 76 H 469" fill="none" stroke="#9abca4" stroke-width="1"/>
+<text class="trace-guide" x="16" y="76" xml:space="default">papel · papeles</text><g class="writing-ink"></g></svg>
+<div class="writing-tools"><button type="button" class="writing-undo" disabled>Deshacer</button> <button type="button" class="writing-clear" disabled>Borrar</button></div></div><div class="writing-pad"><label id="writing-9-copy-label">Copia</label>
+<svg class="writing-board" viewBox="0 0 469 112" role="img" aria-labelledby="writing-9-copy-label writing-9-copy-title"><title id="writing-9-copy-title">Pauta de escritura: papel · papeles</title>
+<path d="M 0 25 H 469 M 0 102 H 469" fill="none" stroke="#d5e4d9" stroke-width="1"/><path d="M 0 50 H 469 M 0 76 H 469" fill="none" stroke="#9abca4" stroke-width="1"/>
+<g class="writing-ink"></g></svg>
+<div class="writing-tools"><button type="button" class="writing-undo" disabled>Deshacer</button> <button type="button" class="writing-clear" disabled>Borrar</button></div></div></div></div>
+      </article>
+      <article class="exercise-card">
+        <span class="type-tag">En el cuaderno</span>
+        <h3>Actividad 6</h3>
+        <p>Escribe el plural de árbol, rama, reloj y lápiz. Después escribe una oración con dos de esas palabras.</p>
+        
+      </article>
+  </div>
+</section>
+    <!-- APARTADO 1.5 -->
+    <section class="lesson-section" id="sec-5">
+  <h2 class="section-heading"><span class="section-number">1.5</span> Los artículos y la concordancia</h2>
+  <p>Los <strong>artículos</strong> acompañan a los sustantivos y concuerdan con ellos en género y número. Usamos el, la, los, las para hablar de algo conocido y un, una, unos, unas cuando lo presentamos sin identificarlo de forma concreta.</p><div class="syllables"><span>el cuento · los cuentos</span><span>la llave · las llaves</span><span>un árbol · unos árboles</span><span>una flor · unas flores</span></div>
+  <div class="activity-grid">
+      <article class="exercise-card interactive">
+        <span class="type-tag">En la pantalla</span>
+        <h3>Actividad 1</h3>
+        <p>¿Qué artículo acompaña a «llaves»?</p>
+        <div class="answer-options" role="group" aria-label="Opciones de respuesta"><button type="button" class="answer-option" aria-pressed="false" data-correct="false"><span class="letters">el</span></button><button type="button" class="answer-option" aria-pressed="false" data-correct="false"><span class="letters">la</span></button><button type="button" class="answer-option" aria-pressed="false" data-correct="true"><span class="letters">las</span></button></div><div aria-live="polite" class="feedback" role="status"></div>
+      </article>
+      <article class="exercise-card interactive">
+        <span class="type-tag">En la pantalla</span>
+        <h3>Actividad 2</h3>
+        <p>¿Qué expresión está bien escrita?</p>
+        <div class="answer-options" role="group" aria-label="Opciones de respuesta"><button type="button" class="answer-option" aria-pressed="false" data-correct="false"><span class="letters">unos libro</span></button><button type="button" class="answer-option" aria-pressed="false" data-correct="true"><span class="letters">unas flores</span></button><button type="button" class="answer-option" aria-pressed="false" data-correct="false"><span class="letters">un mesas</span></button></div><div aria-live="polite" class="feedback" role="status"></div>
+      </article>
+      <article class="exercise-card">
+        <span class="type-tag">Con material y en la pantalla</span>
+        <h3>Actividad 3</h3>
+        <p>Coloca los artículos junto a sus sustantivos. Puedes utilizar fichas de papel. Después, arrastra las fichas digitales o pulsa una ficha y un cuadro.</p>
+        <div class="mobile-build" role="group" aria-label="Forma la expresión con artículo determinado.">
+  <p class="build-model">Forma la expresión con artículo determinado.</p>
+  <div class="tile-bank" aria-label="Fichas móviles"><button type="button" aria-pressed="false" class="mobile-tile" data-tile="0">árboles</button><button type="button" aria-pressed="false" class="mobile-tile" data-tile="1">los</button></div>
+  <div class="tile-slots" aria-label="Coloca las fichas en orden"><button type="button" class="tile-slot word-slot" data-expected="los" aria-label="Hueco 1, vacío"></button><button type="button" class="tile-slot word-slot" data-expected="árboles" aria-label="Hueco 2, vacío"></button></div>
+  <div class="build-tools"><button type="button" class="action-button build-check">Comprobar</button><button type="button" class="action-button build-reset">Empezar de nuevo</button></div>
+  <p class="build-feedback" role="status" aria-live="polite"></p>
+</div>
+<div class="mobile-build" role="group" aria-label="Forma la expresión con artículo indeterminado.">
+  <p class="build-model">Forma la expresión con artículo indeterminado.</p>
+  <div class="tile-bank" aria-label="Fichas móviles"><button type="button" aria-pressed="false" class="mobile-tile" data-tile="0">bellotas</button><button type="button" aria-pressed="false" class="mobile-tile" data-tile="1">unas</button></div>
+  <div class="tile-slots" aria-label="Coloca las fichas en orden"><button type="button" class="tile-slot word-slot" data-expected="unas" aria-label="Hueco 1, vacío"></button><button type="button" class="tile-slot word-slot" data-expected="bellotas" aria-label="Hueco 2, vacío"></button></div>
+  <div class="build-tools"><button type="button" class="action-button build-check">Comprobar</button><button type="button" class="action-button build-reset">Empezar de nuevo</button></div>
+  <p class="build-feedback" role="status" aria-live="polite"></p>
+</div>
+      </article>
+      <article class="exercise-card interactive">
+        <span class="type-tag">En la pantalla</span>
+        <h3>Actividad 4</h3>
+        <p>Completa con el artículo determinado adecuado.</p>
+        <div class="inline-completion" style="--gap-width: 3.3rem"><span class="word-start"></span><input type="text" class="answer-input" aria-label="Completa con el artículo determinado adecuado." data-answer="la" autocomplete="off" autocapitalize="off" spellcheck="false"/><span class="word-start"> ardilla</span></div><div class="answer-options"><button class="action-button check-input" type="button">Comprobar</button></div><div aria-live="polite" class="feedback" role="status"></div>
+      </article>
+      <article class="exercise-card">
+        <span class="type-tag">Escritura en la pantalla</span>
+        <h3>Actividad 5</h3>
+        <p>Repasa y copia las expresiones.</p>
+        <div class="writing-strip"><div class="writing-model"><span>Modelo:</span> <span class="model">el mapa</span></div><div class="writing-pads"><div class="writing-pad"><label id="writing-10-trace-label">Repasa</label>
+<svg class="writing-board" viewBox="0 0 283 112" role="img" aria-labelledby="writing-10-trace-label writing-10-trace-title"><title id="writing-10-trace-title">Pauta de escritura: el mapa</title>
+<path d="M 0 25 H 283 M 0 102 H 283" fill="none" stroke="#d5e4d9" stroke-width="1"/><path d="M 0 50 H 283 M 0 76 H 283" fill="none" stroke="#9abca4" stroke-width="1"/>
+<text class="trace-guide" x="16" y="76" xml:space="default">el mapa</text><g class="writing-ink"></g></svg>
+<div class="writing-tools"><button type="button" class="writing-undo" disabled>Deshacer</button> <button type="button" class="writing-clear" disabled>Borrar</button></div></div><div class="writing-pad"><label id="writing-10-copy-label">Copia</label>
+<svg class="writing-board" viewBox="0 0 283 112" role="img" aria-labelledby="writing-10-copy-label writing-10-copy-title"><title id="writing-10-copy-title">Pauta de escritura: el mapa</title>
+<path d="M 0 25 H 283 M 0 102 H 283" fill="none" stroke="#d5e4d9" stroke-width="1"/><path d="M 0 50 H 283 M 0 76 H 283" fill="none" stroke="#9abca4" stroke-width="1"/>
+<g class="writing-ink"></g></svg>
+<div class="writing-tools"><button type="button" class="writing-undo" disabled>Deshacer</button> <button type="button" class="writing-clear" disabled>Borrar</button></div></div></div></div><div class="writing-strip"><div class="writing-model"><span>Modelo:</span> <span class="model">una llave</span></div><div class="writing-pads"><div class="writing-pad"><label id="writing-11-trace-label">Repasa</label>
+<svg class="writing-board" viewBox="0 0 329 112" role="img" aria-labelledby="writing-11-trace-label writing-11-trace-title"><title id="writing-11-trace-title">Pauta de escritura: una llave</title>
+<path d="M 0 25 H 329 M 0 102 H 329" fill="none" stroke="#d5e4d9" stroke-width="1"/><path d="M 0 50 H 329 M 0 76 H 329" fill="none" stroke="#9abca4" stroke-width="1"/>
+<text class="trace-guide" x="16" y="76" xml:space="default">una llave</text><g class="writing-ink"></g></svg>
+<div class="writing-tools"><button type="button" class="writing-undo" disabled>Deshacer</button> <button type="button" class="writing-clear" disabled>Borrar</button></div></div><div class="writing-pad"><label id="writing-11-copy-label">Copia</label>
+<svg class="writing-board" viewBox="0 0 329 112" role="img" aria-labelledby="writing-11-copy-label writing-11-copy-title"><title id="writing-11-copy-title">Pauta de escritura: una llave</title>
+<path d="M 0 25 H 329 M 0 102 H 329" fill="none" stroke="#d5e4d9" stroke-width="1"/><path d="M 0 50 H 329 M 0 76 H 329" fill="none" stroke="#9abca4" stroke-width="1"/>
+<g class="writing-ink"></g></svg>
+<div class="writing-tools"><button type="button" class="writing-undo" disabled>Deshacer</button> <button type="button" class="writing-clear" disabled>Borrar</button></div></div></div></div><div class="writing-strip"><div class="writing-model"><span>Modelo:</span> <span class="model">las flores</span></div><div class="writing-pads"><div class="writing-pad"><label id="writing-12-trace-label">Repasa</label>
+<svg class="writing-board" viewBox="0 0 311 112" role="img" aria-labelledby="writing-12-trace-label writing-12-trace-title"><title id="writing-12-trace-title">Pauta de escritura: las flores</title>
+<path d="M 0 25 H 311 M 0 102 H 311" fill="none" stroke="#d5e4d9" stroke-width="1"/><path d="M 0 50 H 311 M 0 76 H 311" fill="none" stroke="#9abca4" stroke-width="1"/>
+<text class="trace-guide" x="16" y="76" xml:space="default">las flores</text><g class="writing-ink"></g></svg>
+<div class="writing-tools"><button type="button" class="writing-undo" disabled>Deshacer</button> <button type="button" class="writing-clear" disabled>Borrar</button></div></div><div class="writing-pad"><label id="writing-12-copy-label">Copia</label>
+<svg class="writing-board" viewBox="0 0 311 112" role="img" aria-labelledby="writing-12-copy-label writing-12-copy-title"><title id="writing-12-copy-title">Pauta de escritura: las flores</title>
+<path d="M 0 25 H 311 M 0 102 H 311" fill="none" stroke="#d5e4d9" stroke-width="1"/><path d="M 0 50 H 311 M 0 76 H 311" fill="none" stroke="#9abca4" stroke-width="1"/>
+<g class="writing-ink"></g></svg>
+<div class="writing-tools"><button type="button" class="writing-undo" disabled>Deshacer</button> <button type="button" class="writing-clear" disabled>Borrar</button></div></div></div></div>
+      </article>
+      <article class="exercise-card">
+        <span class="type-tag">En el cuaderno</span>
+        <h3>Actividad 6</h3>
+        <p>Escribe cuatro expresiones con artículos: una en masculino singular, otra en femenino singular y otras dos en plural. Subraya los artículos.</p>
+        
+      </article>
+  </div>
+</section>
+    <!-- APARTADO 1.6 -->
+    <section class="lesson-section" id="sec-6">
+  <h2 class="section-heading"><span class="section-number">1.6</span> Escribimos preguntas y oraciones</h2>
+  <p>Las oraciones que cuentan algo empiezan con mayúscula y suelen terminar en punto. Las preguntas directas empiezan con ¿ y terminan con ?. No se escribe punto después del signo de interrogación de cierre. Lee las preguntas con la entonación adecuada.</p><div class="reading-box"><h3>Fíjate en el diálogo</h3><div class="reading-text"><p>—¿Dónde está el mapa?</p><p>—El mapa está en la mochila.</p><p>—¿Quién lo ha guardado?</p><p>—Vera lo ha guardado.</p></div></div>
+  <div class="activity-grid">
+      <article class="exercise-card interactive">
+        <span class="type-tag">En la pantalla</span>
+        <h3>Actividad 1</h3>
+        <p>¿Qué pregunta está bien escrita?</p>
+        <div class="answer-options" role="group" aria-label="Opciones de respuesta"><button type="button" class="answer-option" aria-pressed="false" data-correct="false"><span class="letters">Dónde está el mapa?</span></button><button type="button" class="answer-option" aria-pressed="false" data-correct="true"><span class="letters">¿Dónde está el mapa?</span></button><button type="button" class="answer-option" aria-pressed="false" data-correct="false"><span class="letters">¿Dónde está el mapa.</span></button></div><div aria-live="polite" class="feedback" role="status"></div>
+      </article>
+      <article class="exercise-card interactive">
+        <span class="type-tag">En la pantalla</span>
+        <h3>Actividad 2</h3>
+        <p>Escribe el signo que falta al principio.</p>
+        <div class="inline-completion" style="--gap-width: 3.3rem"><span class="word-start"></span><input type="text" class="answer-input" aria-label="Escribe el signo que falta al principio." data-answer="¿" autocomplete="off" autocapitalize="off" spellcheck="false"/><span class="word-start">Quién llama?</span></div><div class="answer-options"><button class="action-button check-input" type="button">Comprobar</button></div><div aria-live="polite" class="feedback" role="status"></div>
+      </article>
+      <article class="exercise-card interactive">
+        <span class="type-tag">En la pantalla</span>
+        <h3>Actividad 3</h3>
+        <p>Escribe el signo que falta al final.</p>
+        <div class="inline-completion" style="--gap-width: 3.3rem"><span class="word-start">¿Dónde está Leo</span><input type="text" class="answer-input" aria-label="Escribe el signo que falta al final." data-answer="?" autocomplete="off" autocapitalize="off" spellcheck="false"/><span class="word-start"></span></div><div class="answer-options"><button class="action-button check-input" type="button">Comprobar</button></div><div aria-live="polite" class="feedback" role="status"></div>
+      </article>
+      <article class="exercise-card">
+        <span class="type-tag">Con material y en la pantalla</span>
+        <h3>Actividad 4</h3>
+        <p>Ordena las palabras para formar una pregunta. Puedes utilizar fichas de papel. Después, arrastra las fichas digitales o pulsa una ficha y un cuadro.</p>
+        <div class="mobile-build" role="group" aria-label="Construye la pregunta.">
+  <p class="build-model">Construye la pregunta.</p>
+  <div class="tile-bank" aria-label="Fichas móviles"><button type="button" aria-pressed="false" class="mobile-tile" data-tile="0">llave?</button><button type="button" aria-pressed="false" class="mobile-tile" data-tile="1">está</button><button type="button" aria-pressed="false" class="mobile-tile" data-tile="2">la</button><button type="button" aria-pressed="false" class="mobile-tile" data-tile="3">¿Dónde</button></div>
+  <div class="tile-slots" aria-label="Coloca las fichas en orden"><button type="button" class="tile-slot word-slot" data-expected="¿Dónde" aria-label="Hueco 1, vacío"></button><button type="button" class="tile-slot word-slot" data-expected="está" aria-label="Hueco 2, vacío"></button><button type="button" class="tile-slot word-slot" data-expected="la" aria-label="Hueco 3, vacío"></button><button type="button" class="tile-slot word-slot" data-expected="llave?" aria-label="Hueco 4, vacío"></button></div>
+  <div class="build-tools"><button type="button" class="action-button build-check">Comprobar</button><button type="button" class="action-button build-reset">Empezar de nuevo</button></div>
+  <p class="build-feedback" role="status" aria-live="polite"></p>
+</div>
+      </article>
+      <article class="exercise-card">
+        <span class="type-tag">Escritura en la pantalla</span>
+        <h3>Actividad 5</h3>
+        <p>Repasa y copia estas preguntas.</p>
+        <div class="writing-strip"><div class="writing-model"><span>Modelo:</span> <span class="model">¿Dónde está?</span></div><div class="writing-pads"><div class="writing-pad"><label id="writing-13-trace-label">Repasa</label>
+<svg class="writing-board" viewBox="0 0 429 112" role="img" aria-labelledby="writing-13-trace-label writing-13-trace-title"><title id="writing-13-trace-title">Pauta de escritura: ¿Dónde está?</title>
+<path d="M 0 25 H 429 M 0 102 H 429" fill="none" stroke="#d5e4d9" stroke-width="1"/><path d="M 0 50 H 429 M 0 76 H 429" fill="none" stroke="#9abca4" stroke-width="1"/>
+<text class="trace-guide" x="16" y="76" xml:space="default">¿Dónde está?</text><g class="writing-ink"></g></svg>
+<div class="writing-tools"><button type="button" class="writing-undo" disabled>Deshacer</button> <button type="button" class="writing-clear" disabled>Borrar</button></div></div><div class="writing-pad"><label id="writing-13-copy-label">Copia</label>
+<svg class="writing-board" viewBox="0 0 429 112" role="img" aria-labelledby="writing-13-copy-label writing-13-copy-title"><title id="writing-13-copy-title">Pauta de escritura: ¿Dónde está?</title>
+<path d="M 0 25 H 429 M 0 102 H 429" fill="none" stroke="#d5e4d9" stroke-width="1"/><path d="M 0 50 H 429 M 0 76 H 429" fill="none" stroke="#9abca4" stroke-width="1"/>
+<g class="writing-ink"></g></svg>
+<div class="writing-tools"><button type="button" class="writing-undo" disabled>Deshacer</button> <button type="button" class="writing-clear" disabled>Borrar</button></div></div></div></div><div class="writing-strip"><div class="writing-model"><span>Modelo:</span> <span class="model">¿Quién viene?</span></div><div class="writing-pads"><div class="writing-pad"><label id="writing-14-trace-label">Repasa</label>
+<svg class="writing-board" viewBox="0 0 468 112" role="img" aria-labelledby="writing-14-trace-label writing-14-trace-title"><title id="writing-14-trace-title">Pauta de escritura: ¿Quién viene?</title>
+<path d="M 0 25 H 468 M 0 102 H 468" fill="none" stroke="#d5e4d9" stroke-width="1"/><path d="M 0 50 H 468 M 0 76 H 468" fill="none" stroke="#9abca4" stroke-width="1"/>
+<text class="trace-guide" x="16" y="76" xml:space="default">¿Quién viene?</text><g class="writing-ink"></g></svg>
+<div class="writing-tools"><button type="button" class="writing-undo" disabled>Deshacer</button> <button type="button" class="writing-clear" disabled>Borrar</button></div></div><div class="writing-pad"><label id="writing-14-copy-label">Copia</label>
+<svg class="writing-board" viewBox="0 0 468 112" role="img" aria-labelledby="writing-14-copy-label writing-14-copy-title"><title id="writing-14-copy-title">Pauta de escritura: ¿Quién viene?</title>
+<path d="M 0 25 H 468 M 0 102 H 468" fill="none" stroke="#d5e4d9" stroke-width="1"/><path d="M 0 50 H 468 M 0 76 H 468" fill="none" stroke="#9abca4" stroke-width="1"/>
+<g class="writing-ink"></g></svg>
+<div class="writing-tools"><button type="button" class="writing-undo" disabled>Deshacer</button> <button type="button" class="writing-clear" disabled>Borrar</button></div></div></div></div>
+      </article>
+      <article class="exercise-card">
+        <span class="type-tag">En el cuaderno</span>
+        <h3>Actividad 6</h3>
+        <p>Escribe dos preguntas que le harías a Vera y una posible respuesta para cada una. Revisa las mayúsculas y los signos.</p>
+        
+      </article>
+  </div>
+</section>
+    <!-- APARTADO 1.7 -->
+    <section class="lesson-section" id="sec-7">
+  <h2 class="section-heading"><span class="section-number">1.7</span> Disfrutamos de las fábulas y los cuentos populares</h2>
+  <p>Los cuentos populares se han transmitido durante mucho tiempo de unas personas a otras. Las fábulas son relatos breves que suelen presentar animales con cualidades humanas y transmiten una enseñanza, llamada moraleja.</p><div class="reading-box"><h3>Segunda lectura: La tortuga y la liebre (adaptación libre de una fábula tradicional)</h3><div class="reading-text"><p>La liebre presumía de ser la más rápida del prado. Un día se burló de la tortuga por caminar tan despacio.</p><p>—¿Quieres hacer una carrera conmigo? —preguntó la tortuga. La liebre aceptó entre risas. Cuando empezó la carrera, corrió tanto que pronto dejó atrás a su compañera. Pensó que tenía tiempo de sobra y se tumbó bajo un árbol.</p><p>La tortuga siguió andando sin detenerse. Cuando la liebre despertó, la tortuga estaba a punto de alcanzar la meta. La liebre corrió, pero llegó tarde.</p><p>Desde aquel día, la liebre comprendió que no debía burlarse de los demás ni confiarse. La constancia de la tortuga había sido más importante que su velocidad.</p></div></div>
+  <div class="activity-grid">
+      <article class="exercise-card interactive">
+        <span class="type-tag">En la pantalla</span>
+        <h3>Actividad 1</h3>
+        <p>¿Por qué se detuvo la liebre?</p>
+        <div class="answer-options" role="group" aria-label="Opciones de respuesta"><button type="button" class="answer-option" aria-pressed="false" data-correct="true"><span class="letters">Porque pensó que tenía tiempo de sobra.</span></button><button type="button" class="answer-option" aria-pressed="false" data-correct="false"><span class="letters">Porque estaba enferma.</span></button><button type="button" class="answer-option" aria-pressed="false" data-correct="false"><span class="letters">Porque se perdió.</span></button></div><div aria-live="polite" class="feedback" role="status"></div>
+      </article>
+      <article class="exercise-card interactive">
+        <span class="type-tag">En la pantalla</span>
+        <h3>Actividad 2</h3>
+        <p>¿Qué hizo la tortuga durante la carrera?</p>
+        <div class="answer-options" role="group" aria-label="Opciones de respuesta"><button type="button" class="answer-option" aria-pressed="false" data-correct="false"><span class="letters">Se durmió.</span></button><button type="button" class="answer-option" aria-pressed="false" data-correct="true"><span class="letters">Siguió andando sin detenerse.</span></button><button type="button" class="answer-option" aria-pressed="false" data-correct="false"><span class="letters">Regresó a casa.</span></button></div><div aria-live="polite" class="feedback" role="status"></div>
+      </article>
+      <article class="exercise-card interactive">
+        <span class="type-tag">En la pantalla</span>
+        <h3>Actividad 3</h3>
+        <p>¿Qué enseñanza transmite la historia?</p>
+        <div class="answer-options" role="group" aria-label="Opciones de respuesta"><button type="button" class="answer-option" aria-pressed="false" data-correct="false"><span class="letters">Hay que burlarse de los demás.</span></button><button type="button" class="answer-option" aria-pressed="false" data-correct="false"><span class="letters">Siempre gana quien corre más.</span></button><button type="button" class="answer-option" aria-pressed="false" data-correct="true"><span class="letters">La constancia y el respeto son importantes.</span></button></div><div aria-live="polite" class="feedback" role="status"></div>
+      </article>
+      <article class="exercise-card">
+        <span class="type-tag">Con material y en la pantalla</span>
+        <h3>Actividad 4</h3>
+        <p>Ordena las escenas de la fábula. Puedes utilizar fichas de papel. Después, arrastra las fichas digitales o pulsa una ficha y un cuadro.</p>
+        <div class="mobile-build" role="group" aria-label="Ordena los hechos.">
+  <p class="build-model">Ordena los hechos.</p>
+  <div class="tile-bank" aria-label="Fichas móviles"><button type="button" aria-pressed="false" class="mobile-tile" data-tile="0">La liebre se duerme.</button><button type="button" aria-pressed="false" class="mobile-tile" data-tile="1">La tortuga llega a la meta.</button><button type="button" aria-pressed="false" class="mobile-tile" data-tile="2">La liebre acepta la carrera.</button></div>
+  <div class="tile-slots" aria-label="Coloca las fichas en orden"><button type="button" class="tile-slot word-slot" data-expected="La liebre acepta la carrera." aria-label="Hueco 1, vacío"></button><button type="button" class="tile-slot word-slot" data-expected="La liebre se duerme." aria-label="Hueco 2, vacío"></button><button type="button" class="tile-slot word-slot" data-expected="La tortuga llega a la meta." aria-label="Hueco 3, vacío"></button></div>
+  <div class="build-tools"><button type="button" class="action-button build-check">Comprobar</button><button type="button" class="action-button build-reset">Empezar de nuevo</button></div>
+  <p class="build-feedback" role="status" aria-live="polite"></p>
+</div>
+      </article>
+      <article class="exercise-card">
+        <span class="type-tag">En pareja</span>
+        <h3>Actividad 5</h3>
+        <p>Lee el diálogo con tu pareja. Cambiad de personaje y volved a leerlo.</p>
+        
+      </article>
+      <article class="exercise-card">
+        <span class="type-tag">En voz alta</span>
+        <h3>Actividad 6</h3>
+        <p>Recuerda un cuento popular que conozcas. Cuenta quiénes son sus personajes y cómo termina.</p>
+        
+      </article>
+  </div>
+</section>
+    <!-- APARTADO 1.8 -->
+    <section class="lesson-section" id="sec-8">
+  <h2 class="section-heading"><span class="section-number">1.8</span> Creamos nuestro cuento colectivo ilustrado</h2>
+  <p>Para inventar un cuento, elegimos personajes y un lugar, imaginamos un problema y buscamos una solución. Podemos usar imágenes para organizar la historia. Revisamos los artículos, las mayúsculas, los puntos y las preguntas.</p><div class="reading-box"><h3>Imágenes para inventar una historia</h3><div class="syllables" aria-label="Un conejo, un puente, una cesta"><span>🐇</span><span>🌉</span><span>🧺</span></div><p>¿Quién aparece? ¿Qué sucede junto al puente? ¿Cómo acaba?</p></div>
+  <div class="activity-grid">
+      <article class="exercise-card interactive">
+        <span class="type-tag">En la pantalla</span>
+        <h3>Actividad 1</h3>
+        <p>¿Qué parte del cuento presenta a los personajes?</p>
+        <div class="answer-options" role="group" aria-label="Opciones de respuesta"><button type="button" class="answer-option" aria-pressed="false" data-correct="true"><span class="letters">El inicio.</span></button><button type="button" class="answer-option" aria-pressed="false" data-correct="false"><span class="letters">El desenlace.</span></button><button type="button" class="answer-option" aria-pressed="false" data-correct="false"><span class="letters">El título final.</span></button></div><div aria-live="polite" class="feedback" role="status"></div>
+      </article>
+      <article class="exercise-card">
+        <span class="type-tag">Con material y en la pantalla</span>
+        <h3>Actividad 2</h3>
+        <p>Ordena los pasos para crear un cuento. Puedes utilizar fichas de papel. Después, arrastra las fichas digitales o pulsa una ficha y un cuadro.</p>
+        <div class="mobile-build" role="group" aria-label="Organiza tu trabajo.">
+  <p class="build-model">Organiza tu trabajo.</p>
+  <div class="tile-bank" aria-label="Fichas móviles"><button type="button" aria-pressed="false" class="mobile-tile" data-tile="0">Revisa e ilustra.</button><button type="button" aria-pressed="false" class="mobile-tile" data-tile="1">Inventa un problema.</button><button type="button" aria-pressed="false" class="mobile-tile" data-tile="2">Elige personajes y lugar.</button><button type="button" aria-pressed="false" class="mobile-tile" data-tile="3">Busca una solución.</button></div>
+  <div class="tile-slots" aria-label="Coloca las fichas en orden"><button type="button" class="tile-slot word-slot" data-expected="Elige personajes y lugar." aria-label="Hueco 1, vacío"></button><button type="button" class="tile-slot word-slot" data-expected="Inventa un problema." aria-label="Hueco 2, vacío"></button><button type="button" class="tile-slot word-slot" data-expected="Busca una solución." aria-label="Hueco 3, vacío"></button><button type="button" class="tile-slot word-slot" data-expected="Revisa e ilustra." aria-label="Hueco 4, vacío"></button></div>
+  <div class="build-tools"><button type="button" class="action-button build-check">Comprobar</button><button type="button" class="action-button build-reset">Empezar de nuevo</button></div>
+  <p class="build-feedback" role="status" aria-live="polite"></p>
+</div>
+      </article>
+      <article class="exercise-card">
+        <span class="type-tag">En grupo</span>
+        <h3>Actividad 3</h3>
+        <p>Observa las tres imágenes. Inventa oralmente una historia que las relacione. Escucha las ideas de tu grupo.</p>
+        
+      </article>
+      <article class="exercise-card">
+        <span class="type-tag">Escritura en la pantalla</span>
+        <h3>Actividad 4</h3>
+        <p>Repasa y copia estas expresiones para iniciar y terminar un cuento.</p>
+        <div class="writing-strip"><div class="writing-model"><span>Modelo:</span> <span class="model">Había una vez.</span></div><div class="writing-pads"><div class="writing-pad"><label id="writing-15-trace-label">Repasa</label>
+<svg class="writing-board" viewBox="0 0 486 112" role="img" aria-labelledby="writing-15-trace-label writing-15-trace-title"><title id="writing-15-trace-title">Pauta de escritura: Había una vez.</title>
+<path d="M 0 25 H 486 M 0 102 H 486" fill="none" stroke="#d5e4d9" stroke-width="1"/><path d="M 0 50 H 486 M 0 76 H 486" fill="none" stroke="#9abca4" stroke-width="1"/>
+<text class="trace-guide" x="16" y="76" xml:space="default">Había una vez.</text><g class="writing-ink"></g></svg>
+<div class="writing-tools"><button type="button" class="writing-undo" disabled>Deshacer</button> <button type="button" class="writing-clear" disabled>Borrar</button></div></div><div class="writing-pad"><label id="writing-15-copy-label">Copia</label>
+<svg class="writing-board" viewBox="0 0 486 112" role="img" aria-labelledby="writing-15-copy-label writing-15-copy-title"><title id="writing-15-copy-title">Pauta de escritura: Había una vez.</title>
+<path d="M 0 25 H 486 M 0 102 H 486" fill="none" stroke="#d5e4d9" stroke-width="1"/><path d="M 0 50 H 486 M 0 76 H 486" fill="none" stroke="#9abca4" stroke-width="1"/>
+<g class="writing-ink"></g></svg>
+<div class="writing-tools"><button type="button" class="writing-undo" disabled>Deshacer</button> <button type="button" class="writing-clear" disabled>Borrar</button></div></div></div></div><div class="writing-strip"><div class="writing-model"><span>Modelo:</span> <span class="model">Al final.</span></div><div class="writing-pads"><div class="writing-pad"><label id="writing-16-trace-label">Repasa</label>
+<svg class="writing-board" viewBox="0 0 276 112" role="img" aria-labelledby="writing-16-trace-label writing-16-trace-title"><title id="writing-16-trace-title">Pauta de escritura: Al final.</title>
+<path d="M 0 25 H 276 M 0 102 H 276" fill="none" stroke="#d5e4d9" stroke-width="1"/><path d="M 0 50 H 276 M 0 76 H 276" fill="none" stroke="#9abca4" stroke-width="1"/>
+<text class="trace-guide" x="16" y="76" xml:space="default">Al final.</text><g class="writing-ink"></g></svg>
+<div class="writing-tools"><button type="button" class="writing-undo" disabled>Deshacer</button> <button type="button" class="writing-clear" disabled>Borrar</button></div></div><div class="writing-pad"><label id="writing-16-copy-label">Copia</label>
+<svg class="writing-board" viewBox="0 0 276 112" role="img" aria-labelledby="writing-16-copy-label writing-16-copy-title"><title id="writing-16-copy-title">Pauta de escritura: Al final.</title>
+<path d="M 0 25 H 276 M 0 102 H 276" fill="none" stroke="#d5e4d9" stroke-width="1"/><path d="M 0 50 H 276 M 0 76 H 276" fill="none" stroke="#9abca4" stroke-width="1"/>
+<g class="writing-ink"></g></svg>
+<div class="writing-tools"><button type="button" class="writing-undo" disabled>Deshacer</button> <button type="button" class="writing-clear" disabled>Borrar</button></div></div></div></div>
+      </article>
+      <article class="exercise-card">
+        <span class="type-tag">En el cuaderno</span>
+        <h3>Actividad 5</h3>
+        <p>Escribe con tu grupo un cuento de tres partes. Incluid un diálogo con una pregunta y una ilustración para cada parte. Cada persona aportará una idea.</p>
+        
+      </article>
+      <article class="exercise-card">
+        <span class="type-tag">Producto final</span>
+        <h3>Actividad 6</h3>
+        <p>Releed el cuento. Revisad los artículos, las mayúsculas, los puntos y los signos de interrogación. Unid las páginas y compartid vuestro cuento ilustrado con la clase.</p>
+        
+      </article>
+  </div>
+</section>
+    <!-- REPASO: FICHAS PARA EL CUADERNO -->
+    <section class="lesson-section" id="repaso"><h2 class="section-heading">Repasamos lo aprendido</h2><p>Elige la ficha que necesitas y trabaja en tu cuaderno.</p><div class="worksheet"><h3>Ficha de refuerzo</h3><ol><li>Lee de nuevo El mapa de la ardilla. Escribe quién es la protagonista y dónde sucede el cuento.</li><li>Ordena en tres líneas: Vera cuenta la aventura / Vera encuentra el mapa / Vera ayuda a la ardilla.</li><li>Clasifica niña, Sevilla, perro y Alba en comunes y propios.</li><li>Escribe el plural de flor, mesa, papel y libro.</li><li>Completa con el, la, los o las: ___ mapa, ___ llave, ___ cuentos, ___ flores.</li><li>Copia correctamente la pregunta «dónde está la llave».</li></ol></div><div class="worksheet"><h3>Ficha de ampliación</h3><ol><li>Inventa un nuevo desenlace para El mapa de la ardilla.</li><li>Escribe un nombre común y otro propio para una persona, un animal y un lugar.</li><li>Transforma al plural: la flor roja, el gato negro, una caja pequeña y un árbol alto.</li><li>Escribe cuatro expresiones con artículos indeterminados y cámbialos por determinados.</li><li>Inventa un diálogo de cuatro intervenciones con dos preguntas y dos respuestas.</li><li>Escribe e ilustra un cuento breve con inicio, desarrollo y desenlace. Revisa la ortografía.</li></ol></div></section>
+    <!-- COMPROBACIÓN INTERACTIVA -->
+    <section class="lesson-section" id="comprueba"><h2 class="section-heading">Comprueba lo aprendido</h2><p>Elige la respuesta o escribe lo que falta. Puedes volver a intentarlo.</p><div class="activity-grid">      <article class="exercise-card interactive">
+        <span class="type-tag">En la pantalla</span>
+        <h3>Actividad 1</h3>
+        <p>¿Qué parte del cuento presenta la solución?</p>
+        <div class="answer-options" role="group" aria-label="Opciones de respuesta"><button type="button" class="answer-option" aria-pressed="false" data-correct="false"><span class="letters">Inicio</span></button><button type="button" class="answer-option" aria-pressed="false" data-correct="false"><span class="letters">Desarrollo</span></button><button type="button" class="answer-option" aria-pressed="false" data-correct="true"><span class="letters">Desenlace</span></button></div><div aria-live="polite" class="feedback" role="status"></div>
+      </article>
+      <article class="exercise-card interactive">
+        <span class="type-tag">En la pantalla</span>
+        <h3>Actividad 2</h3>
+        <p>¿Cuál es un nombre propio?</p>
+        <div class="answer-options" role="group" aria-label="Opciones de respuesta"><button type="button" class="answer-option" aria-pressed="false" data-correct="false"><span class="letters">ciudad</span></button><button type="button" class="answer-option" aria-pressed="false" data-correct="true"><span class="letters">Sevilla</span></button><button type="button" class="answer-option" aria-pressed="false" data-correct="false"><span class="letters">árbol</span></button></div><div aria-live="polite" class="feedback" role="status"></div>
+      </article>
+      <article class="exercise-card interactive">
+        <span class="type-tag">En la pantalla</span>
+        <h3>Actividad 3</h3>
+        <p>Completa el plural de papel.</p>
+        <div class="inline-completion" style="--gap-width: 3.3rem"><span class="word-start">papel</span><input type="text" class="answer-input" aria-label="Completa el plural de papel." data-answer="es" autocomplete="off" autocapitalize="off" spellcheck="false"/><span class="word-start"></span></div><div class="answer-options"><button class="action-button check-input" type="button">Comprobar</button></div><div aria-live="polite" class="feedback" role="status"></div>
+      </article>
+      <article class="exercise-card interactive">
+        <span class="type-tag">En la pantalla</span>
+        <h3>Actividad 4</h3>
+        <p>¿Qué expresión está bien escrita?</p>
+        <div class="answer-options" role="group" aria-label="Opciones de respuesta"><button type="button" class="answer-option" aria-pressed="false" data-correct="false"><span class="letters">las cuento</span></button><button type="button" class="answer-option" aria-pressed="false" data-correct="false"><span class="letters">un flores</span></button><button type="button" class="answer-option" aria-pressed="false" data-correct="true"><span class="letters">unas flores</span></button></div><div aria-live="polite" class="feedback" role="status"></div>
+      </article>
+      <article class="exercise-card interactive">
+        <span class="type-tag">En la pantalla</span>
+        <h3>Actividad 5</h3>
+        <p>Escribe el signo que falta al principio.</p>
+        <div class="inline-completion" style="--gap-width: 3.3rem"><span class="word-start"></span><input type="text" class="answer-input" aria-label="Escribe el signo que falta al principio." data-answer="¿" autocomplete="off" autocapitalize="off" spellcheck="false"/><span class="word-start">Quién viene?</span></div><div class="answer-options"><button class="action-button check-input" type="button">Comprobar</button></div><div aria-live="polite" class="feedback" role="status"></div>
+      </article>
+      <article class="exercise-card interactive">
+        <span class="type-tag">En la pantalla</span>
+        <h3>Actividad 6</h3>
+        <p>¿Qué es una moraleja?</p>
+        <div class="answer-options" role="group" aria-label="Opciones de respuesta"><button type="button" class="answer-option" aria-pressed="false" data-correct="true"><span class="letters">Una enseñanza.</span></button><button type="button" class="answer-option" aria-pressed="false" data-correct="false"><span class="letters">Un personaje.</span></button><button type="button" class="answer-option" aria-pressed="false" data-correct="false"><span class="letters">Un lugar.</span></button></div><div aria-live="polite" class="feedback" role="status"></div>
+      </article></div><p class="feedback" id="check-total" role="status">0 de 6 actividades acertadas.</p><button class="action-button" id="reset-check" type="button">Volver a intentarlo</button></section>
+    <!-- DIANA INTERACTIVA DE AUTOEVALUACIÓN -->
+    <section class="lesson-section" id="autoevaluacion">
+     <h2 class="section-heading">
+      Autoevaluación
+     </h2>
+     <p>
+      Elige cómo te ha ido. No es una nota: sirve para saber qué necesitas practicar.
+     </p>
+     <div class="self-grid">
+      <div>
+       <div class="self-row" data-axis="0">
+        <p>
+        1. Comprendo un cuento y ordeno sus acontecimientos.
+       </p>
+        <div aria-label="Comprendo un cuento y ordeno sus acontecimientos." class="self-options" role="group">
+         <button aria-pressed="false" class="self-option" data-value="3" type="button">
+          Lo hago sin ayuda
+         </button>
+         <button aria-pressed="false" class="self-option" data-value="2" type="button">
+          Lo hago con ayuda
+         </button>
+         <button aria-pressed="false" class="self-option" data-value="1" type="button">
+          Me cuesta mucho hacerlo
+         </button>
+        </div>
+       </div>
+       <div class="self-row" data-axis="1">
+        <p>
+        2. Distingo los nombres comunes y propios.
+       </p>
+        <div aria-label="Distingo los nombres comunes y propios." class="self-options" role="group">
+         <button aria-pressed="false" class="self-option" data-value="3" type="button">
+          Lo hago sin ayuda
+         </button>
+         <button aria-pressed="false" class="self-option" data-value="2" type="button">
+          Lo hago con ayuda
+         </button>
+         <button aria-pressed="false" class="self-option" data-value="1" type="button">
+          Me cuesta mucho hacerlo
+         </button>
+        </div>
+       </div>
+       <div class="self-row" data-axis="2">
+        <p>
+        3. Reconozco el género y el número de los sustantivos.
+       </p>
+        <div aria-label="Reconozco el género y el número de los sustantivos." class="self-options" role="group">
+         <button aria-pressed="false" class="self-option" data-value="3" type="button">
+          Lo hago sin ayuda
+         </button>
+         <button aria-pressed="false" class="self-option" data-value="2" type="button">
+          Lo hago con ayuda
+         </button>
+         <button aria-pressed="false" class="self-option" data-value="1" type="button">
+          Me cuesta mucho hacerlo
+         </button>
+        </div>
+       </div>
+       <div class="self-row" data-axis="3">
+        <p>
+        4. Uso los artículos y los signos de interrogación.
+       </p>
+        <div aria-label="Uso los artículos y los signos de interrogación." class="self-options" role="group">
+         <button aria-pressed="false" class="self-option" data-value="3" type="button">
+          Lo hago sin ayuda
+         </button>
+         <button aria-pressed="false" class="self-option" data-value="2" type="button">
+          Lo hago con ayuda
+         </button>
+         <button aria-pressed="false" class="self-option" data-value="1" type="button">
+          Me cuesta mucho hacerlo
+         </button>
+        </div>
+       </div>
+       <div class="self-row" data-axis="4">
+        <p>
+        5. Leo fábulas y creo un cuento con mi grupo.
+       </p>
+        <div aria-label="Leo fábulas y creo un cuento con mi grupo." class="self-options" role="group">
+         <button aria-pressed="false" class="self-option" data-value="3" type="button">
+          Lo hago sin ayuda
+         </button>
+         <button aria-pressed="false" class="self-option" data-value="2" type="button">
+          Lo hago con ayuda
+         </button>
+         <button aria-pressed="false" class="self-option" data-value="1" type="button">
+          Me cuesta mucho hacerlo
+         </button>
+        </div>
+       </div>
+      </div>
+      <svg aria-labelledby="target-title target-desc" class="target" role="img" viewbox="0 0 300 300">
+       <title id="target-title">
+        Diana de autoevaluación
+       </title>
+       <desc id="target-desc">
+        Cinco ejes; el centro significa que necesito más ayuda y el borde que puedo hacerlo sin ayuda.
+       </desc>
+       <circle cx="150" cy="150" fill="#eff7f0" r="105" stroke="#74a584" stroke-width="2">
+       </circle>
+       <circle cx="150" cy="150" fill="#fff5de" r="70" stroke="#c6a567" stroke-width="2">
+       </circle>
+       <circle cx="150" cy="150" fill="#fbe9e5" r="35" stroke="#d49b8d" stroke-width="2">
+       </circle>
+       <g id="target-axes">
+       </g>
+       <polygon fill="#00763c" fill-opacity=".2" id="target-shape" stroke="#00763c" stroke-width="2" visibility="hidden">
+       </polygon>
+       <g id="target-points">
+       </g>
+      </svg>
+     </div>
+     <p class="hint" id="self-status" role="status">
+      0 de 5 aspectos valorados.
+     </p>
+     <button class="action-button" id="reset-self" type="button">
+      Borrar mis elecciones
+     </button>
+    </section>
+    <!-- RECURSO COMPLEMENTARIO -->
+    <aside class="reading-box">
+     <h3>
+      Mi cartilla de lectura
+     </h3>
+     <p>Puedes seguir practicando la lectura de cuentos breves, la comprensión de las historias y el orden de los acontecimientos en el bloque 2 de la cartilla.</p>
+     <a href="/recursos/segundo/lengua2/cartilla/">
+      Ir a mi cartilla de lectura
+     </a>
+    </aside>
+   </div>
+  </main>
+  <!-- PIE DE PÁGINA -->
+  <footer class="site-footer">
+   <div class="footer-container">
+    <div class="footer-junta">
+     <img alt="Junta de Andalucía - Consejería de Educación" src="/img/junta-educacion.png"/>
+    </div>
+    <div class="footer-school">
+     <p class="footer-school-name">
+      CEIP Joaquín Tena Artigas
+     </p>
+     <p>
+      Alcolea · Córdoba
+     </p>
+     <a href="https://blogsaverroes.juntadeandalucia.es/ceipjoaquintenaartigas/" rel="noopener noreferrer" target="_blank">
+      Web oficial del Centro
+      <span aria-hidden="true">
+       ↗
+      </span>
+     </a>
+    </div>
+   </div>
+  </footer>
+  <!-- JAVASCRIPT GENERAL DE LA WEB -->
+  <script src="/js/main.js">
+  </script>
+  <!-- INTERACTIVIDAD LOCAL: no guarda datos personales -->
+  <script>
+   (() => {
+      const checkSection = document.getElementById('comprueba');
+      function updateTotal() {
+        const n = checkSection.querySelectorAll('.interactive[data-solved="true"]').length;
+        document.getElementById('check-total').textContent = `${n} de 6 actividades acertadas.`;
+      }
+      function mark(card, correct) {
+        card.dataset.solved = String(correct);
+        card.querySelector('.feedback').textContent = correct
+          ? '¡Muy bien!' : 'Prueba otra vez. Tú puedes.';
+        updateTotal();
+      }
+      document.querySelectorAll('.answer-option').forEach(button => {
+        button.addEventListener('click', () => {
+          const card = button.closest('.exercise-card');
+          card.querySelectorAll('.answer-option').forEach(option => {
+            option.classList.remove('is-right', 'is-wrong');
+            option.setAttribute('aria-pressed', 'false');
+          });
+          const correct = button.dataset.correct === 'true';
+          button.classList.add(correct ? 'is-right' : 'is-wrong');
+          button.setAttribute('aria-pressed', 'true');
+          mark(card, correct);
+        });
+      });
+      document.querySelectorAll('.check-input').forEach(button => {
+        const card = button.closest('.exercise-card');
+        const input = card.querySelector('.answer-input');
+        button.addEventListener('click', () => {
+          if (!input.value.trim()) {
+            card.querySelector('.feedback').textContent = 'Escribe tu respuesta primero.';
+            return;
+          }
+          mark(card, (input.dataset.case === "true" ? input.value.trim().normalize("NFC") : input.value.trim().normalize("NFC").toLocaleLowerCase("es")) === input.dataset.answer);
+        });
+        input.addEventListener('input', () => {
+          delete card.dataset.solved;
+          card.querySelector('.feedback').textContent = '';
+          updateTotal();
+        });
+        input.addEventListener('keydown', event => {
+          if (event.key === 'Enter') button.click();
+        });
+      });
+      document.getElementById('reset-check').addEventListener('click', () => {
+        checkSection.querySelectorAll('.exercise-card').forEach(card => {
+          delete card.dataset.solved;
+          card.querySelector('.feedback').textContent = '';
+          card.querySelectorAll('.answer-option').forEach(option => {
+            option.classList.remove('is-right', 'is-wrong');
+            option.setAttribute('aria-pressed', 'false');
+          });
+          const input = card.querySelector('input');
+          if (input) input.value = '';
+        });
+        updateTotal();
+      });
+      const ns = 'http://www.w3.org/2000/svg';
+      const values = Array(5).fill(null);
+      function point(i, r) {
+        const angle = -Math.PI / 2 + i * Math.PI * 2 / 5;
+        return [150 + r * Math.cos(angle), 150 + r * Math.sin(angle)];
+      }
+      function svgElement(tag, attributes) {
+        const el = document.createElementNS(ns, tag);
+        Object.entries(attributes).forEach(([key, value]) => el.setAttribute(key, value));
+        return el;
+      }
+      const axes = document.getElementById('target-axes');
+      for (let i = 0; i < 5; i++) {
+        const [x, y] = point(i, 105);
+        axes.append(svgElement('line', {x1:150,y1:150,x2:x,y2:y,stroke:'#739a80','stroke-width':1}));
+        const [lx, ly] = point(i, 125);
+        const label = svgElement('text', {x:lx,y:ly,'text-anchor':'middle','dominant-baseline':'middle',fill:'#245c3b','font-size':15});
+        label.textContent = i + 1;
+        axes.append(label);
+      }
+      function drawTarget() {
+        const dots = document.getElementById('target-points');
+        dots.replaceChildren();
+        values.forEach((value,i) => {
+          if (value === null) return;
+          const [x,y] = point(i,value * 35);
+          dots.append(svgElement('circle',{cx:x,cy:y,r:6,fill:'#00763c',stroke:'#fff','stroke-width':2}));
+        });
+        const shape = document.getElementById('target-shape');
+        const count = values.filter(v => v !== null).length;
+        shape.setAttribute('visibility',count === 5 ? 'visible' : 'hidden');
+        if (count === 5) shape.setAttribute('points',values.map((v,i)=>point(i,v*35).join(',')).join(' '));
+        document.getElementById('self-status').textContent = `${count} de 5 aspectos valorados.`;
+      }
+      document.querySelectorAll('.self-option').forEach(button => {
+        button.addEventListener('click', () => {
+          const row = button.closest('.self-row');
+          row.querySelectorAll('.self-option').forEach(b => b.setAttribute('aria-pressed','false'));
+          button.setAttribute('aria-pressed','true');
+          values[Number(row.dataset.axis)] = Number(button.dataset.value);
+          drawTarget();
+        });
+      });
+      document.getElementById('reset-self').addEventListener('click', () => {
+        values.fill(null);
+        document.querySelectorAll('.self-option').forEach(b => b.setAttribute('aria-pressed','false'));
+        drawTarget();
+      });
+      drawTarget();
+    })();
+  </script>
+  <!-- CALIGRAFÍA: trazos libres mediante ratón, dedo o lápiz digital. -->
+  <script>
+   (() => {
+        const ns = 'http://www.w3.org/2000/svg';
+        document.querySelectorAll('.writing-pad').forEach(pad => {
+          const board = pad.querySelector('.writing-board');
+          const ink = board.querySelector('.writing-ink');
+          const undo = pad.querySelector('.writing-undo');
+          const clear = pad.querySelector('.writing-clear');
+          let active = null;
+          let path = null;
+          let commands = '';
+          const refresh = () => {
+            undo.disabled = clear.disabled = !ink.childElementCount;
+          };
+          // Convertir coordenadas de pantalla en coordenadas de la pauta,
+          // incluso si cambia el tamaño de la ventana o el nivel de zoom.
+          function position(event) {
+            const matrix = board.getScreenCTM();
+            if (!matrix) return null;
+            const p = new DOMPoint(event.clientX, event.clientY).matrixTransform(matrix.inverse());
+            const v = board.viewBox.baseVal;
+            return [Math.max(0, Math.min(v.width, p.x)), Math.max(0, Math.min(v.height, p.y))];
+          }
+          board.addEventListener('pointerdown', event => {
+            if (active !== null || (event.pointerType === 'mouse' && event.button !== 0)) return;
+            const p = position(event);
+            if (!p) return;
+            event.preventDefault();
+            active = event.pointerId;
+            board.setPointerCapture(active);
+            path = document.createElementNS(ns, 'path');
+            path.setAttribute('fill', 'none');
+            path.setAttribute('stroke', '#193f80');
+            path.setAttribute('stroke-width', '3.2');
+            path.setAttribute('stroke-linecap', 'round');
+            path.setAttribute('stroke-linejoin', 'round');
+            commands = `M ${p[0]} ${p[1]} l 0.01 0`;
+            path.setAttribute('d', commands);
+            ink.append(path);
+            refresh();
+          });
+          board.addEventListener('pointermove', event => {
+            if (event.pointerId !== active || !path) return;
+            event.preventDefault();
+            const samples = event.getCoalescedEvents?.() || [];
+            for (const sample of samples.length ? samples : [event]) {
+              const p = position(sample);
+              if (p) commands += ` L ${p[0]} ${p[1]}`;
+            }
+            path.setAttribute('d', commands);
+          });
+          function finish(event) {
+            if (event.pointerId !== active) return;
+            active = null;
+            path = null;
+            if (board.hasPointerCapture(event.pointerId)) board.releasePointerCapture(event.pointerId);
+          }
+          ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(type => {
+            board.addEventListener(type, finish);
+          });
+          undo.addEventListener('click', () => {
+            if (active === null) ink.lastElementChild?.remove();
+            refresh();
+          });
+          clear.addEventListener('click', () => {
+            if (active === null) ink.replaceChildren();
+            refresh();
+          });
+          refresh();
+        });
+      })();
+  </script>
+<script>
+
+    (() => {
+      document.querySelectorAll('.mobile-build').forEach(build => {
+        const bank = build.querySelector('.tile-bank');
+        const tiles = Array.from(bank.querySelectorAll('.mobile-tile'));
+        const slots = Array.from(build.querySelectorAll('.tile-slot'));
+        const feedback = build.querySelector('.build-feedback');
+        const placed = Array(slots.length).fill(null);
+        let selected = null;
+        let drag = null;
+        let suppressClick = false;
+
+        function clearFeedback() {
+          feedback.textContent = '';
+          slots.forEach(slot => slot.classList.remove('is-right', 'is-wrong'));
+        }
+        function render() {
+          tiles.forEach((tile, i) => {
+            tile.hidden = placed.includes(i);
+            tile.style.display = tile.hidden ? 'none' : '';
+            tile.setAttribute('aria-pressed', String(selected === i));
+          });
+          slots.forEach((slot, i) => {
+            const id = placed[i];
+            slot.textContent = id === null ? '' : tiles[id].textContent;
+            slot.classList.toggle('is-filled', id !== null);
+            slot.setAttribute('aria-label', ` ${slot.dataset.category || "Hueco"} ${i + 1}, ${id === null ? 'vacío' : slot.textContent}`);
+          });
+        }
+        function place(id, target) {
+          if (id === null || target < 0) return;
+          const old = placed.indexOf(id);
+          if (old !== -1) placed[old] = null;
+          placed[target] = id;
+          selected = null;
+          clearFeedback();
+          render();
+        }
+        function remove(i) {
+          placed[i] = null;
+          selected = null;
+          clearFeedback();
+          render();
+        }
+        tiles.forEach((tile, i) => tile.addEventListener('click', event => {
+          if (suppressClick || event.detail !== 0) return;
+          selected = selected === i ? null : i;
+          render();
+        }));
+        slots.forEach((slot, i) => slot.addEventListener('click', event => {
+          if (suppressClick || event.detail !== 0) return;
+          if (selected !== null) place(selected, i);
+          else if (placed[i] !== null) remove(i);
+        }));
+        build.addEventListener('pointerdown', event => {
+          if (drag || !event.isPrimary || event.button !== 0) return;
+          const tile = event.target.closest('.mobile-tile');
+          const slot = event.target.closest('.tile-slot');
+          const id = tile ? tiles.indexOf(tile) : slot ? placed[slots.indexOf(slot)] : null;
+          if (!tile && !slot) return;
+          drag = { id, pointer: event.pointerId, x: event.clientX, y: event.clientY, ghost: null, source: tile || slot };
+          drag.source.setPointerCapture(event.pointerId);
+        });
+        build.addEventListener('pointermove', event => {
+          if (!drag || drag.pointer !== event.pointerId || drag.id === null) return;
+          if (!drag.ghost && Math.hypot(event.clientX - drag.x, event.clientY - drag.y) < 7) return;
+          if (!drag.ghost) {
+            drag.ghost = document.createElement('span');
+            drag.ghost.className = 'mobile-tile tile-ghost';
+            drag.ghost.textContent = tiles[drag.id].textContent;
+            document.body.append(drag.ghost);
+          }
+          drag.ghost.style.left = `${event.clientX}px`;
+          drag.ghost.style.top = `${event.clientY}px`;
+        });
+        function finish(event, cancelled) {
+          if (!drag || drag.pointer !== event.pointerId) return;
+          const current = drag;
+          drag = null;
+          if (current.ghost) {
+            current.ghost.remove();
+            suppressClick = true;
+            setTimeout(() => { suppressClick = false; }, 0);
+            if (!cancelled) {
+              const hit = document.elementFromPoint(event.clientX, event.clientY);
+              const slot = hit?.closest('.tile-slot');
+              const index = slots.indexOf(slot);
+              if (index >= 0) place(current.id, index);
+              else if (hit && bank.contains(hit)) {
+                const old = placed.indexOf(current.id);
+                if (old >= 0) remove(old);
+              }
+            }
+          }
+          else if (!cancelled) {
+            const index = slots.indexOf(current.source);
+            if (index >= 0) {
+              if (selected !== null) place(selected, index);
+              else if (placed[index] !== null) remove(index);
+            } else {
+              selected = selected === current.id ? null : current.id;
+              render();
+            }
+          }
+          if (current.source.hasPointerCapture(event.pointerId)) current.source.releasePointerCapture(event.pointerId);
+        }
+        build.addEventListener('pointerup', event => finish(event, false));
+        build.addEventListener('pointercancel', event => finish(event, true));
+        build.addEventListener('lostpointercapture', event => finish(event, true));
+        build.querySelector('.build-check').addEventListener('click', () => {
+          if (placed.includes(null)) {
+            feedback.textContent = 'Completa todos los cuadros.';
+            return;
+          }
+          const correct = slots.map((slot, i) => slot.dataset.category ? tiles[placed[i]].dataset.category === slot.dataset.category : tiles[placed[i]].textContent === slot.dataset.expected);
+          slots.forEach((slot, i) => {
+            slot.classList.toggle('is-right', correct[i]);
+            slot.classList.toggle('is-wrong', !correct[i]);
+          });
+          feedback.textContent = correct.every(Boolean) ? '¡Muy bien!' : 'Revisa los cuadros marcados y vuelve a intentarlo.';
+        });
+        build.querySelector('.build-reset').addEventListener('click', () => {
+          placed.fill(null);
+          selected = null;
+          clearFeedback();
+          render();
+        });
+        render();
+      });
+    })();
+    
+</script>
+ </body>
+</html>
