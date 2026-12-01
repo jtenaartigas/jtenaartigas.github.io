@@ -137,7 +137,44 @@
     .writing-note { font-size: 1rem; color: #465e51; margin: .3rem 0 0 !important; }
     @media (max-width: 480px) { .writing-pads { grid-template-columns: minmax(0, 1fr); } }
 
-    </style>
+    /* Letras, sílabas y palabras móviles: ratón, tacto y teclado. */
+    .mobile-build { margin: .85rem 0; padding: .65rem; border: 1px solid #c9ded0; border-radius: 12px; background: #f7fbf8; }
+    .mobile-build .build-model { font-size: 1.65rem; color: #245c3b; margin: 0 0 .45rem; }
+    .tile-bank, .tile-slots { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; min-height: 3.2rem; margin: .35rem 0 .65rem; }
+    .tile-bank { padding: .4rem; border: 1px dashed #9abca4; border-radius: 8px; background: white; }
+    .mobile-tile, .tile-slot { box-sizing: border-box; min-width: 46px; min-height: 50px; border: 2px solid #9abca4; border-radius: 9px; font-size: 1.9rem; line-height: 1.2; text-align: center; }
+    .mobile-tile { background: #e3f2e7; color: #174e2d; padding: .25rem .4rem; cursor: grab; touch-action: none; user-select: none; }
+    .mobile-tile[aria-pressed="true"] { outline: 3px solid #be7117; outline-offset: 1px; background: #fff3d4; }
+    .tile-slot { display: inline-flex; align-items: center; justify-content: center; background: white; color: #245c3b; padding: .25rem .4rem; cursor: pointer; min-width: 48px; }
+    .tile-slot.word-slot { min-width: 65px; }
+    .tile-slot.is-filled { background: #e3f2e7; touch-action: none; cursor: grab; }
+    .tile-slot.is-right { border-color: #16783a; background: #e1f4e7; }
+    .tile-slot.is-wrong { border-color: #bc543f; background: #fff0ec; }
+    .mobile-build .build-tools { display: flex; flex-wrap: wrap; gap: .4rem; }
+    .mobile-build .build-tools button { font-size: 1.1rem; }
+    .mobile-build .build-feedback { margin: .3rem 0 0; min-height: 1.5em; color: #245c3b; font-size: 1.1rem; }
+    .tile-ghost { position: fixed; z-index: 9999; pointer-events: none; transform: translate(-50%, -50%); opacity: .9; font-family: Escolar, cursive !important; }
+    .inline-completion { display: flex; align-items: center; justify-content: center; gap: 0; margin: .75rem 0; }
+    .inline-completion .word-start { font-size: 2.4rem; line-height: 1; }
+    .inline-completion .answer-input { box-sizing: border-box; width: 3.3rem; min-height: 52px; font-size: 2.4rem; padding: 0 .15rem; }
+    
+    /* Clasificación con fichas: el orden dentro de cada grupo es libre. */
+    .category-slots { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 125px), 1fr)); gap: .55rem; margin-bottom: .65rem; }
+    .category-group { border: 1px solid #c9ded0; padding: .4rem; border-radius: 9px; background: #fff; min-width: 0; }
+    .category-group h4 { font-size: 1.3rem; text-align: center; margin: .2rem 0; color: #245c3b; }
+    .category-group .tile-slot { display: flex; width: 100%; margin-top: .35rem; }
+    .mobile-build .build-model { overflow-wrap: anywhere; }
+    .mobile-build .mobile-tile, .mobile-build .tile-slot { font-family: Escolar, cursive !important; }
+  
+    /* Las vocales se relacionan con su mayúscula y con dibujos. */
+    .vowel-pairs { display:flex; flex-wrap:wrap; gap:.45rem; justify-content:center; margin:.5rem 0; }
+    .vowel-pair { display:flex; flex-direction:column; align-items:center; gap:.2rem; }
+    .vowel-pair .pair-model { font-size:2rem; color:#245c3b; }
+    .mobile-build .picture-tile, .mobile-build .picture-slot, .tile-ghost.picture-tile { font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif !important; }
+    .vowel-completion { flex-wrap:wrap; gap:.28rem; }
+    .vowel-completion .answer-input { width:3rem; text-align:center; }
+
+  </style>
   </head>
   <body>
     <!-- ENLACE DE ACCESIBILIDAD -->
@@ -246,7 +283,7 @@
             <strong>
               Para empezar:
             </strong>
-            el docente o la familia lee los enunciados en voz alta. El alumnado lee de forma autónoma únicamente las vocales y sus combinaciones. Los dibujos sirven de apoyo para nombrar objetos oralmente.
+            Escucha los enunciados. Si necesitas ayuda, pide que te los lean. Lee las vocales y di en voz alta el nombre de los dibujos.
           </p>
         </div>
         <!-- ÍNDICE DE CONTENIDOS -->
@@ -316,7 +353,7 @@
             </p>
             <details>
               <summary>
-                Texto para lectura del docente o la familia
+                Texto del cuento
               </summary>
               <p>
                 Hoy, Tomatito llega a clase con una bolsa. Dentro hay una manzana, un oso de juguete y una estrella de papel. Al ver el oso, dice: ¡Oh! Después enseña la estrella y todos dicen: ¡Ah! Tomatito guarda los tres objetos y saluda a sus amigos.
@@ -466,7 +503,7 @@
                 Actividad 6
               </h3>
               <p>
-                Jugamos a escuchar. Cierra los ojos y reconoce tres sonidos que haga tu docente. Imita uno de ellos.
+                Jugamos a escuchar. Cierra los ojos y reconoce tres sonidos. Imita uno de ellos.
               </p>
             </article>
           </div>
@@ -702,18 +739,44 @@
               </div>
               <div aria-live="polite" class="feedback" role="status">
               </div>
-            </article>
+            <p class="hint">Arrastra las fichas a los cuadros o pulsa una ficha y después un cuadro. Pulsa una ficha colocada para devolverla.</p>
+<div class="mobile-build" role="group" aria-label="Ordena la serie">
+<p class="build-model">a e a e a</p>
+<div class="tile-bank" role="group" aria-label="Fichas móviles">
+<button type="button" class="mobile-tile" data-tile="0" aria-pressed="false">e</button>
+<button type="button" class="mobile-tile" data-tile="1" aria-pressed="false">a</button>
+<button type="button" class="mobile-tile" data-tile="2" aria-pressed="false">e</button>
+<button type="button" class="mobile-tile" data-tile="3" aria-pressed="false">a</button>
+<button type="button" class="mobile-tile" data-tile="4" aria-pressed="false">a</button>
+</div>
+<div class="tile-slots" role="group" aria-label="Coloca las fichas en orden"><button type="button" class="tile-slot " aria-label="Hueco 1, vacío" data-expected="a"></button><button type="button" class="tile-slot " aria-label="Hueco 2, vacío" data-expected="e"></button><button type="button" class="tile-slot " aria-label="Hueco 3, vacío" data-expected="a"></button><button type="button" class="tile-slot " aria-label="Hueco 4, vacío" data-expected="e"></button><button type="button" class="tile-slot " aria-label="Hueco 5, vacío" data-expected="a"></button></div>
+<div class="build-tools"><button type="button" class="action-button build-check">Comprobar</button><button type="button" class="action-button build-reset">Empezar de nuevo</button></div>
+<p class="build-feedback" role="status" aria-live="polite"></p></div>
+</article>
             <article class="exercise-card">
-              <span class="type-tag">
-                Oral · cuaderno · manipulativa
-              </span>
+              <span class="type-tag">Oral · cuaderno · manipulativa · en la pantalla</span>
               <h3>
                 Actividad 6
               </h3>
               <p>
                 Dibuja un objeto cuyo nombre empiece por a y otro por e. Di sus nombres.
               </p>
-            </article>
+            <p class="hint">Arrastra las fichas a los cuadros o pulsa una ficha y después un cuadro. Pulsa una ficha colocada para devolverla.</p>
+<div class="mobile-build" role="group" aria-label="Di el nombre de cada dibujo y agrúpalo">
+<p class="build-model">Di el nombre de cada dibujo y agrúpalo</p>
+<div class="tile-bank" role="group" aria-label="Fichas móviles">
+<button type="button" class="mobile-tile picture-tile" data-tile="0" aria-pressed="false" data-category="e">⭐</button>
+<button type="button" class="mobile-tile picture-tile" data-tile="1" aria-pressed="false" data-category="a">🐝</button>
+<button type="button" class="mobile-tile picture-tile" data-tile="2" aria-pressed="false" data-category="e">🐘</button>
+<button type="button" class="mobile-tile picture-tile" data-tile="3" aria-pressed="false" data-category="a">✈️</button>
+</div>
+<div class="category-slots">
+<div class="category-group"><h4>a</h4><button type="button" class="tile-slot picture-slot" aria-label="Hueco 1, vacío" data-category="a"></button><button type="button" class="tile-slot picture-slot" aria-label="Hueco 2, vacío" data-category="a"></button></div>
+<div class="category-group"><h4>e</h4><button type="button" class="tile-slot picture-slot" aria-label="Hueco 1, vacío" data-category="e"></button><button type="button" class="tile-slot picture-slot" aria-label="Hueco 2, vacío" data-category="e"></button></div>
+</div>
+<div class="build-tools"><button type="button" class="action-button build-check">Comprobar</button><button type="button" class="action-button build-reset">Empezar de nuevo</button></div>
+<p class="build-feedback" role="status" aria-live="polite"></p></div>
+</article>
           </div>
         </section>
         <!-- APARTADO 1.3 -->
@@ -1036,7 +1099,21 @@
               </div>
               <div aria-live="polite" class="feedback" role="status">
               </div>
-            </article>
+            <p class="hint">Arrastra las fichas a los cuadros o pulsa una ficha y después un cuadro. Pulsa una ficha colocada para devolverla.</p>
+<div class="mobile-build" role="group" aria-label="Ordena la serie">
+<p class="build-model">i o u i o u</p>
+<div class="tile-bank" role="group" aria-label="Fichas móviles">
+<button type="button" class="mobile-tile" data-tile="0" aria-pressed="false">u</button>
+<button type="button" class="mobile-tile" data-tile="1" aria-pressed="false">i</button>
+<button type="button" class="mobile-tile" data-tile="2" aria-pressed="false">o</button>
+<button type="button" class="mobile-tile" data-tile="3" aria-pressed="false">o</button>
+<button type="button" class="mobile-tile" data-tile="4" aria-pressed="false">u</button>
+<button type="button" class="mobile-tile" data-tile="5" aria-pressed="false">i</button>
+</div>
+<div class="tile-slots" role="group" aria-label="Coloca las fichas en orden"><button type="button" class="tile-slot " aria-label="Hueco 1, vacío" data-expected="i"></button><button type="button" class="tile-slot " aria-label="Hueco 2, vacío" data-expected="o"></button><button type="button" class="tile-slot " aria-label="Hueco 3, vacío" data-expected="u"></button><button type="button" class="tile-slot " aria-label="Hueco 4, vacío" data-expected="i"></button><button type="button" class="tile-slot " aria-label="Hueco 5, vacío" data-expected="o"></button><button type="button" class="tile-slot " aria-label="Hueco 6, vacío" data-expected="u"></button></div>
+<div class="build-tools"><button type="button" class="action-button build-check">Comprobar</button><button type="button" class="action-button build-reset">Empezar de nuevo</button></div>
+<p class="build-feedback" role="status" aria-live="polite"></p></div>
+</article>
           </div>
         </section>
         <!-- APARTADO 1.4 -->
@@ -1359,28 +1436,37 @@
                 Actividad 5
               </h3>
               <p>
-                Escribe la vocal que falta: a e … o u
+                Escribe la vocal que falta.
               </p>
-              <div class="answer-options">
-                <input aria-label="Escribe la vocal" autocapitalize="off" autocomplete="off" class="answer-input" data-answer="i" maxlength="1" type="text"/>
-                <button class="action-button check-input" type="button">
+              <div class="inline-completion vowel-completion"><span class="word-start">a e</span><input aria-label="Escribe la vocal" autocapitalize="off" autocomplete="off" class="answer-input" data-answer="i" maxlength="1" type="text"/><span class="word-start">o u</span></div>
+<div class="answer-options"><button class="action-button check-input" type="button">
                   Comprobar
-                </button>
-              </div>
+                </button></div>
               <div aria-live="polite" class="feedback" role="status">
               </div>
             </article>
             <article class="exercise-card">
-              <span class="type-tag">
-                Oral · cuaderno · manipulativa
-              </span>
+              <span class="type-tag">Oral · cuaderno · manipulativa · en la pantalla</span>
               <h3>
                 Actividad 6
               </h3>
               <p>
                 Haz cinco tarjetas de vocales. Colócalas en orden y después mézclalas. Nombra cada una.
               </p>
-            </article>
+            <p class="hint">Arrastra las fichas a los cuadros o pulsa una ficha y después un cuadro. Pulsa una ficha colocada para devolverla.</p>
+<div class="mobile-build" role="group" aria-label="Ordena las cinco vocales">
+<p class="build-model">Ordena las cinco vocales</p>
+<div class="tile-bank" role="group" aria-label="Fichas móviles">
+<button type="button" class="mobile-tile" data-tile="0" aria-pressed="false">u</button>
+<button type="button" class="mobile-tile" data-tile="1" aria-pressed="false">o</button>
+<button type="button" class="mobile-tile" data-tile="2" aria-pressed="false">a</button>
+<button type="button" class="mobile-tile" data-tile="3" aria-pressed="false">e</button>
+<button type="button" class="mobile-tile" data-tile="4" aria-pressed="false">i</button>
+</div>
+<div class="tile-slots" role="group" aria-label="Coloca las fichas en orden"><button type="button" class="tile-slot " aria-label="Hueco 1, vacío" data-expected="a"></button><button type="button" class="tile-slot " aria-label="Hueco 2, vacío" data-expected="e"></button><button type="button" class="tile-slot " aria-label="Hueco 3, vacío" data-expected="i"></button><button type="button" class="tile-slot " aria-label="Hueco 4, vacío" data-expected="o"></button><button type="button" class="tile-slot " aria-label="Hueco 5, vacío" data-expected="u"></button></div>
+<div class="build-tools"><button type="button" class="action-button build-check">Comprobar</button><button type="button" class="action-button build-reset">Empezar de nuevo</button></div>
+<p class="build-feedback" role="status" aria-live="polite"></p></div>
+</article>
           </div>
         </section>
         <!-- APARTADO 1.6 -->
@@ -1419,7 +1505,7 @@
               a e i o u
             </p>
             <p class="hint">
-              Sigue el recorrido que te muestra tu docente. No hace falta escribir sobre la pantalla.
+              Sigue el recorrido de cada vocal con el dedo. Después practica en las pautas.
             </p>
           </div>
           <div class="activity-grid">
@@ -1431,7 +1517,7 @@
                 Actividad 1
               </h3>
               <p>
-                Une con la mente A y su minúscula. Elige la correcta.
+                Elige la minúscula de A.
               </p>
               <div aria-label="Opciones de respuesta" class="answer-options" role="group">
                 <button aria-pressed="false" class="answer-option" data-correct="false" type="button">
@@ -1452,7 +1538,20 @@
               </div>
               <div aria-live="polite" class="feedback" role="status">
               </div>
-            </article>
+            <p class="hint">Arrastra las fichas a los cuadros o pulsa una ficha y después un cuadro. Pulsa una ficha colocada para devolverla.</p>
+<div class="mobile-build" role="group" aria-label="Coloca cada minúscula debajo de su mayúscula">
+<p class="build-model">Coloca cada minúscula debajo de su mayúscula</p>
+<div class="tile-bank" role="group" aria-label="Fichas móviles">
+<button type="button" class="mobile-tile" data-tile="0" aria-pressed="false">o</button>
+<button type="button" class="mobile-tile" data-tile="1" aria-pressed="false">u</button>
+<button type="button" class="mobile-tile" data-tile="2" aria-pressed="false">a</button>
+<button type="button" class="mobile-tile" data-tile="3" aria-pressed="false">i</button>
+<button type="button" class="mobile-tile" data-tile="4" aria-pressed="false">e</button>
+</div>
+<div class="vowel-pairs"><div class="vowel-pair"><span class="pair-model">A</span><button type="button" class="tile-slot " aria-label="Hueco 1, vacío" data-expected="a"></button></div><div class="vowel-pair"><span class="pair-model">E</span><button type="button" class="tile-slot " aria-label="Hueco 2, vacío" data-expected="e"></button></div><div class="vowel-pair"><span class="pair-model">I</span><button type="button" class="tile-slot " aria-label="Hueco 3, vacío" data-expected="i"></button></div><div class="vowel-pair"><span class="pair-model">O</span><button type="button" class="tile-slot " aria-label="Hueco 4, vacío" data-expected="o"></button></div><div class="vowel-pair"><span class="pair-model">U</span><button type="button" class="tile-slot " aria-label="Hueco 5, vacío" data-expected="u"></button></div></div>
+<div class="build-tools"><button type="button" class="action-button build-check">Comprobar</button><button type="button" class="action-button build-reset">Empezar de nuevo</button></div>
+<p class="build-feedback" role="status" aria-live="polite"></p></div>
+</article>
             <article class="exercise-card interactive">
               <span class="type-tag">
                 En la pantalla
@@ -1827,16 +1926,39 @@
               </p>
             </article>
             <article class="exercise-card">
-              <span class="type-tag">
-                Oral · cuaderno · manipulativa
-              </span>
+              <span class="type-tag">Oral · cuaderno · manipulativa · en la pantalla</span>
               <h3>
                 Actividad 6
               </h3>
               <p>
                 Elige dos filas. Copia sus vocales y haz los dibujos correspondientes.
               </p>
-            </article>
+            <p class="hint">Arrastra las fichas a los cuadros o pulsa una ficha y después un cuadro. Pulsa una ficha colocada para devolverla.</p>
+<div class="mobile-build" role="group" aria-label="Ordena las vocales de la primera y segunda fila">
+<p class="build-model">A a E e</p>
+<div class="tile-bank" role="group" aria-label="Fichas móviles">
+<button type="button" class="mobile-tile" data-tile="0" aria-pressed="false">e</button>
+<button type="button" class="mobile-tile" data-tile="1" aria-pressed="false">A</button>
+<button type="button" class="mobile-tile" data-tile="2" aria-pressed="false">a</button>
+<button type="button" class="mobile-tile" data-tile="3" aria-pressed="false">E</button>
+</div>
+<div class="tile-slots" role="group" aria-label="Coloca las fichas en orden"><button type="button" class="tile-slot " aria-label="Hueco 1, vacío" data-expected="A"></button><button type="button" class="tile-slot " aria-label="Hueco 2, vacío" data-expected="a"></button><button type="button" class="tile-slot " aria-label="Hueco 3, vacío" data-expected="E"></button><button type="button" class="tile-slot " aria-label="Hueco 4, vacío" data-expected="e"></button></div>
+<div class="build-tools"><button type="button" class="action-button build-check">Comprobar</button><button type="button" class="action-button build-reset">Empezar de nuevo</button></div>
+<p class="build-feedback" role="status" aria-live="polite"></p></div>
+<div class="mobile-build" role="group" aria-label="Ordena las vocales de las tres últimas filas">
+<p class="build-model">I i O o U u</p>
+<div class="tile-bank" role="group" aria-label="Fichas móviles">
+<button type="button" class="mobile-tile" data-tile="0" aria-pressed="false">u</button>
+<button type="button" class="mobile-tile" data-tile="1" aria-pressed="false">O</button>
+<button type="button" class="mobile-tile" data-tile="2" aria-pressed="false">i</button>
+<button type="button" class="mobile-tile" data-tile="3" aria-pressed="false">U</button>
+<button type="button" class="mobile-tile" data-tile="4" aria-pressed="false">I</button>
+<button type="button" class="mobile-tile" data-tile="5" aria-pressed="false">o</button>
+</div>
+<div class="tile-slots" role="group" aria-label="Coloca las fichas en orden"><button type="button" class="tile-slot " aria-label="Hueco 1, vacío" data-expected="I"></button><button type="button" class="tile-slot " aria-label="Hueco 2, vacío" data-expected="i"></button><button type="button" class="tile-slot " aria-label="Hueco 3, vacío" data-expected="O"></button><button type="button" class="tile-slot " aria-label="Hueco 4, vacío" data-expected="o"></button><button type="button" class="tile-slot " aria-label="Hueco 5, vacío" data-expected="U"></button><button type="button" class="tile-slot " aria-label="Hueco 6, vacío" data-expected="u"></button></div>
+<div class="build-tools"><button type="button" class="action-button build-check">Comprobar</button><button type="button" class="action-button build-reset">Empezar de nuevo</button></div>
+<p class="build-feedback" role="status" aria-live="polite"></p></div>
+</article>
           </div>
         </section>
         <!-- APARTADO 1.8 -->
@@ -1921,7 +2043,7 @@
                   U, u, u, unas uvas comes tú.
                 </p>
                 <p class="hint">
-                  El docente recita los versos; tú repites y señalas la vocal.
+                  Repite los versos y señala la vocal.
                 </p>
               </div>
             </article>
@@ -2052,13 +2174,13 @@
             </h3>
             <ol>
               <li>
-                Copia en tu cuaderno estas vocales. Después, Rodea la a y la e.
+                Rodea la a y la e.
                 <div class="letters">
                   a　o　e　a　u　e
                 </div>
               </li>
               <li>
-                Di los nombres en voz alta y copia en tu cuaderno la vocal inicial de cada dibujo.
+                Di los nombres y copia la vocal inicial de cada dibujo.
                 <div class="story-pics">
                   🐝　⭐　🧲　🐻　🍇
                 </div>
@@ -2132,19 +2254,20 @@
             </h3>
             <ol>
               <li>
-                Copia la serie en tu cuaderno y añade tres vocales.
+                Copia la serie y añade tres vocales.
                 <div class="letters">
                   a i u a i u …
                 </div>
               </li>
               <li>
-                Di los nombres de los dibujos y escribe su vocal final en tu cuaderno.
+                Di los nombres de los dibujos y escribe su vocal final.
                 <div class="story-pics">
                   🍐　🐻　🍅　🗝️
                 </div>
+                
               </li>
               <li>
-                Escribe en tu cuaderno las parejas de mayúscula y minúscula.
+                Escribe las parejas de mayúscula y minúscula.
                 <div class="letters">
                   E …　… i　O …　… u
                 </div>
@@ -2174,6 +2297,9 @@
           </p>
           <div class="activity-grid">
             <article class="exercise-card interactive">
+              <span class="type-tag">
+                En la pantalla
+              </span>
               <h3>
                 Actividad 1
               </h3>
@@ -2201,6 +2327,9 @@
               </div>
             </article>
             <article class="exercise-card interactive">
+              <span class="type-tag">
+                En la pantalla
+              </span>
               <h3>
                 Actividad 2
               </h3>
@@ -2228,6 +2357,9 @@
               </div>
             </article>
             <article class="exercise-card interactive">
+              <span class="type-tag">
+                En la pantalla
+              </span>
               <h3>
                 Actividad 3
               </h3>
@@ -2258,6 +2390,9 @@
               </div>
             </article>
             <article class="exercise-card interactive">
+              <span class="type-tag">
+                En la pantalla
+              </span>
               <h3>
                 Actividad 4
               </h3>
@@ -2288,6 +2423,9 @@
               </div>
             </article>
             <article class="exercise-card interactive">
+              <span class="type-tag">
+                En la pantalla
+              </span>
               <h3>
                 Actividad 5
               </h3>
@@ -2315,18 +2453,19 @@
               </div>
             </article>
             <article class="exercise-card interactive">
+              <span class="type-tag">
+                En la pantalla
+              </span>
               <h3>
                 Actividad 6
               </h3>
               <p>
-                Escribe la vocal que falta: a e … o u
+                Escribe la vocal que falta.
               </p>
-              <div class="answer-options">
-                <input aria-label="Escribe la vocal" autocapitalize="off" autocomplete="off" class="answer-input" data-answer="i" maxlength="1" type="text"/>
-                <button class="action-button check-input" type="button">
+              <div class="inline-completion vowel-completion"><span class="word-start">a e</span><input aria-label="Escribe la vocal" autocapitalize="off" autocomplete="off" class="answer-input" data-answer="i" maxlength="1" type="text"/><span class="word-start">o u</span></div>
+<div class="answer-options"><button class="action-button check-input" type="button">
                   Comprobar
-                </button>
-              </div>
+                </button></div>
               <div aria-live="polite" class="feedback" role="status">
               </div>
             </article>
@@ -2681,5 +2820,138 @@
       })();
     </script>
 
-  </body>
+  <script>
+
+    (() => {
+      document.querySelectorAll('.mobile-build').forEach(build => {
+        const bank = build.querySelector('.tile-bank');
+        const tiles = Array.from(bank.querySelectorAll('.mobile-tile'));
+        const slots = Array.from(build.querySelectorAll('.tile-slot'));
+        const feedback = build.querySelector('.build-feedback');
+        const placed = Array(slots.length).fill(null);
+        let selected = null;
+        let drag = null;
+        let suppressClick = false;
+
+        function clearFeedback() {
+          feedback.textContent = '';
+          slots.forEach(slot => slot.classList.remove('is-right', 'is-wrong'));
+        }
+        function render() {
+          tiles.forEach((tile, i) => {
+            tile.hidden = placed.includes(i);
+            tile.style.display = tile.hidden ? 'none' : '';
+            tile.setAttribute('aria-pressed', String(selected === i));
+          });
+          slots.forEach((slot, i) => {
+            const id = placed[i];
+            slot.textContent = id === null ? '' : tiles[id].textContent;
+            slot.classList.toggle('is-filled', id !== null);
+            slot.setAttribute('aria-label', ` ${slot.dataset.category || "Hueco"} ${i + 1}, ${id === null ? 'vacío' : slot.textContent}`);
+          });
+        }
+        function place(id, target) {
+          if (id === null || target < 0) return;
+          const old = placed.indexOf(id);
+          if (old !== -1) placed[old] = null;
+          placed[target] = id;
+          selected = null;
+          clearFeedback();
+          render();
+        }
+        function remove(i) {
+          placed[i] = null;
+          selected = null;
+          clearFeedback();
+          render();
+        }
+        tiles.forEach((tile, i) => tile.addEventListener('click', event => {
+          if (suppressClick || event.detail !== 0) return;
+          selected = selected === i ? null : i;
+          render();
+        }));
+        slots.forEach((slot, i) => slot.addEventListener('click', event => {
+          if (suppressClick || event.detail !== 0) return;
+          if (selected !== null) place(selected, i);
+          else if (placed[i] !== null) remove(i);
+        }));
+        build.addEventListener('pointerdown', event => {
+          if (drag || !event.isPrimary || event.button !== 0) return;
+          const tile = event.target.closest('.mobile-tile');
+          const slot = event.target.closest('.tile-slot');
+          const id = tile ? tiles.indexOf(tile) : slot ? placed[slots.indexOf(slot)] : null;
+          if (!tile && !slot) return;
+          drag = { id, pointer: event.pointerId, x: event.clientX, y: event.clientY, ghost: null, source: tile || slot };
+          drag.source.setPointerCapture(event.pointerId);
+        });
+        build.addEventListener('pointermove', event => {
+          if (!drag || drag.pointer !== event.pointerId || drag.id === null) return;
+          if (!drag.ghost && Math.hypot(event.clientX - drag.x, event.clientY - drag.y) < 7) return;
+          if (!drag.ghost) {
+            drag.ghost = document.createElement('span');
+            drag.ghost.className = 'mobile-tile tile-ghost' + (tiles[drag.id].classList.contains('picture-tile') ? ' picture-tile' : '');
+            drag.ghost.textContent = tiles[drag.id].textContent;
+            document.body.append(drag.ghost);
+          }
+          drag.ghost.style.left = `${event.clientX}px`;
+          drag.ghost.style.top = `${event.clientY}px`;
+        });
+        function finish(event, cancelled) {
+          if (!drag || drag.pointer !== event.pointerId) return;
+          const current = drag;
+          drag = null;
+          if (current.ghost) {
+            current.ghost.remove();
+            suppressClick = true;
+            setTimeout(() => { suppressClick = false; }, 0);
+            if (!cancelled) {
+              const hit = document.elementFromPoint(event.clientX, event.clientY);
+              const slot = hit?.closest('.tile-slot');
+              const index = slots.indexOf(slot);
+              if (index >= 0) place(current.id, index);
+              else if (hit && bank.contains(hit)) {
+                const old = placed.indexOf(current.id);
+                if (old >= 0) remove(old);
+              }
+            }
+          }
+          else if (!cancelled) {
+            const index = slots.indexOf(current.source);
+            if (index >= 0) {
+              if (selected !== null) place(selected, index);
+              else if (placed[index] !== null) remove(index);
+            } else {
+              selected = selected === current.id ? null : current.id;
+              render();
+            }
+          }
+          if (current.source.hasPointerCapture(event.pointerId)) current.source.releasePointerCapture(event.pointerId);
+        }
+        build.addEventListener('pointerup', event => finish(event, false));
+        build.addEventListener('pointercancel', event => finish(event, true));
+        build.addEventListener('lostpointercapture', event => finish(event, true));
+        build.querySelector('.build-check').addEventListener('click', () => {
+          if (placed.includes(null)) {
+            feedback.textContent = 'Completa todos los cuadros.';
+            return;
+          }
+          const correct = slots.map((slot, i) => slot.dataset.category ? tiles[placed[i]].dataset.category === slot.dataset.category : tiles[placed[i]].textContent === slot.dataset.expected);
+          slots.forEach((slot, i) => {
+            slot.classList.toggle('is-right', correct[i]);
+            slot.classList.toggle('is-wrong', !correct[i]);
+          });
+          feedback.textContent = correct.every(Boolean) ? '¡Muy bien!' : 'Revisa los cuadros marcados y vuelve a intentarlo.';
+        });
+        build.querySelector('.build-reset').addEventListener('click', () => {
+          placed.fill(null);
+          selected = null;
+          clearFeedback();
+          render();
+        });
+        render();
+      });
+    })();
+    
+</script>
+</body>
 </html>
