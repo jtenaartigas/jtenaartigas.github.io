@@ -146,6 +146,39 @@
     @media (max-width: 480px) { .writing-pads { grid-template-columns: minmax(0, 1fr); } }
   
     .lesson-page .lesson-shell .hero-vowels { font-size: clamp(1.6rem, 3.2vw, 2.3rem); overflow-wrap: anywhere; letter-spacing: normal; }
+    /* Letras, sílabas y palabras móviles: ratón, tacto y teclado. */
+    .mobile-build { margin: .85rem 0; padding: .65rem; border: 1px solid #c9ded0; border-radius: 12px; background: #f7fbf8; }
+    .mobile-build .build-model { font-size: 1.65rem; color: #245c3b; margin: 0 0 .45rem; }
+    .tile-bank, .tile-slots { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; min-height: 3.2rem; margin: .35rem 0 .65rem; }
+    .tile-bank { padding: .4rem; border: 1px dashed #9abca4; border-radius: 8px; background: white; }
+    .mobile-tile, .tile-slot { box-sizing: border-box; min-width: 46px; min-height: 50px; border: 2px solid #9abca4; border-radius: 9px; font-size: 1.9rem; line-height: 1.2; text-align: center; }
+    .mobile-tile { background: #e3f2e7; color: #174e2d; padding: .25rem .4rem; cursor: grab; touch-action: none; user-select: none; }
+    .mobile-tile[aria-pressed="true"] { outline: 3px solid #be7117; outline-offset: 1px; background: #fff3d4; }
+    .tile-slot { display: inline-flex; align-items: center; justify-content: center; background: white; color: #245c3b; padding: .25rem .4rem; cursor: pointer; min-width: 48px; }
+    .tile-slot.word-slot { min-width: 65px; }
+    .tile-slot.is-filled { background: #e3f2e7; touch-action: none; cursor: grab; }
+    .tile-slot.is-right { border-color: #16783a; background: #e1f4e7; }
+    .tile-slot.is-wrong { border-color: #bc543f; background: #fff0ec; }
+    .mobile-build .build-tools { display: flex; flex-wrap: wrap; gap: .4rem; }
+    .mobile-build .build-tools button { font-size: 1.1rem; }
+    .mobile-build .build-feedback { margin: .3rem 0 0; min-height: 1.5em; color: #245c3b; font-size: 1.1rem; }
+    .tile-ghost { position: fixed; z-index: 9999; pointer-events: none; transform: translate(-50%, -50%); opacity: .9; font-family: Escolar, cursive !important; }
+    .inline-completion { display: flex; align-items: center; justify-content: center; gap: 0; margin: .75rem 0; }
+    .inline-completion .word-start { font-size: 2.4rem; line-height: 1; }
+    .inline-completion .answer-input { box-sizing: border-box; width: 3.3rem; min-height: 52px; font-size: 2.4rem; padding: 0 .15rem; }
+    
+    /* Clasificación con fichas: el orden dentro de cada grupo es libre. */
+    .category-slots { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 125px), 1fr)); gap: .55rem; margin-bottom: .65rem; }
+    .category-group { border: 1px solid #c9ded0; padding: .4rem; border-radius: 9px; background: #fff; min-width: 0; }
+    .category-group h4 { font-size: 1.3rem; text-align: center; margin: .2rem 0; color: #245c3b; }
+    .category-group .tile-slot { display: flex; width: 100%; margin-top: .35rem; }
+    .mobile-build .build-model { overflow-wrap: anywhere; }
+    .mobile-build .mobile-tile, .mobile-build .tile-slot { font-family: Escolar, cursive !important; }
+  
+    .inline-completion .answer-input { width: var(--gap-width, 4.2rem); max-width: 100%; }
+    .inline-completion { flex-wrap: wrap; }
+    .category-group .tile-slot { overflow-wrap: anywhere; min-width: 0; }
+
 </style>
  </head>
  <body>
@@ -255,7 +288,7 @@
       <strong>
        Para empezar:
       </strong>
-      el docente o la familia lee los enunciados y las palabras de apoyo oral. Lee tú las palabras y oraciones con las letras que ya conoces.
+      Pide ayuda si necesitas que te lean los enunciados. Lee las palabras y oraciones con las letras que ya conoces.
      </p>
      <p>
       <strong>
@@ -292,7 +325,7 @@
     <!-- APARTADO 1.1 -->
     <section class="lesson-section" id="sec-1">
   <h2 class="section-heading"><span class="section-number">1.1</span> Recordamos lo aprendido y escuchamos</h2>
-  <p>Vamos a recordar las letras que ya sabemos. Lee estas palabras y después escucha el cuento.</p><div class="syllables"><span>rana</span><span>burro</span><span>vaso</span><span>manta</span><span>foto</span><span>pato</span></div><div class="reading-box"><h3>Escucha el cuento: La tienda de aula</h3><div class="story-pics" aria-hidden="true">🎧</div><audio controls preload="none" src="/media/lnl-1.5-tienda-aula.mp3">Tu navegador no admite audio.</audio><p class="hint">Escucha dos veces. No tienes que leer el cuento.</p><details><summary>Texto para el docente o la familia</summary><p>Tomatito y Ana preparan una pequeña tienda en clase. Ana coloca tomates y limones en una cesta. Tomatito pone una caja de cereales en la mesa y escribe los precios. Después llega Leo. Pide dos limones y una bolsa de arroz. Ana prepara su compra y Leo le da las gracias. Al final todos guardan los productos y ordenan la tienda.</p></details></div>
+  <p>Vamos a recordar las letras que ya sabemos. Lee estas palabras y después escucha el cuento.</p><div class="syllables"><span>rana</span><span>burro</span><span>vaso</span><span>manta</span><span>foto</span><span>pato</span></div><div class="reading-box"><h3>Escucha el cuento: La tienda de aula</h3><div class="story-pics" aria-hidden="true">🎧</div><audio controls preload="none" src="/media/lnl-1.5-tienda-aula.mp3">Tu navegador no admite audio.</audio><p class="hint">Escucha dos veces. No tienes que leer el cuento.</p><details><summary>Texto del cuento</summary><p>Tomatito y Ana preparan una pequeña tienda en clase. Ana coloca tomates y limones en una cesta. Tomatito pone una caja de cereales en la mesa y escribe los precios. Después llega Leo. Pide dos limones y una bolsa de arroz. Ana prepara su compra y Leo le da las gracias. Al final todos guardan los productos y ordenan la tienda.</p></details></div>
   <div class="activity-grid">
 <article class="exercise-card interactive">
   <span class="type-tag">En la pantalla</span>
@@ -329,6 +362,21 @@
   <h3>Actividad 4</h3>
   <p>Une <strong>man + ta</strong>. Escribe la palabra.</p>
   <div class="answer-options"><input class="answer-input" aria-label="Escribe tu respuesta" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-answer="manta"><button type="button" class="action-button check-input">Comprobar</button></div><div aria-live="polite" class="feedback" role="status"></div>
+
+<p>Arrastra las fichas a los cuadros o pulsa una ficha y después un cuadro.</p>
+<div class="mobile-build" role="group" aria-label="Forma manta.">
+  <p class="build-model">Forma manta.</p>
+  <div class="tile-bank" aria-label="Fichas móviles">
+  <button type="button" class="mobile-tile" data-tile="0" aria-pressed="false">ta</button>
+  <button type="button" class="mobile-tile" data-tile="1" aria-pressed="false">man</button>
+  </div>
+  <div class="tile-slots" aria-label="Coloca las fichas en orden">
+  <button type="button" class="tile-slot word-slot" data-expected="man" aria-label="Hueco 1, vacío"></button>
+  <button type="button" class="tile-slot word-slot" data-expected="ta" aria-label="Hueco 2, vacío"></button>
+</div>
+  <div class="build-tools"><button type="button" class="action-button build-check">Comprobar</button><button type="button" class="action-button build-reset">Empezar de nuevo</button></div>
+  <p class="build-feedback" role="status" aria-live="polite"></p>
+</div>
 </article>
 <article class="exercise-card">
   <span class="type-tag">Oral</span>
@@ -428,6 +476,25 @@
   <h3>Actividad 3</h3>
   <p>Completa: <strong>co + co</strong>.</p>
   <div class="answer-options"><input class="answer-input" aria-label="Escribe tu respuesta" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-answer="coco"><button type="button" class="action-button check-input">Comprobar</button></div><div aria-live="polite" class="feedback" role="status"></div>
+
+<p>Arrastra las fichas a los cuadros o pulsa una ficha y después un cuadro.</p>
+<div class="mobile-build" role="group" aria-label="Forma coco.">
+  <p class="build-model">Forma coco.</p>
+  <div class="tile-bank" aria-label="Fichas móviles">
+  <button type="button" class="mobile-tile" data-tile="0" aria-pressed="false">o</button>
+  <button type="button" class="mobile-tile" data-tile="1" aria-pressed="false">c</button>
+  <button type="button" class="mobile-tile" data-tile="2" aria-pressed="false">o</button>
+  <button type="button" class="mobile-tile" data-tile="3" aria-pressed="false">c</button>
+  </div>
+  <div class="tile-slots" aria-label="Coloca las fichas en orden">
+  <button type="button" class="tile-slot" data-expected="c" aria-label="Hueco 1, vacío"></button>
+  <button type="button" class="tile-slot" data-expected="o" aria-label="Hueco 2, vacío"></button>
+  <button type="button" class="tile-slot" data-expected="c" aria-label="Hueco 3, vacío"></button>
+  <button type="button" class="tile-slot" data-expected="o" aria-label="Hueco 4, vacío"></button>
+</div>
+  <div class="build-tools"><button type="button" class="action-button build-check">Comprobar</button><button type="button" class="action-button build-reset">Empezar de nuevo</button></div>
+  <p class="build-feedback" role="status" aria-live="polite"></p>
+</div>
 </article>
 <article class="exercise-card">
   <span class="type-tag">Oral</span>
@@ -600,6 +667,21 @@ Ana come una pera.</div></div>
   <h3>Actividad 4</h3>
   <p>Une <strong>que + so</strong>.</p>
   <div class="answer-options"><input class="answer-input" aria-label="Escribe tu respuesta" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-answer="queso"><button type="button" class="action-button check-input">Comprobar</button></div><div aria-live="polite" class="feedback" role="status"></div>
+
+<p>Arrastra las fichas a los cuadros o pulsa una ficha y después un cuadro.</p>
+<div class="mobile-build" role="group" aria-label="Forma queso.">
+  <p class="build-model">Forma queso.</p>
+  <div class="tile-bank" aria-label="Fichas móviles">
+  <button type="button" class="mobile-tile" data-tile="0" aria-pressed="false">so</button>
+  <button type="button" class="mobile-tile" data-tile="1" aria-pressed="false">que</button>
+  </div>
+  <div class="tile-slots" aria-label="Coloca las fichas en orden">
+  <button type="button" class="tile-slot word-slot" data-expected="que" aria-label="Hueco 1, vacío"></button>
+  <button type="button" class="tile-slot word-slot" data-expected="so" aria-label="Hueco 2, vacío"></button>
+</div>
+  <div class="build-tools"><button type="button" class="action-button build-check">Comprobar</button><button type="button" class="action-button build-reset">Empezar de nuevo</button></div>
+  <p class="build-feedback" role="status" aria-live="polite"></p>
+</div>
 </article>
 <article class="exercise-card">
   <span class="type-tag">En la pantalla · cuaderno</span>
@@ -704,12 +786,9 @@ Ana come una pera.</div></div>
 <article class="exercise-card interactive">
   <span class="type-tag">En la pantalla</span>
   <h3>Actividad 1</h3>
-  <p>¿Qué sílaba completa <strong>ta…</strong> para nombrar una taza?</p>
-  <div class="answer-options" role="group" aria-label="Opciones de respuesta">
-<button type="button" class="answer-option" aria-pressed="false" data-correct="false"><span class="letters">ce</span></button>
-<button type="button" class="answer-option" aria-pressed="false" data-correct="true"><span class="letters">za</span></button>
-<button type="button" class="answer-option" aria-pressed="false" data-correct="false"><span class="letters">zo</span></button>
-</div><div aria-live="polite" class="feedback" role="status"></div>
+  <p>Completa la palabra taza.</p>
+<div class="inline-completion" style="--gap-width: 3.3rem"><span class="word-start">ta</span><input aria-label="Sílaba final de taza" autocapitalize="off" autocomplete="off" class="answer-input" data-answer="za" maxlength="2" spellcheck="false" type="text"/><span class="word-start"></span></div>
+<div class="answer-options"><button class="action-button check-input" type="button">Comprobar</button></div><div aria-live="polite" class="feedback" role="status"></div>
 </article>
 <article class="exercise-card interactive">
   <span class="type-tag">En la pantalla</span>
@@ -736,6 +815,21 @@ Ana come una pera.</div></div>
   <h3>Actividad 4</h3>
   <p>Une <strong>ce + ro</strong>.</p>
   <div class="answer-options"><input class="answer-input" aria-label="Escribe tu respuesta" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-answer="cero"><button type="button" class="action-button check-input">Comprobar</button></div><div aria-live="polite" class="feedback" role="status"></div>
+
+<p>Arrastra las fichas a los cuadros o pulsa una ficha y después un cuadro.</p>
+<div class="mobile-build" role="group" aria-label="Forma cero.">
+  <p class="build-model">Forma cero.</p>
+  <div class="tile-bank" aria-label="Fichas móviles">
+  <button type="button" class="mobile-tile" data-tile="0" aria-pressed="false">ro</button>
+  <button type="button" class="mobile-tile" data-tile="1" aria-pressed="false">ce</button>
+  </div>
+  <div class="tile-slots" aria-label="Coloca las fichas en orden">
+  <button type="button" class="tile-slot word-slot" data-expected="ce" aria-label="Hueco 1, vacío"></button>
+  <button type="button" class="tile-slot word-slot" data-expected="ro" aria-label="Hueco 2, vacío"></button>
+</div>
+  <div class="build-tools"><button type="button" class="action-button build-check">Comprobar</button><button type="button" class="action-button build-reset">Empezar de nuevo</button></div>
+  <p class="build-feedback" role="status" aria-live="polite"></p>
+</div>
 </article>
 <article class="exercise-card">
   <span class="type-tag">En la pantalla · cuaderno</span>
@@ -932,6 +1026,24 @@ Ana come una pera.</div></div>
   <h3>Actividad 5</h3>
   <p>Dibuja un vaso y después tres vasos. Escribe el nombre bajo cada dibujo.</p>
   
+
+<p>Arrastra las fichas a los cuadros o pulsa una ficha y después un cuadro.</p>
+<div class="mobile-build" role="group" aria-label="Agrupa las palabras.">
+  <p class="build-model">Agrupa las palabras.</p>
+  <div class="tile-bank" aria-label="Fichas móviles">
+  <button type="button" class="mobile-tile" data-tile="0" data-category="Plural" aria-pressed="false">tazas</button>
+  <button type="button" class="mobile-tile" data-tile="1" data-category="Singular" aria-pressed="false">vaso</button>
+  <button type="button" class="mobile-tile" data-tile="2" data-category="Plural" aria-pressed="false">tomates</button>
+  <button type="button" class="mobile-tile" data-tile="3" data-category="Singular" aria-pressed="false">taza</button>
+  <button type="button" class="mobile-tile" data-tile="4" data-category="Plural" aria-pressed="false">vasos</button>
+  <button type="button" class="mobile-tile" data-tile="5" data-category="Singular" aria-pressed="false">tomate</button>
+  </div>
+  <div class="category-slots">
+  <div class="category-group" role="group" aria-label="Singular"><h4>Singular</h4><button type="button" class="tile-slot word-slot" data-category="Singular" aria-label="Singular, hueco 1, vacío"></button><button type="button" class="tile-slot word-slot" data-category="Singular" aria-label="Singular, hueco 2, vacío"></button><button type="button" class="tile-slot word-slot" data-category="Singular" aria-label="Singular, hueco 3, vacío"></button></div>
+  <div class="category-group" role="group" aria-label="Plural"><h4>Plural</h4><button type="button" class="tile-slot word-slot" data-category="Plural" aria-label="Plural, hueco 1, vacío"></button><button type="button" class="tile-slot word-slot" data-category="Plural" aria-label="Plural, hueco 2, vacío"></button><button type="button" class="tile-slot word-slot" data-category="Plural" aria-label="Plural, hueco 3, vacío"></button></div></div>
+  <div class="build-tools"><button type="button" class="action-button build-check">Comprobar</button><button type="button" class="action-button build-reset">Empezar de nuevo</button></div>
+  <p class="build-feedback" role="status" aria-live="polite"></p>
+</div>
 </article>
 <article class="exercise-card">
   <span class="type-tag">En la pantalla · cuaderno</span>
@@ -1035,6 +1147,25 @@ Ana come una pera.</div></div>
   <h3>Actividad 4</h3>
   <p>Clasifica en tres grupos tarjetas con los dibujos de una pera, un vaso, un zumo, un tomate, una taza y una botella de mosto.</p>
   
+
+<p>Arrastra las fichas a los cuadros o pulsa una ficha y después un cuadro.</p>
+<div class="mobile-build" role="group" aria-label="Clasifica las palabras.">
+  <p class="build-model">Clasifica las palabras.</p>
+  <div class="tile-bank" aria-label="Fichas móviles">
+  <button type="button" class="mobile-tile" data-tile="0" data-category="Objetos" aria-pressed="false">vaso</button>
+  <button type="button" class="mobile-tile" data-tile="1" data-category="Alimentos" aria-pressed="false">pera</button>
+  <button type="button" class="mobile-tile" data-tile="2" data-category="Bebidas" aria-pressed="false">mosto</button>
+  <button type="button" class="mobile-tile" data-tile="3" data-category="Objetos" aria-pressed="false">taza</button>
+  <button type="button" class="mobile-tile" data-tile="4" data-category="Alimentos" aria-pressed="false">tomate</button>
+  <button type="button" class="mobile-tile" data-tile="5" data-category="Bebidas" aria-pressed="false">zumo</button>
+  </div>
+  <div class="category-slots">
+  <div class="category-group" role="group" aria-label="Alimentos"><h4>Alimentos</h4><button type="button" class="tile-slot word-slot" data-category="Alimentos" aria-label="Alimentos, hueco 1, vacío"></button><button type="button" class="tile-slot word-slot" data-category="Alimentos" aria-label="Alimentos, hueco 2, vacío"></button></div>
+  <div class="category-group" role="group" aria-label="Bebidas"><h4>Bebidas</h4><button type="button" class="tile-slot word-slot" data-category="Bebidas" aria-label="Bebidas, hueco 1, vacío"></button><button type="button" class="tile-slot word-slot" data-category="Bebidas" aria-label="Bebidas, hueco 2, vacío"></button></div>
+  <div class="category-group" role="group" aria-label="Objetos"><h4>Objetos</h4><button type="button" class="tile-slot word-slot" data-category="Objetos" aria-label="Objetos, hueco 1, vacío"></button><button type="button" class="tile-slot word-slot" data-category="Objetos" aria-label="Objetos, hueco 2, vacío"></button></div></div>
+  <div class="build-tools"><button type="button" class="action-button build-check">Comprobar</button><button type="button" class="action-button build-reset">Empezar de nuevo</button></div>
+  <p class="build-feedback" role="status" aria-live="polite"></p>
+</div>
 </article>
 <article class="exercise-card">
   <span class="type-tag">Oral</span>
@@ -1300,6 +1431,23 @@ Ana da las monedas a Leo.</div></div>
 <button type="button" class="answer-option" aria-pressed="false" data-correct="false"><span class="letters">El pato nada.</span></button>
 <button type="button" class="answer-option" aria-pressed="false" data-correct="false"><span class="letters">La rana salta.</span></button>
 </div><div aria-live="polite" class="feedback" role="status"></div>
+
+<p>Arrastra las fichas a los cuadros o pulsa una ficha y después un cuadro.</p>
+<div class="mobile-build" role="group" aria-label="Ordena las palabras para pedir un producto.">
+  <p class="build-model">Ordena las palabras para pedir un producto.</p>
+  <div class="tile-bank" aria-label="Fichas móviles">
+  <button type="button" class="mobile-tile" data-tile="0" aria-pressed="false">queso.</button>
+  <button type="button" class="mobile-tile" data-tile="1" aria-pressed="false">un</button>
+  <button type="button" class="mobile-tile" data-tile="2" aria-pressed="false">Dame</button>
+  </div>
+  <div class="tile-slots" aria-label="Coloca las fichas en orden">
+  <button type="button" class="tile-slot word-slot" data-expected="Dame" aria-label="Hueco 1, vacío"></button>
+  <button type="button" class="tile-slot word-slot" data-expected="un" aria-label="Hueco 2, vacío"></button>
+  <button type="button" class="tile-slot word-slot" data-expected="queso." aria-label="Hueco 3, vacío"></button>
+</div>
+  <div class="build-tools"><button type="button" class="action-button build-check">Comprobar</button><button type="button" class="action-button build-reset">Empezar de nuevo</button></div>
+  <p class="build-feedback" role="status" aria-live="polite"></p>
+</div>
 </article>
 <article class="exercise-card">
   <span class="type-tag">En la pantalla · cuaderno</span>
@@ -1349,17 +1497,14 @@ Ana da las monedas a Leo.</div></div>
   </div>
 </section>
     <!-- REPASO: FICHAS PARA EL CUADERNO -->
-    <section class="lesson-section" id="repaso"><h2 class="section-heading">Repasamos lo aprendido</h2><p>Elige con tu docente la ficha que necesitas.</p><div class="worksheet"><h3>Ficha de refuerzo</h3><ol><li>Lee ca, co, cu, que, qui, za, ce, ci, zo y zu con ayuda.</li><li>Copia casa, queso, taza y cinta.</li><li>Completa en tu cuaderno: ca + sa, que + so, ta + za y ce + ro.</li><li>Dibuja un coco y dos cocos. Escribe coco y cocos.</li><li>Lee la primera lectura otra vez y dibuja lo que come Paco.</li><li>Escribe una lista con tres productos: pera, queso y zumo.</li></ol></div><div class="worksheet"><h3>Ficha de ampliación</h3><ol><li>Escribe dos palabras con ca, dos con que y dos con ci.</li><li>Escribe el plural de limón, nuez, taza y tomate.</li><li>Agrupa queso, zumo, vaso, pera, taza y mosto en tres familias.</li><li>Inventa cuatro etiquetas con nombres y precios para la tienda.</li><li>Escribe una lista de cinco productos y un mensaje para pedir uno de ellos.</li><li>Lee tu lista a un compañero y representad una compra con ella.</li></ol></div></section>
+    <section class="lesson-section" id="repaso"><h2 class="section-heading">Repasamos lo aprendido</h2><p>Elige la ficha que necesitas. Pide ayuda si lo necesitas.</p><div class="worksheet"><h3>Ficha de refuerzo</h3><ol><li>Lee ca, co, cu, que, qui, za, ce, ci, zo y zu con ayuda.</li><li>Copia casa, queso, taza y cinta.</li><li>Completa en tu cuaderno: ca + sa, que + so, ta + za y ce + ro.</li><li>Dibuja un coco y dos cocos. Escribe coco y cocos.</li><li>Lee la primera lectura otra vez y dibuja lo que come Paco.</li><li>Escribe una lista con tres productos: pera, queso y zumo.</li></ol></div><div class="worksheet"><h3>Ficha de ampliación</h3><ol><li>Escribe dos palabras con ca, dos con que y dos con ci.</li><li>Escribe el plural de limón, nuez, taza y tomate.</li><li>Agrupa queso, zumo, vaso, pera, taza y mosto en tres familias.</li><li>Inventa cuatro etiquetas con nombres y precios para la tienda.</li><li>Escribe una lista de cinco productos y un mensaje para pedir uno de ellos.</li><li>Lee tu lista a un compañero y representad una compra con ella.</li></ol></div></section>
     <!-- COMPROBACIÓN INTERACTIVA -->
     <section class="lesson-section" id="comprueba"><h2 class="section-heading">Comprueba lo aprendido</h2><p>Elige la respuesta o escribe la palabra. Puedes volver a intentarlo.</p><div class="activity-grid"><article class="exercise-card interactive">
   <span class="type-tag">En la pantalla</span>
   <h3>Actividad 1</h3>
-  <p>¿Qué sílaba completa <strong>…sa</strong> para nombrar una casa?</p>
-  <div class="answer-options" role="group" aria-label="Opciones de respuesta">
-<button type="button" class="answer-option" aria-pressed="false" data-correct="false"><span class="letters">cu</span></button>
-<button type="button" class="answer-option" aria-pressed="false" data-correct="true"><span class="letters">ca</span></button>
-<button type="button" class="answer-option" aria-pressed="false" data-correct="false"><span class="letters">qui</span></button>
-</div><div aria-live="polite" class="feedback" role="status"></div>
+  <p>Completa la palabra casa.</p>
+<div class="inline-completion" style="--gap-width: 3.3rem"><span class="word-start"></span><input aria-label="Sílaba inicial de casa" autocapitalize="off" autocomplete="off" class="answer-input" data-answer="ca" maxlength="2" spellcheck="false" type="text"/><span class="word-start">sa</span></div>
+<div class="answer-options"><button class="action-button check-input" type="button">Comprobar</button></div><div aria-live="polite" class="feedback" role="status"></div>
 </article>
 <article class="exercise-card interactive">
   <span class="type-tag">En la pantalla</span>
@@ -1532,7 +1677,7 @@ Ana da las monedas a Leo.</div></div>
       Mi cartilla de lectura
      </h3>
      <p>
-      Cuando esté disponible, podrás seguir practicando ca, co, cu, que, qui, za, zo, zu, ce y ci en el bloque 5 de la cartilla.
+      Puedes seguir practicando ca, co, cu, que, qui, za, zo, zu, ce y ci en el bloque 5 de la cartilla.
      </p>
      <a href="/recursos/primero/lengua1/cartilla/">
       Ir a mi cartilla de lectura
@@ -1748,5 +1893,138 @@ Ana da las monedas a Leo.</div></div>
         });
       })();
   </script>
- </body>
+ <script>
+
+    (() => {
+      document.querySelectorAll('.mobile-build').forEach(build => {
+        const bank = build.querySelector('.tile-bank');
+        const tiles = Array.from(bank.querySelectorAll('.mobile-tile'));
+        const slots = Array.from(build.querySelectorAll('.tile-slot'));
+        const feedback = build.querySelector('.build-feedback');
+        const placed = Array(slots.length).fill(null);
+        let selected = null;
+        let drag = null;
+        let suppressClick = false;
+
+        function clearFeedback() {
+          feedback.textContent = '';
+          slots.forEach(slot => slot.classList.remove('is-right', 'is-wrong'));
+        }
+        function render() {
+          tiles.forEach((tile, i) => {
+            tile.hidden = placed.includes(i);
+            tile.style.display = tile.hidden ? 'none' : '';
+            tile.setAttribute('aria-pressed', String(selected === i));
+          });
+          slots.forEach((slot, i) => {
+            const id = placed[i];
+            slot.textContent = id === null ? '' : tiles[id].textContent;
+            slot.classList.toggle('is-filled', id !== null);
+            slot.setAttribute('aria-label', ` ${slot.dataset.category || "Hueco"} ${i + 1}, ${id === null ? 'vacío' : slot.textContent}`);
+          });
+        }
+        function place(id, target) {
+          if (id === null || target < 0) return;
+          const old = placed.indexOf(id);
+          if (old !== -1) placed[old] = null;
+          placed[target] = id;
+          selected = null;
+          clearFeedback();
+          render();
+        }
+        function remove(i) {
+          placed[i] = null;
+          selected = null;
+          clearFeedback();
+          render();
+        }
+        tiles.forEach((tile, i) => tile.addEventListener('click', event => {
+          if (suppressClick || event.detail !== 0) return;
+          selected = selected === i ? null : i;
+          render();
+        }));
+        slots.forEach((slot, i) => slot.addEventListener('click', event => {
+          if (suppressClick || event.detail !== 0) return;
+          if (selected !== null) place(selected, i);
+          else if (placed[i] !== null) remove(i);
+        }));
+        build.addEventListener('pointerdown', event => {
+          if (drag || !event.isPrimary || event.button !== 0) return;
+          const tile = event.target.closest('.mobile-tile');
+          const slot = event.target.closest('.tile-slot');
+          const id = tile ? tiles.indexOf(tile) : slot ? placed[slots.indexOf(slot)] : null;
+          if (!tile && !slot) return;
+          drag = { id, pointer: event.pointerId, x: event.clientX, y: event.clientY, ghost: null, source: tile || slot };
+          drag.source.setPointerCapture(event.pointerId);
+        });
+        build.addEventListener('pointermove', event => {
+          if (!drag || drag.pointer !== event.pointerId || drag.id === null) return;
+          if (!drag.ghost && Math.hypot(event.clientX - drag.x, event.clientY - drag.y) < 7) return;
+          if (!drag.ghost) {
+            drag.ghost = document.createElement('span');
+            drag.ghost.className = 'mobile-tile tile-ghost';
+            drag.ghost.textContent = tiles[drag.id].textContent;
+            document.body.append(drag.ghost);
+          }
+          drag.ghost.style.left = `${event.clientX}px`;
+          drag.ghost.style.top = `${event.clientY}px`;
+        });
+        function finish(event, cancelled) {
+          if (!drag || drag.pointer !== event.pointerId) return;
+          const current = drag;
+          drag = null;
+          if (current.ghost) {
+            current.ghost.remove();
+            suppressClick = true;
+            setTimeout(() => { suppressClick = false; }, 0);
+            if (!cancelled) {
+              const hit = document.elementFromPoint(event.clientX, event.clientY);
+              const slot = hit?.closest('.tile-slot');
+              const index = slots.indexOf(slot);
+              if (index >= 0) place(current.id, index);
+              else if (hit && bank.contains(hit)) {
+                const old = placed.indexOf(current.id);
+                if (old >= 0) remove(old);
+              }
+            }
+          }
+          else if (!cancelled) {
+            const index = slots.indexOf(current.source);
+            if (index >= 0) {
+              if (selected !== null) place(selected, index);
+              else if (placed[index] !== null) remove(index);
+            } else {
+              selected = selected === current.id ? null : current.id;
+              render();
+            }
+          }
+          if (current.source.hasPointerCapture(event.pointerId)) current.source.releasePointerCapture(event.pointerId);
+        }
+        build.addEventListener('pointerup', event => finish(event, false));
+        build.addEventListener('pointercancel', event => finish(event, true));
+        build.addEventListener('lostpointercapture', event => finish(event, true));
+        build.querySelector('.build-check').addEventListener('click', () => {
+          if (placed.includes(null)) {
+            feedback.textContent = 'Completa todos los cuadros.';
+            return;
+          }
+          const correct = slots.map((slot, i) => slot.dataset.category ? tiles[placed[i]].dataset.category === slot.dataset.category : tiles[placed[i]].textContent === slot.dataset.expected);
+          slots.forEach((slot, i) => {
+            slot.classList.toggle('is-right', correct[i]);
+            slot.classList.toggle('is-wrong', !correct[i]);
+          });
+          feedback.textContent = correct.every(Boolean) ? '¡Muy bien!' : 'Revisa los cuadros marcados y vuelve a intentarlo.';
+        });
+        build.querySelector('.build-reset').addEventListener('click', () => {
+          placed.fill(null);
+          selected = null;
+          clearFeedback();
+          render();
+        });
+        render();
+      });
+    })();
+    
+</script>
+</body>
 </html>
