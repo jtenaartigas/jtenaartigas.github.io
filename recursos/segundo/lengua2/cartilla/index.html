@@ -1,0 +1,2559 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Cartilla de lectura de 2.º de Primaria. Ocho bloques de textos completos y comprensión lectora coordinados con las SdA de Lengua.">
+  <title>Mi cartilla de lectura | Lengua 2.º | CEIP Joaquín Tena Artigas</title>
+  <link rel="icon" href="/img/logo-centro.png" type="image/png">
+  <link rel="stylesheet" href="/css/base.css">
+  <style>
+/* Tipografía escolar del repositorio. Se contemplan ambas extensiones. */
+@font-face {font-family: Escolar; src: url('/fonts/Escolar_G.TTF') format('truetype'), url('/fonts/Escolar_G.ttf') format('truetype'); font-weight:400; font-display:swap;}
+@font-face {font-family: Escolar; src: url('/fonts/Escolar_N.TTF') format('truetype'), url('/fonts/Escolar_N.ttf') format('truetype'); font-weight:700; font-display:swap;}
+/* Cartilla: estilos acotados al contenido principal. */
+.cartilla-page {background:#f3f7f4;color:#23332d;}
+.cartilla-shell {width:min(94%,1150px);margin:auto;padding:1.5rem 0 3rem;--reading:2.5rem;}
+.cartilla-shell, .cartilla-shell :is(h1,h2,h3,h4,p,a,button,summary,label,span,li) {font-family:Escolar,'Comic Sans MS',cursive !important;}
+.cartilla-shell {font-size:1.4rem;line-height:1.6;}
+.cartilla-shell * {box-sizing:border-box;}
+.cartilla-shell h1,.cartilla-shell h2,.cartilla-shell h3,.cartilla-shell h4 {line-height:1.3;margin:0 0 .6rem;}
+.cartilla-shell p {margin:.5rem 0;}
+.cartilla-shell a {color:#075d34;}
+.cartilla-shell :focus-visible {outline:3px solid #ad6b12;outline-offset:3px;}
+.cartilla-hero {background:linear-gradient(130deg,#005b31,#007d42);color:white;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:1rem;border-radius:22px;padding:clamp(1.2rem,4vw,2.4rem);}
+.cartilla-hero h1 {font-size:clamp(2.3rem,5vw,3.8rem);color:white;}
+.cartilla-hero img {width:min(19rem,28vw);max-height:240px;object-fit:contain;}
+.hero-label {font-size:1.2rem;}
+.hero-sample {font-size:2.2rem;}
+.panel,.reading-block {background:#fff;border:1px solid #d5e4d9;border-radius:18px;padding:clamp(.85rem,3vw,1.5rem);margin:1.2rem 0;box-shadow:0 3px 12px #194d2b0b;}
+.cartilla-shell h2,.cartilla-shell h3 {color:#006b36;}
+.instructions {background:#edf7ef;}
+.controls {display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:.7rem;}
+.cartilla-shell button {font-size:1.2rem;line-height:1.35;min-height:44px;border:1px solid #7da68b;border-radius:10px;padding:.45rem .8rem;background:#fff;color:#245c3b;cursor:pointer;}
+.cartilla-shell button:hover {background:#edf7ef;}
+.cartilla-shell button[aria-pressed=true],.cartilla-shell .done-btn[aria-pressed=true] {background:#006b36;color:#fff;border-color:#006b36;}
+.cartilla-shell .quiet-btn {background:transparent;}
+.index-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:.75rem;}
+.index-card {display:grid;grid-template-columns:2.8rem minmax(0,1fr);gap:.65rem;align-items:start;border:1px solid #d5e4d9;border-radius:12px;padding:.9rem;background:#f8fbf8;text-decoration:none!important;min-width:0;}
+.index-card:hover {background:#edf7ef;}
+.block-num {display:inline-flex;align-items:center;justify-content:center;min-width:2.5rem;height:2.5rem;background:#00763c;color:#fff;border-radius:10px;font-weight:700;}
+.index-title {font-weight:700;display:block;font-size:1.4rem;line-height:1.3;}
+.index-focus,.index-count {display:block;font-size:1.12rem;line-height:1.4;margin-top:.2rem;overflow-wrap:anywhere;}
+.index-count {color:#506559;}
+.reading-block {scroll-margin-top:1rem;}
+.reading-block>summary {list-style:none;display:flex;align-items:center;gap:.75rem;cursor:pointer;color:#006b36;font-size:clamp(1.55rem,4vw,2.1rem);font-weight:700;line-height:1.3;}
+.reading-block>summary::-webkit-details-marker {display:none;}
+.reading-block>summary::after {content:'+';margin-left:auto;font-family:Arial,sans-serif;font-size:1.6rem;flex-shrink:0;}
+.reading-block[open]>summary::after {content:'−';}
+.block-meta {margin:.8rem 0 1rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem;}
+.block-focus {font-size:1.5rem;color:#245c3b;}
+.block-meta a {font-size:1.15rem;}
+.practice {border:1px solid #d7e5db;border-radius:14px;padding:clamp(.8rem,3vw,1.4rem);margin:1rem 0;background:#fff;min-width:0;scroll-margin-top:1rem;}
+.practice-head {display:flex;align-items:start;gap:.7rem;justify-content:space-between;flex-wrap:wrap;}
+.practice-head h3 {font-size:clamp(1.6rem,3vw,2rem);}
+.practice-no {font-size:1.1rem;color:#496253;display:block;}
+.reading-set {background:#f2f8f3;border:1px solid #cfe2d3;border-radius:12px;padding:.55rem .8rem;margin:.75rem 0;}
+.reading-row {display:flex;flex-wrap:wrap;column-gap:clamp(.7rem,3vw,1.8rem);row-gap:.2rem;align-items:center;justify-content:center;text-align:center;padding:.3rem 0;font-size:var(--reading);line-height:1.65;color:#23332d;}
+.reading-row+.reading-row {border-top:1px solid #dbe8dd;}
+.reading-row span {white-space:nowrap;max-width:100%;}
+.reading-text {border-left:5px solid #00763c;background:#f8fbf8;border-radius:8px;padding:.7rem clamp(.7rem,3vw,1.3rem);margin:1rem 0;}
+.reading-text p {font-size:var(--reading);line-height:1.7;margin:.4rem 0;overflow-wrap:break-word;}
+.reading-label {font-size:1.2rem;font-weight:700;color:#245c3b;}
+.picture-row {display:flex;flex-wrap:wrap;gap:.65rem;align-items:center;justify-content:center;margin:.7rem 0;}
+.picture-choice {min-width:85px;min-height:75px!important;display:flex;align-items:center;justify-content:center;}
+.cartilla-shell .picture {font-family:'Noto Color Emoji','Apple Color Emoji','Segoe UI Emoji',sans-serif!important;font-size:clamp(2.4rem,7vw,3.4rem);line-height:1.2;}
+.picture-choice.correct {border:3px solid #19713b;background:#e1f4e4;}
+.picture-choice.wrong {border:3px solid #b45b49;background:#fff1ed;}
+.quiz {margin:1rem 0;padding:.8rem;background:#fff;border:1px solid #d5e4d9;border-radius:10px;text-align:center;}
+.quiz-prompt {font-size:var(--reading);line-height:1.6;display:block;}
+.feedback {min-height:1.6em;font-size:1.25rem;font-weight:700;color:#245c3b;}
+.progress-track {height:10px;background:#dce8df;border-radius:12px;overflow:hidden;margin:.6rem 0;}
+.progress-fill {height:100%;background:#00763c;width:0%;transition:width .15s;}
+.progress-caption {font-size:1.15rem;color:#496253;}
+.block-end {display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.7rem;border-top:1px solid #d5e4d9;padding-top:.7rem;}
+.cartilla-shell .breadcrumbs {font-size:1.08rem;}
+@media(max-width:600px){.cartilla-shell{width:95%;}.cartilla-hero{grid-template-columns:1fr;}.cartilla-hero img{width:110px;justify-self:center;}.reading-row{column-gap:.8rem;font-size:min(var(--reading),2.65rem);}.reading-text p,.quiz-prompt{font-size:min(var(--reading),2.65rem);}.practice{padding:.75rem;}.block-num{min-width:2.2rem;height:2.2rem;}}
+
+/* Lectura de textos completos: ajustes para segundo de Primaria. */
+.cartilla-shell {--reading:1.6rem;}
+.cartilla-shell .reading-text {padding:clamp(.85rem,3vw,1.8rem); max-width:76ch; margin:1rem auto;}
+.cartilla-shell .reading-text p {font-size:var(--reading); line-height:1.7; margin:.75em 0; text-align:left; overflow-wrap:break-word; white-space:pre-line;}
+.cartilla-shell .reading-text p:first-child {margin-top:0;}
+.cartilla-shell .reading-text p:last-child {margin-bottom:0;}
+.cartilla-shell[data-font="imprenta"] .reading-text p {font-family:Verdana,Arial,sans-serif !important;}
+.cartilla-shell .reading-text.poem p {text-align:center;}
+.cartilla-shell .text-genre {display:inline-block;font-size:1.1rem;color:#496253;background:#edf7ef;padding:.15rem .6rem;border-radius:8px;}
+.cartilla-shell .practice-icon {font-family:'Noto Color Emoji','Apple Color Emoji','Segoe UI Emoji',sans-serif!important;font-size:2rem;line-height:1.2;flex-shrink:0;}
+.cartilla-shell .practice-title {display:flex;align-items:center;gap:.65rem;min-width:0;}
+.cartilla-shell .practice-title>div {min-width:0;}
+.cartilla-shell .quiz {text-align:left;margin:.7rem 0;padding:.85rem;}
+.cartilla-shell .quiz-prompt {font-size:1.35rem;font-weight:700;line-height:1.5;}
+.cartilla-shell .answer-list {display:grid;gap:.45rem;margin-top:.5rem;}
+.cartilla-shell .answer-choice {width:100%;text-align:left;font-size:1.25rem;overflow-wrap:anywhere;white-space:normal;}
+.cartilla-shell .answer-choice.correct {border:2px solid #19713b;background:#e1f4e4;}
+.cartilla-shell .answer-choice.wrong {border:2px solid #b45b49;background:#fff1ed;}
+.cartilla-shell .feedback {min-height:0;margin:.35rem 0 0;}
+.cartilla-shell .feedback:empty {display:none;}
+.cartilla-shell .oral-task {background:#fff8e6;border:1px solid #e8d7a8;border-radius:10px;padding:.65rem .9rem;margin-top:1rem;}
+.cartilla-shell .practice-list {margin:.8rem 0;display:flex;flex-wrap:wrap;gap:.5rem;}
+.cartilla-shell .practice-list a {padding:.3rem .6rem;border:1px solid #d5e4d9;border-radius:8px;font-size:1.1rem;background:#f8fbf8;text-decoration:none;}
+.cartilla-shell .read-summary {cursor:pointer;color:#006b36;font-size:1.35rem;font-weight:700;}
+.cartilla-shell .practice-content {margin-top:.7rem;}
+.cartilla-shell .done-area {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem;margin-top:.8rem;}
+.cartilla-shell .practice-head {align-items:center;}
+@media(max-width:600px){.cartilla-shell .reading-text p {font-size:var(--reading);line-height:1.65;}.cartilla-shell .reading-text{padding:.75rem;}.cartilla-shell .quiz{padding:.6rem;}.cartilla-shell .answer-choice{font-size:1.15rem;}}
+</style>
+</head>
+<body>
+  <!-- Cabecera y navegación del centro -->
+  <a class="skip-link" href="#contenido-principal">
+      Ir al contenido principal
+    </a>
+<header class="site-banner">
+<a aria-label="Ir a la página de inicio" href="/">
+<img alt="CEIP Joaquín Tena Artigas - Alcolea, Córdoba" class="banner-image" src="/img/banner-principal.png"/>
+</a>
+</header>
+<div class="navigation-wrapper">
+<div class="navigation-container">
+<a aria-label="Ir a la página de inicio" class="navigation-logo" href="/">
+<img alt="" src="/img/logo-centro.png"/>
+</a>
+<button aria-controls="main-navigation" aria-expanded="false" aria-label="Abrir menú de navegación" class="menu-toggle" type="button">
+<span>
+</span>
+<span>
+</span>
+<span>
+</span>
+</button>
+<nav aria-label="Navegación principal" class="main-navigation" id="main-navigation">
+<ul>
+<li class="nav-green">
+<a href="/">
+                Inicio
+              </a>
+</li>
+<li class="nav-yellow">
+<a href="/familias/">
+                Familias
+              </a>
+</li>
+<li class="nav-blue">
+<a aria-current="page" href="/recursos/">
+                Recursos educativos
+              </a>
+</li>
+<li class="nav-red">
+<a href="https://profesorado.ceipjta.com/" rel="noopener noreferrer" target="_blank">
+<span aria-hidden="true">
+                  🔒
+                </span>
+                Área privada Profesorado
+              </a>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+  <main class="cartilla-page" id="contenido-principal">
+    <div class="cartilla-shell">
+      <nav aria-label="Migas de pan" class="breadcrumbs">
+<ol>
+<li>
+<a href="/">
+                Inicio
+              </a>
+</li>
+<li>
+<a href="/recursos/">
+                Recursos educativos
+              </a>
+</li>
+<li>
+<a href="/recursos/segundo/">
+                2.º de Primaria
+              </a>
+</li>
+<li>
+<a href="/recursos/segundo/lengua2/">
+                Lengua
+              </a>
+</li>
+<li aria-current="page">Mi cartilla de lectura</li>
+</ol>
+</nav>
+      <!-- Portada -->
+      <section class="cartilla-hero" aria-labelledby="cartilla-title">
+        <div>
+          <span class="hero-label">Lengua · 2.º de Primaria</span>
+          <h1 id="cartilla-title">Mi cartilla de lectura</h1>
+          <p>Leemos para disfrutar, comprender y descubrir.</p>
+          <p class="hero-sample">Cada lectura es una nueva aventura.</p>
+        </div>
+        <img src="/img/tomatito/lengua.png" alt="Tomatito" onerror="this.hidden=true">
+      </section>
+      <!-- Orientaciones y opciones de lectura -->
+      <section class="panel instructions" aria-labelledby="help-title">
+        <h2 id="help-title">¡Vamos a leer!</h2>
+        <p>Elige tu bloque y lee el texto completo. Primero lee para comprenderlo. Después léelo en voz alta, respetando los signos de puntuación y la entonación. Si una palabra te cuesta, vuelve a leerla.</p>
+        <p>Responde las tres preguntas y realiza el reto oral o de lectura. Puedes consultar el texto todas las veces que necesites. Marca la práctica cuando hayas terminado.</p>
+        <div class="controls" role="group" aria-label="Tamaño de letra de lectura">
+          <span>Tamaño de letra:</span>
+          <button type="button" class="size-btn" data-size="1.6" aria-pressed="true">Normal</button>
+          <button type="button" class="size-btn" data-size="2" aria-pressed="false">Grande</button>
+          <button type="button" class="size-btn" data-size="2.5" aria-pressed="false">Muy grande</button>
+        </div>
+        <div class="controls" role="group" aria-label="Tipo de letra de lectura">
+          <span>Tipo de letra:</span>
+          <button type="button" class="font-btn" data-font="escolar" aria-pressed="true">Escolar</button>
+          <button type="button" class="font-btn" data-font="imprenta" aria-pressed="false">Imprenta</button>
+        </div>
+        <p class="progress-caption">Puedes cambiar la letra de los textos cuando lo necesites. Los enunciados mantienen la letra escolar.</p>
+      </section>
+
+      <!-- Índice y progreso personal -->
+      <nav class="panel" aria-labelledby="index-title" id="indice">
+        <h2 id="index-title">Mis bloques de lectura</h2>
+        <div class="index-grid">
+          <a class="index-card" href="#bloque-1">
+            <span class="block-num">1</span>
+            <span><span class="index-title">Volvemos a leer juntos</span><span class="index-focus">Fluidez, palabras largas y grupos consonánticos</span><span class="index-count" data-count="1">0 de 5 prácticas</span></span>
+          </a>
+          <a class="index-card" href="#bloque-2">
+            <span class="block-num">2</span>
+            <span><span class="index-title">Nos adentramos en los cuentos</span><span class="index-focus">Personajes, inicio, desarrollo y desenlace</span><span class="index-count" data-count="2">0 de 5 prácticas</span></span>
+          </a>
+          <a class="index-card" href="#bloque-3">
+            <span class="block-num">3</span>
+            <span><span class="index-title">Leemos descripciones</span><span class="index-focus">Personas, animales, objetos y lugares</span><span class="index-count" data-count="3">0 de 5 prácticas</span></span>
+          </a>
+          <a class="index-card" href="#bloque-4">
+            <span class="block-num">4</span>
+            <span><span class="index-title">Leemos para comunicarnos</span><span class="index-focus">Diálogos, notas, cartas, avisos e invitaciones</span><span class="index-count" data-count="4">0 de 5 prácticas</span></span>
+          </a>
+          <a class="index-card" href="#bloque-5">
+            <span class="block-num">5</span>
+            <span><span class="index-title">Contamos experiencias</span><span class="index-focus">Orden temporal, verbos y conectores</span><span class="index-count" data-count="5">0 de 5 prácticas</span></span>
+          </a>
+          <a class="index-card" href="#bloque-6">
+            <span class="block-num">6</span>
+            <span><span class="index-title">Leemos para descubrir</span><span class="index-focus">Textos informativos, vocabulario y búsqueda de datos</span><span class="index-count" data-count="6">0 de 5 prácticas</span></span>
+          </a>
+          <a class="index-card" href="#bloque-7">
+            <span class="block-num">7</span>
+            <span><span class="index-title">Disfrutamos de la poesía</span><span class="index-focus">Versos, rimas, adivinanzas y lectura expresiva</span><span class="index-count" data-count="7">0 de 5 prácticas</span></span>
+          </a>
+          <a class="index-card" href="#bloque-8">
+            <span class="block-num">8</span>
+            <span><span class="index-title">Leemos todo tipo de textos</span><span class="index-focus">Noticias, instrucciones, relatos y lectura autónoma</span><span class="index-count" data-count="8">0 de 5 prácticas</span></span>
+          </a>
+        </div>
+        <div class="progress-track" role="progressbar" aria-label="Prácticas realizadas" aria-valuemin="0" aria-valuemax="40" aria-valuenow="0"><div class="progress-fill"></div></div>
+        <p class="progress-caption" id="total-progress" aria-live="polite">0 de 40 prácticas realizadas.</p>
+        <button type="button" class="quiet-btn" id="reset-progress">Borrar mis marcas</button>
+        <p class="progress-caption" id="storage-note">Las marcas se guardan en este navegador. No son una nota.</p>
+      </nav>
+      <!-- BLOQUE 1: LNL2.1 -->
+      <details class="reading-block" id="bloque-1" open>
+        <summary><span class="block-num">1</span><span>Volvemos a leer juntos</span></summary>
+        <div class="block-meta"><span class="block-focus">Fluidez, palabras largas y grupos consonánticos</span><a href="/recursos/segundo/lengua2/lectura-escritura/">LNL2.1</a></div>
+        <nav class="practice-list" aria-label="Lecturas del bloque 1">
+          <a href="#practica-1-1">1.1 El tren de cartón</a>
+          <a href="#practica-1-2">1.2 Un desayuno en el campo</a>
+          <a href="#practica-1-3">1.3 La planta de la ventana</a>
+          <a href="#practica-1-4">1.4 La mochila olvidada</a>
+          <a href="#practica-1-5">1.5 El equipo de la biblioteca</a>
+        </nav>
+        <article class="practice" id="practica-1-1" data-practice="1-1">
+          <div class="practice-head">
+            <div class="practice-title">
+              <span class="practice-icon" aria-hidden="true">🚂</span>
+              <div><span class="practice-no">Lectura 1.1 · 58 palabras</span><h3>El tren de cartón</h3><span class="text-genre">Cuento breve</span></div>
+            </div>
+          </div>
+          <details class="practice-content" open>
+            <summary class="read-summary">Leer el texto y practicar</summary>
+            <p class="reading-label">Lee por grupos de palabras y detente en los puntos.</p>
+            <div class="reading-text ">
+              <p>En clase, Pedro y Alba construyen un tren con tres cajas de cartón. Pintan la primera de rojo y las otras de azul. Alba dibuja las ventanas y Pedro recorta las ruedas con ayuda.</p>
+              <p>Después colocan unos muñecos dentro del tren. Su primer viaje será hasta la plaza. Cuando terminan de jugar, guardan las cajas para otro día.</p>
+            </div>
+            <h4>Compruebo lo que he leído</h4>
+            <div class="quiz" role="group" aria-labelledby="q-1-1-1">
+              <p class="quiz-prompt" id="q-1-1-1">1. ¿Cuántas cajas usan?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Dos.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Cinco.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">Tres.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="quiz" role="group" aria-labelledby="q-1-1-2">
+              <p class="quiz-prompt" id="q-1-1-2">2. ¿Quién dibuja las ventanas?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">Alba.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Un muñeco.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Pedro.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="quiz" role="group" aria-labelledby="q-1-1-3">
+              <p class="quiz-prompt" id="q-1-1-3">3. ¿Por qué guardan las cajas?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Para tirarlas a la basura.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Para pintar la plaza.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">Para volver a jugar otro día.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="oral-task"><strong>Mi reto de lectura:</strong> Cuenta cómo construirías otro vagón.</div>
+            <div class="done-area">
+              <button type="button" class="reset-quiz quiet-btn">Repetir preguntas</button>
+              <button type="button" class="done-btn" aria-pressed="false">He practicado</button>
+            </div>
+          </details>
+        </article>
+        <article class="practice" id="practica-1-2" data-practice="1-2">
+          <div class="practice-head">
+            <div class="practice-title">
+              <span class="practice-icon" aria-hidden="true">🍎</span>
+              <div><span class="practice-no">Lectura 1.2 · 59 palabras</span><h3>Un desayuno en el campo</h3><span class="text-genre">Relato</span></div>
+            </div>
+          </div>
+          <details class="practice-content">
+            <summary class="read-summary">Leer el texto y practicar</summary>
+            <p class="reading-label">Lee con claridad las palabras que tienen pr, br y fr.</p>
+            <div class="reading-text ">
+              <p>El domingo, Bruno prepara una mochila para ir al campo con su familia. Lleva fruta, pan y una botella de agua. Su hermana guarda una manta de cuadros.</p>
+              <p>Al llegar, encuentran un prado con sombra. Extienden la manta y desayunan juntos. Después observan las mariposas sin tocarlas. Antes de marcharse, recogen todo. El prado queda tan limpio como estaba.</p>
+            </div>
+            <h4>Compruebo lo que he leído</h4>
+            <div class="quiz" role="group" aria-labelledby="q-1-2-1">
+              <p class="quiz-prompt" id="q-1-2-1">1. ¿Qué guarda la hermana?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Una brújula.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">Una manta.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Una pelota.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="quiz" role="group" aria-labelledby="q-1-2-2">
+              <p class="quiz-prompt" id="q-1-2-2">2. ¿Qué animales observan?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">Mariposas.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Ranas.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Caballos.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="quiz" role="group" aria-labelledby="q-1-2-3">
+              <p class="quiz-prompt" id="q-1-2-3">3. ¿Qué hacen para cuidar el prado?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Arrancan las flores.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">Recogen todo antes de irse.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Dejan la botella allí.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="oral-task"><strong>Mi reto de lectura:</strong> Vuelve a leer la última oración sin cortar las palabras.</div>
+            <div class="done-area">
+              <button type="button" class="reset-quiz quiet-btn">Repetir preguntas</button>
+              <button type="button" class="done-btn" aria-pressed="false">He practicado</button>
+            </div>
+          </details>
+        </article>
+        <article class="practice" id="practica-1-3" data-practice="1-3">
+          <div class="practice-head">
+            <div class="practice-title">
+              <span class="practice-icon" aria-hidden="true">🌱</span>
+              <div><span class="practice-no">Lectura 1.3 · 67 palabras</span><h3>La planta de la ventana</h3><span class="text-genre">Relato</span></div>
+            </div>
+          </div>
+          <details class="practice-content">
+            <summary class="read-summary">Leer el texto y practicar</summary>
+            <p class="reading-label">Haz una pausa breve en las comas y otra mayor en los puntos.</p>
+            <div class="reading-text ">
+              <p>En la ventana de la clase hay una pequeña planta. Cada lunes, una pareja se encarga de observarla. Sara mira la tierra y Luis comprueba si tiene hojas nuevas.</p>
+              <p>Esta semana han descubierto un brote verde. Lo dibujan en una libreta y escriben la fecha. No riegan la planta porque la tierra aún está húmeda. Al final del mes compararán sus dibujos para ver cuánto ha crecido.</p>
+            </div>
+            <h4>Compruebo lo que he leído</h4>
+            <div class="quiz" role="group" aria-labelledby="q-1-3-1">
+              <p class="quiz-prompt" id="q-1-3-1">1. ¿Dónde está la planta?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">En el comedor.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">En el gimnasio.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">En la ventana de la clase.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="quiz" role="group" aria-labelledby="q-1-3-2">
+              <p class="quiz-prompt" id="q-1-3-2">2. ¿Qué han descubierto?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Una piedra azul.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">Un brote verde.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Una flor seca.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="quiz" role="group" aria-labelledby="q-1-3-3">
+              <p class="quiz-prompt" id="q-1-3-3">3. ¿Por qué no riegan la planta?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">La planta es de plástico.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">La tierra está húmeda.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">No tienen libreta.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="oral-task"><strong>Mi reto de lectura:</strong> Explica para qué sirven los dibujos de la libreta.</div>
+            <div class="done-area">
+              <button type="button" class="reset-quiz quiet-btn">Repetir preguntas</button>
+              <button type="button" class="done-btn" aria-pressed="false">He practicado</button>
+            </div>
+          </details>
+        </article>
+        <article class="practice" id="practica-1-4" data-practice="1-4">
+          <div class="practice-head">
+            <div class="practice-title">
+              <span class="practice-icon" aria-hidden="true">🎒</span>
+              <div><span class="practice-no">Lectura 1.4 · 66 palabras</span><h3>La mochila olvidada</h3><span class="text-genre">Cuento breve</span></div>
+            </div>
+          </div>
+          <details class="practice-content">
+            <summary class="read-summary">Leer el texto y practicar</summary>
+            <p class="reading-label">Lee las preguntas con entonación y diferencia las voces.</p>
+            <div class="reading-text ">
+              <p>Al llegar al colegio, Mateo vio una mochila junto a la puerta. Era verde y tenía una estrella amarilla.</p>
+              <p>—¿De quién será? —preguntó a Inés.</p>
+              <p>—Creo que es de Pablo. Tiene una igual.</p>
+              <p>Los dos avisaron a la maestra. Ella guardó la mochila hasta que apareció su dueño. Pablo la había dejado allí mientras saludaba a un amigo. Al recuperarla, dio las gracias a sus compañeros.</p>
+            </div>
+            <h4>Compruebo lo que he leído</h4>
+            <div class="quiz" role="group" aria-labelledby="q-1-4-1">
+              <p class="quiz-prompt" id="q-1-4-1">1. ¿De qué color era la mochila?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Negra.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">Verde.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Roja.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="quiz" role="group" aria-labelledby="q-1-4-2">
+              <p class="quiz-prompt" id="q-1-4-2">2. ¿A quién avisaron?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">A la maestra.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Al conductor.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">A Pablo por teléfono.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="quiz" role="group" aria-labelledby="q-1-4-3">
+              <p class="quiz-prompt" id="q-1-4-3">3. ¿Cómo crees que se sintió Pablo al recuperarla?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">Aliviado y agradecido.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Triste porque se rompió.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Enfadado por encontrarla.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="oral-task"><strong>Mi reto de lectura:</strong> Representa el diálogo con otra persona.</div>
+            <div class="done-area">
+              <button type="button" class="reset-quiz quiet-btn">Repetir preguntas</button>
+              <button type="button" class="done-btn" aria-pressed="false">He practicado</button>
+            </div>
+          </details>
+        </article>
+        <article class="practice" id="practica-1-5" data-practice="1-5">
+          <div class="practice-head">
+            <div class="practice-title">
+              <span class="practice-icon" aria-hidden="true">📖</span>
+              <div><span class="practice-no">Lectura 1.5 · 76 palabras</span><h3>El equipo de la biblioteca</h3><span class="text-genre">Relato</span></div>
+            </div>
+          </div>
+          <details class="practice-content">
+            <summary class="read-summary">Leer el texto y practicar</summary>
+            <p class="reading-label">Relee el texto intentando unir las palabras de cada oración.</p>
+            <div class="reading-text ">
+              <p>Los alumnos de segundo quieren tener un rincón de lectura más cómodo. Primero colocan una alfombra junto a la estantería. Después ordenan los cuentos por tamaños. También preparan una caja para los libros que necesitan arreglo.</p>
+              <p>Claudia encuentra un libro con una página suelta. En lugar de esconderlo, lo deja en la caja y avisa a su maestro. Todos colaboran. A la hora del cuento, el rincón está listo y cada niño puede elegir un libro.</p>
+            </div>
+            <h4>Compruebo lo que he leído</h4>
+            <div class="quiz" role="group" aria-labelledby="q-1-5-1">
+              <p class="quiz-prompt" id="q-1-5-1">1. ¿Qué colocan primero?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Una caja.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Un reloj.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">Una alfombra.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="quiz" role="group" aria-labelledby="q-1-5-2">
+              <p class="quiz-prompt" id="q-1-5-2">2. ¿Para qué sirve la caja?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Para tirar los cuentos.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Para guardar zapatos.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">Para los libros que necesitan arreglo.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="quiz" role="group" aria-labelledby="q-1-5-3">
+              <p class="quiz-prompt" id="q-1-5-3">3. ¿Qué idea destaca el texto?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Es mejor esconder los libros rotos.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">Colaborar ayuda a cuidar la biblioteca.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Los libros grandes no sirven.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="oral-task"><strong>Mi reto de lectura:</strong> Resume el texto en dos oraciones.</div>
+            <div class="done-area">
+              <button type="button" class="reset-quiz quiet-btn">Repetir preguntas</button>
+              <button type="button" class="done-btn" aria-pressed="false">He practicado</button>
+            </div>
+          </details>
+        </article>
+        <div class="block-end"><span class="progress-caption" data-count="1">0 de 5 prácticas</span><a href="#indice">Mis bloques de lectura</a></div>
+      </details>
+      <!-- BLOQUE 2: LNL2.2 -->
+      <details class="reading-block" id="bloque-2">
+        <summary><span class="block-num">2</span><span>Nos adentramos en los cuentos</span></summary>
+        <div class="block-meta"><span class="block-focus">Personajes, inicio, desarrollo y desenlace</span><a href="/recursos/segundo/lengua2/historias/">LNL2.2</a></div>
+        <nav class="practice-list" aria-label="Lecturas del bloque 2">
+          <a href="#practica-2-1">2.1 El puente de las hormigas</a>
+          <a href="#practica-2-2">2.2 El paraguas viajero</a>
+          <a href="#practica-2-3">2.3 La caja que hacía ruido</a>
+          <a href="#practica-2-4">2.4 La liebre que escuchaba</a>
+          <a href="#practica-2-5">2.5 El farol del camino</a>
+        </nav>
+        <article class="practice" id="practica-2-1" data-practice="2-1">
+          <div class="practice-head">
+            <div class="practice-title">
+              <span class="practice-icon" aria-hidden="true">🐜</span>
+              <div><span class="practice-no">Lectura 2.1 · 77 palabras</span><h3>El puente de las hormigas</h3><span class="text-genre">Cuento</span></div>
+            </div>
+          </div>
+          <details class="practice-content">
+            <summary class="read-summary">Leer el texto y practicar</summary>
+            <p class="reading-label">Cambia la voz cuando hablan los personajes.</p>
+            <div class="reading-text ">
+              <p>Después de una tormenta, un charco separaba a un grupo de hormigas de su hormiguero. Tina intentó rodearlo, pero el camino era demasiado largo.</p>
+              <p>—Podemos hacer un puente —propuso otra hormiga.</p>
+              <p>Entre todas buscaron una ramita. La empujaron hasta colocarla sobre el agua. Primero pasó Tina y luego sus compañeras, una detrás de otra.</p>
+              <p>Cuando llegaron a casa, compartieron las semillas que habían recogido. Desde entonces, cuando surge un problema, se reúnen para buscar una solución juntas.</p>
+            </div>
+            <h4>Compruebo lo que he leído</h4>
+            <div class="quiz" role="group" aria-labelledby="q-2-1-1">
+              <p class="quiz-prompt" id="q-2-1-1">1. ¿Qué impedía llegar al hormiguero?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Una puerta cerrada.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Una montaña.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">Un charco.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="quiz" role="group" aria-labelledby="q-2-1-2">
+              <p class="quiz-prompt" id="q-2-1-2">2. ¿Cómo resolvieron el problema?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Nadando por separado.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">Con una ramita a modo de puente.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Esperando toda la noche.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="quiz" role="group" aria-labelledby="q-2-1-3">
+              <p class="quiz-prompt" id="q-2-1-3">3. ¿Qué aprendieron las hormigas?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">Que juntas pueden resolver problemas.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Que no necesitan a nadie.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Que nunca deben salir.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="oral-task"><strong>Mi reto de lectura:</strong> Cuenta el inicio, el problema y el desenlace.</div>
+            <div class="done-area">
+              <button type="button" class="reset-quiz quiet-btn">Repetir preguntas</button>
+              <button type="button" class="done-btn" aria-pressed="false">He practicado</button>
+            </div>
+          </details>
+        </article>
+        <article class="practice" id="practica-2-2" data-practice="2-2">
+          <div class="practice-head">
+            <div class="practice-title">
+              <span class="practice-icon" aria-hidden="true">☂️</span>
+              <div><span class="practice-no">Lectura 2.2 · 80 palabras</span><h3>El paraguas viajero</h3><span class="text-genre">Cuento</span></div>
+            </div>
+          </div>
+          <details class="practice-content">
+            <summary class="read-summary">Leer el texto y practicar</summary>
+            <p class="reading-label">Lee con sorpresa las intervenciones del diálogo.</p>
+            <div class="reading-text ">
+              <p>Alicia salió de casa con un paraguas de lunares. Al doblar la esquina, una ráfaga de viento se lo arrancó de la mano. El paraguas rodó por la acera hasta quedar junto a un banco.</p>
+              <p>Un señor lo recogió y lo levantó para que su dueña pudiera verlo. Alicia corrió hacia él.</p>
+              <p>—¡Es mío! Muchas gracias.</p>
+              <p>El señor sonrió y le aconsejó sujetarlo con las dos manos. Alicia llegó al colegio algo mojada, pero contenta por haber recuperado su paraguas.</p>
+            </div>
+            <h4>Compruebo lo que he leído</h4>
+            <div class="quiz" role="group" aria-labelledby="q-2-2-1">
+              <p class="quiz-prompt" id="q-2-2-1">1. ¿Qué hizo volar el paraguas?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Un pájaro.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Una pelota.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">Una ráfaga de viento.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="quiz" role="group" aria-labelledby="q-2-2-2">
+              <p class="quiz-prompt" id="q-2-2-2">2. ¿Dónde quedó el paraguas?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Dentro de la escuela.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">Junto a un banco.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Sobre un tejado.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="quiz" role="group" aria-labelledby="q-2-2-3">
+              <p class="quiz-prompt" id="q-2-2-3">3. ¿Qué consejo recibió Alicia?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Dejarlo abierto en casa.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">Sujetarlo con las dos manos.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Cambiar sus lunares.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="oral-task"><strong>Mi reto de lectura:</strong> Inventa otro final para este cuento.</div>
+            <div class="done-area">
+              <button type="button" class="reset-quiz quiet-btn">Repetir preguntas</button>
+              <button type="button" class="done-btn" aria-pressed="false">He practicado</button>
+            </div>
+          </details>
+        </article>
+        <article class="practice" id="practica-2-3" data-practice="2-3">
+          <div class="practice-head">
+            <div class="practice-title">
+              <span class="practice-icon" aria-hidden="true">📦</span>
+              <div><span class="practice-no">Lectura 2.3 · 81 palabras</span><h3>La caja que hacía ruido</h3><span class="text-genre">Cuento</span></div>
+            </div>
+          </div>
+          <details class="practice-content">
+            <summary class="read-summary">Leer el texto y practicar</summary>
+            <p class="reading-label">Lee despacio las pistas antes de descubrir el final.</p>
+            <div class="reading-text ">
+              <p>Una mañana, Dani oyó un ruido detrás de la puerta del almacén. Parecía venir de una caja grande. Se acercó con su hermana y escucharon unos pequeños golpecitos.</p>
+              <p>—¿Será un animal? —susurró ella.</p>
+              <p>Llamaron a su padre para abrir la caja. Dentro no había ningún animal, sino un despertador que habían olvidado guardar bien. La alarma vibraba contra el cartón.</p>
+              <p>Los tres se rieron. Dani colocó el reloj en su habitación. Ahora, cada mañana, aquel misterioso ruido le recuerda su aventura.</p>
+            </div>
+            <h4>Compruebo lo que he leído</h4>
+            <div class="quiz" role="group" aria-labelledby="q-2-3-1">
+              <p class="quiz-prompt" id="q-2-3-1">1. ¿Qué oyeron detrás de la puerta?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Una voz.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">Golpecitos.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Una canción.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="quiz" role="group" aria-labelledby="q-2-3-2">
+              <p class="quiz-prompt" id="q-2-3-2">2. ¿Qué había realmente dentro de la caja?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Un ratón.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Un tambor.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">Un despertador.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="quiz" role="group" aria-labelledby="q-2-3-3">
+              <p class="quiz-prompt" id="q-2-3-3">3. ¿Por qué llamaron a su padre?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Para que cantara.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">Para abrir la caja con ayuda.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Para esconder el reloj.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="oral-task"><strong>Mi reto de lectura:</strong> Explica qué pista hizo pensar a los niños que había un animal.</div>
+            <div class="done-area">
+              <button type="button" class="reset-quiz quiet-btn">Repetir preguntas</button>
+              <button type="button" class="done-btn" aria-pressed="false">He practicado</button>
+            </div>
+          </details>
+        </article>
+        <article class="practice" id="practica-2-4" data-practice="2-4">
+          <div class="practice-head">
+            <div class="practice-title">
+              <span class="practice-icon" aria-hidden="true">🐇</span>
+              <div><span class="practice-no">Lectura 2.4 · 81 palabras</span><h3>La liebre que escuchaba</h3><span class="text-genre">Fábula original</span></div>
+            </div>
+          </div>
+          <details class="practice-content">
+            <summary class="read-summary">Leer el texto y practicar</summary>
+            <p class="reading-label">Da una voz diferente a cada animal.</p>
+            <div class="reading-text ">
+              <p>Una liebre conocía muy bien los caminos del bosque. Un día quiso guiar a sus amigos hasta una fuente. La tortuga le avisó de que un camino estaba cerrado por unas ramas, pero la liebre no quiso escucharla.</p>
+              <p>Tras caminar un buen rato, encontraron el paso bloqueado. Tuvieron que regresar. Esta vez la liebre preguntó a la tortuga qué ruta podían seguir. Juntos llegaron a la fuente antes de que oscureciera.</p>
+              <p>La liebre comprendió que saber mucho no significa saberlo todo.</p>
+            </div>
+            <h4>Compruebo lo que he leído</h4>
+            <div class="quiz" role="group" aria-labelledby="q-2-4-1">
+              <p class="quiz-prompt" id="q-2-4-1">1. ¿Adónde querían ir?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">A un castillo.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">A una granja.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">A una fuente.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="quiz" role="group" aria-labelledby="q-2-4-2">
+              <p class="quiz-prompt" id="q-2-4-2">2. ¿Qué les impedía pasar?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">Unas ramas.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Una serpiente.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Una puerta de hierro.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="quiz" role="group" aria-labelledby="q-2-4-3">
+              <p class="quiz-prompt" id="q-2-4-3">3. ¿Qué enseñanza transmite la historia?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Los amigos no deben hablar.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">Conviene escuchar a los demás.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Siempre hay que correr.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="oral-task"><strong>Mi reto de lectura:</strong> Explica con tus palabras la enseñanza final.</div>
+            <div class="done-area">
+              <button type="button" class="reset-quiz quiet-btn">Repetir preguntas</button>
+              <button type="button" class="done-btn" aria-pressed="false">He practicado</button>
+            </div>
+          </details>
+        </article>
+        <article class="practice" id="practica-2-5" data-practice="2-5">
+          <div class="practice-head">
+            <div class="practice-title">
+              <span class="practice-icon" aria-hidden="true">🏮</span>
+              <div><span class="practice-no">Lectura 2.5 · 91 palabras</span><h3>El farol del camino</h3><span class="text-genre">Cuento</span></div>
+            </div>
+          </div>
+          <details class="practice-content">
+            <summary class="read-summary">Leer el texto y practicar</summary>
+            <p class="reading-label">Haz pausas al terminar cada párrafo.</p>
+            <div class="reading-text ">
+              <p>Cada tarde, la abuela de Marina encendía un pequeño farol en el porche. Decía que así todos podían encontrar la entrada cuando anochecía.</p>
+              <p>Una noche se apagaron las luces de la calle. Marina vio desde la ventana que una vecina buscaba sus llaves. La niña pidió permiso a su abuela y salió con ella para ayudar. El farol iluminó el suelo y encontraron las llaves bajo una maceta.</p>
+              <p>La vecina les agradeció el gesto. Al volver a casa, Marina comprendió que una luz pequeña también puede servir para hacer algo importante.</p>
+            </div>
+            <h4>Compruebo lo que he leído</h4>
+            <div class="quiz" role="group" aria-labelledby="q-2-5-1">
+              <p class="quiz-prompt" id="q-2-5-1">1. ¿Quién encendía el farol cada tarde?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Marina sola.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">La abuela.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">La vecina.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="quiz" role="group" aria-labelledby="q-2-5-2">
+              <p class="quiz-prompt" id="q-2-5-2">2. ¿Dónde estaban las llaves?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">En el tejado.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">Bajo una maceta.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Dentro del farol.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="quiz" role="group" aria-labelledby="q-2-5-3">
+              <p class="quiz-prompt" id="q-2-5-3">3. ¿Por qué resulta importante el farol?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">Permite ayudar a una persona.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Sirve para esconder llaves.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Hace crecer las plantas.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="oral-task"><strong>Mi reto de lectura:</strong> Describe a Marina usando una cualidad y explica tu elección.</div>
+            <div class="done-area">
+              <button type="button" class="reset-quiz quiet-btn">Repetir preguntas</button>
+              <button type="button" class="done-btn" aria-pressed="false">He practicado</button>
+            </div>
+          </details>
+        </article>
+        <div class="block-end"><span class="progress-caption" data-count="2">0 de 5 prácticas</span><a href="#indice">Mis bloques de lectura</a></div>
+      </details>
+      <!-- BLOQUE 3: LNL2.3 -->
+      <details class="reading-block" id="bloque-3">
+        <summary><span class="block-num">3</span><span>Leemos descripciones</span></summary>
+        <div class="block-meta"><span class="block-focus">Personas, animales, objetos y lugares</span><a href="/recursos/segundo/lengua2/descripciones/">LNL2.3</a></div>
+        <nav class="practice-list" aria-label="Lecturas del bloque 3">
+          <a href="#practica-3-1">3.1 El taller de mi abuelo</a>
+          <a href="#practica-3-2">3.2 Mi vecina Amira</a>
+          <a href="#practica-3-3">3.3 El gato de la portera</a>
+          <a href="#practica-3-4">3.4 La caja de los recuerdos</a>
+          <a href="#practica-3-5">3.5 La plaza al atardecer</a>
+        </nav>
+        <article class="practice" id="practica-3-1" data-practice="3-1">
+          <div class="practice-head">
+            <div class="practice-title">
+              <span class="practice-icon" aria-hidden="true">🧰</span>
+              <div><span class="practice-no">Lectura 3.1 · 87 palabras</span><h3>El taller de mi abuelo</h3><span class="text-genre">Descripción de un lugar</span></div>
+            </div>
+          </div>
+          <details class="practice-content">
+            <summary class="read-summary">Leer el texto y practicar</summary>
+            <p class="reading-label">Lee las enumeraciones haciendo pausas cortas.</p>
+            <div class="reading-text ">
+              <p>El taller de mi abuelo es una habitación pequeña y luminosa. Junto a la ventana hay una mesa de madera clara. Encima tiene un bote con lápices, una regla larga y varias cajas de tornillos.</p>
+              <p>En la pared cuelgan herramientas de distintos tamaños. Mi abuelo las ordena siempre después de usarlas. Al fondo hay una silla roja donde me siento a observar. Me gusta el olor de la madera recién cortada y el sonido suave de la lija. Allí aprendemos a reparar objetos en vez de tirarlos.</p>
+            </div>
+            <h4>Compruebo lo que he leído</h4>
+            <div class="quiz" role="group" aria-labelledby="q-3-1-1">
+              <p class="quiz-prompt" id="q-3-1-1">1. ¿De qué material es la mesa?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">De madera.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">De plástico.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">De cristal.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="quiz" role="group" aria-labelledby="q-3-1-2">
+              <p class="quiz-prompt" id="q-3-1-2">2. ¿Dónde está la silla roja?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">Al fondo.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Fuera del taller.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Encima de la mesa.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="quiz" role="group" aria-labelledby="q-3-1-3">
+              <p class="quiz-prompt" id="q-3-1-3">3. ¿Qué hacen en el taller?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Cocinan pasteles.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Venden juguetes nuevos.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">Reparan objetos.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="oral-task"><strong>Mi reto de lectura:</strong> Describe otro lugar usando dos detalles que puedas ver y uno que puedas oír.</div>
+            <div class="done-area">
+              <button type="button" class="reset-quiz quiet-btn">Repetir preguntas</button>
+              <button type="button" class="done-btn" aria-pressed="false">He practicado</button>
+            </div>
+          </details>
+        </article>
+        <article class="practice" id="practica-3-2" data-practice="3-2">
+          <div class="practice-head">
+            <div class="practice-title">
+              <span class="practice-icon" aria-hidden="true">🧑‍🎨</span>
+              <div><span class="practice-no">Lectura 3.2 · 82 palabras</span><h3>Mi vecina Amira</h3><span class="text-genre">Retrato</span></div>
+            </div>
+          </div>
+          <details class="practice-content">
+            <summary class="read-summary">Leer el texto y practicar</summary>
+            <p class="reading-label">Lee destacando las palabras que expresan cualidades.</p>
+            <div class="reading-text ">
+              <p>Amira tiene ocho años y vive en el piso de arriba. Lleva el pelo oscuro recogido en dos coletas y suele usar unas gafas redondas de color azul.</p>
+              <p>Es curiosa y paciente. Le encanta dibujar edificios y observar cómo cambia la luz a lo largo del día. Cuando no sabe hacer algo, pregunta y vuelve a intentarlo. También es generosa: si alguien olvida sus lápices, le presta los suyos. Los sábados jugamos en el parque y buscamos formas divertidas en las nubes.</p>
+            </div>
+            <h4>Compruebo lo que he leído</h4>
+            <div class="quiz" role="group" aria-labelledby="q-3-2-1">
+              <p class="quiz-prompt" id="q-3-2-1">1. ¿Cómo son sus gafas?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">Redondas y azules.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Grandes y rojas.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Cuadradas y verdes.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="quiz" role="group" aria-labelledby="q-3-2-2">
+              <p class="quiz-prompt" id="q-3-2-2">2. ¿Qué le gusta dibujar?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">Edificios.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Peces.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Trenes.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="quiz" role="group" aria-labelledby="q-3-2-3">
+              <p class="quiz-prompt" id="q-3-2-3">3. ¿Qué acción demuestra que es generosa?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Recoge su pelo.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">Presta sus lápices.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Mira las nubes.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="oral-task"><strong>Mi reto de lectura:</strong> Distingue una característica física y una cualidad de su forma de ser.</div>
+            <div class="done-area">
+              <button type="button" class="reset-quiz quiet-btn">Repetir preguntas</button>
+              <button type="button" class="done-btn" aria-pressed="false">He practicado</button>
+            </div>
+          </details>
+        </article>
+        <article class="practice" id="practica-3-3" data-practice="3-3">
+          <div class="practice-head">
+            <div class="practice-title">
+              <span class="practice-icon" aria-hidden="true">🐈</span>
+              <div><span class="practice-no">Lectura 3.3 · 84 palabras</span><h3>El gato de la portera</h3><span class="text-genre">Descripción de un animal</span></div>
+            </div>
+          </div>
+          <details class="practice-content">
+            <summary class="read-summary">Leer el texto y practicar</summary>
+            <p class="reading-label">Lee con calma las oraciones más largas.</p>
+            <div class="reading-text ">
+              <p>En el portal vive un gato llamado Nube. Tiene el pelo gris, las patas blancas y unos ojos verdes muy brillantes. Su cola es larga y suave. Cuando camina, parece que no toca el suelo.</p>
+              <p>Nube es tranquilo durante el día. Le gusta descansar sobre un cojín que está cerca de la ventana. Al anochecer se vuelve juguetón y persigue una pelota de tela por el pasillo. La portera se ocupa de darle agua y comida. Los vecinos lo saludan sin molestarlo cuando duerme.</p>
+            </div>
+            <h4>Compruebo lo que he leído</h4>
+            <div class="quiz" role="group" aria-labelledby="q-3-3-1">
+              <p class="quiz-prompt" id="q-3-3-1">1. ¿De qué color son sus patas?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">Blancas.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Negras.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Grises.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="quiz" role="group" aria-labelledby="q-3-3-2">
+              <p class="quiz-prompt" id="q-3-3-2">2. ¿Cuándo se vuelve juguetón?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">Al anochecer.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">A primera hora.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Mientras duerme.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="quiz" role="group" aria-labelledby="q-3-3-3">
+              <p class="quiz-prompt" id="q-3-3-3">3. ¿Qué hacen los vecinos para respetarlo?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Le quitan el cojín.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">No lo molestan cuando duerme.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Lo despiertan para jugar.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="oral-task"><strong>Mi reto de lectura:</strong> Describe a Nube sin repetir el texto palabra por palabra.</div>
+            <div class="done-area">
+              <button type="button" class="reset-quiz quiet-btn">Repetir preguntas</button>
+              <button type="button" class="done-btn" aria-pressed="false">He practicado</button>
+            </div>
+          </details>
+        </article>
+        <article class="practice" id="practica-3-4" data-practice="3-4">
+          <div class="practice-head">
+            <div class="practice-title">
+              <span class="practice-icon" aria-hidden="true">🎁</span>
+              <div><span class="practice-no">Lectura 3.4 · 81 palabras</span><h3>La caja de los recuerdos</h3><span class="text-genre">Descripción de un objeto</span></div>
+            </div>
+          </div>
+          <details class="practice-content">
+            <summary class="read-summary">Leer el texto y practicar</summary>
+            <p class="reading-label">Pronuncia con claridad las palabras que tienen varias sílabas.</p>
+            <div class="reading-text ">
+              <p>Tengo una caja rectangular que parece un pequeño cofre. Es de color verde oscuro y tiene una tapa decorada con estrellas doradas. Al abrirla, se ve un forro de tela amarilla.</p>
+              <p>Dentro guardo objetos que me recuerdan momentos especiales: una entrada del teatro, una concha de la playa y una fotografía de mi primer día de colegio. La caja no es muy grande, pero para mí tiene mucho valor. Cada objeto guarda una historia que puedo contar a quien quiera escucharme.</p>
+            </div>
+            <h4>Compruebo lo que he leído</h4>
+            <div class="quiz" role="group" aria-labelledby="q-3-4-1">
+              <p class="quiz-prompt" id="q-3-4-1">1. ¿De qué color es el forro?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Azul.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Verde oscuro.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">Amarillo.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="quiz" role="group" aria-labelledby="q-3-4-2">
+              <p class="quiz-prompt" id="q-3-4-2">2. ¿Qué guarda dentro?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Una llave de coche.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">Una entrada del teatro.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Un vaso de leche.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="quiz" role="group" aria-labelledby="q-3-4-3">
+              <p class="quiz-prompt" id="q-3-4-3">3. ¿Por qué tiene valor la caja?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Porque es enorme.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">Porque guarda recuerdos especiales.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Porque está llena de dinero.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="oral-task"><strong>Mi reto de lectura:</strong> Elige un objeto propio y descríbelo oralmente.</div>
+            <div class="done-area">
+              <button type="button" class="reset-quiz quiet-btn">Repetir preguntas</button>
+              <button type="button" class="done-btn" aria-pressed="false">He practicado</button>
+            </div>
+          </details>
+        </article>
+        <article class="practice" id="practica-3-5" data-practice="3-5">
+          <div class="practice-head">
+            <div class="practice-title">
+              <span class="practice-icon" aria-hidden="true">🌳</span>
+              <div><span class="practice-no">Lectura 3.5 · 88 palabras</span><h3>La plaza al atardecer</h3><span class="text-genre">Descripción de un paisaje</span></div>
+            </div>
+          </div>
+          <details class="practice-content">
+            <summary class="read-summary">Leer el texto y practicar</summary>
+            <p class="reading-label">Relee el texto imaginando los sonidos y los colores.</p>
+            <div class="reading-text ">
+              <p>La plaza del barrio tiene una fuente redonda en el centro y varios bancos bajo los árboles. A un lado se encuentra una panadería de puertas azules. Al otro, un camino estrecho conduce al parque.</p>
+              <p>Al atardecer, las sombras de las ramas se alargan sobre el suelo. El agua de la fuente suena como una lluvia suave y los gorriones se reúnen en los tejados. Algunas personas pasean y otras conversan sentadas. Aunque la plaza es pequeña, resulta un lugar agradable para descansar y encontrarse con los vecinos.</p>
+            </div>
+            <h4>Compruebo lo que he leído</h4>
+            <div class="quiz" role="group" aria-labelledby="q-3-5-1">
+              <p class="quiz-prompt" id="q-3-5-1">1. ¿Qué hay en el centro?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Una panadería.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Un camino estrecho.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">Una fuente redonda.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="quiz" role="group" aria-labelledby="q-3-5-2">
+              <p class="quiz-prompt" id="q-3-5-2">2. ¿A qué se parece el sonido del agua?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">A un trueno.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">A una lluvia suave.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">A una campana.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="quiz" role="group" aria-labelledby="q-3-5-3">
+              <p class="quiz-prompt" id="q-3-5-3">3. ¿Qué sensación transmite la descripción?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Enfado y prisa.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Miedo y peligro.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">Tranquilidad y agrado.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="oral-task"><strong>Mi reto de lectura:</strong> Dibuja la plaza a partir de los datos del texto.</div>
+            <div class="done-area">
+              <button type="button" class="reset-quiz quiet-btn">Repetir preguntas</button>
+              <button type="button" class="done-btn" aria-pressed="false">He practicado</button>
+            </div>
+          </details>
+        </article>
+        <div class="block-end"><span class="progress-caption" data-count="3">0 de 5 prácticas</span><a href="#indice">Mis bloques de lectura</a></div>
+      </details>
+      <!-- BLOQUE 4: LNL2.4 -->
+      <details class="reading-block" id="bloque-4">
+        <summary><span class="block-num">4</span><span>Leemos para comunicarnos</span></summary>
+        <div class="block-meta"><span class="block-focus">Diálogos, notas, cartas, avisos e invitaciones</span><a href="/recursos/segundo/lengua2/comunicacion/">LNL2.4</a></div>
+        <nav class="practice-list" aria-label="Lecturas del bloque 4">
+          <a href="#practica-4-1">4.1 ¿Podemos jugar juntos?</a>
+          <a href="#practica-4-2">4.2 Una nota en la nevera</a>
+          <a href="#practica-4-3">4.3 La invitación de Nora</a>
+          <a href="#practica-4-4">4.4 Carta desde el pueblo</a>
+          <a href="#practica-4-5">4.5 El aviso de la excursión</a>
+        </nav>
+        <article class="practice" id="practica-4-1" data-practice="4-1">
+          <div class="practice-head">
+            <div class="practice-title">
+              <span class="practice-icon" aria-hidden="true">💬</span>
+              <div><span class="practice-no">Lectura 4.1 · 75 palabras</span><h3>¿Podemos jugar juntos?</h3><span class="text-genre">Diálogo</span></div>
+            </div>
+          </div>
+          <details class="practice-content">
+            <summary class="read-summary">Leer el texto y practicar</summary>
+            <p class="reading-label">Lee por parejas respetando los turnos y la entonación.</p>
+            <div class="reading-text ">
+              <p>En el recreo, Lucas y Eva están preparando un juego con una cuerda. Samir se acerca.</p>
+              <p>—¡Hola! ¿Puedo jugar con vosotros?</p>
+              <p>—Claro —responde Eva—. Estamos haciendo turnos para saltar.</p>
+              <p>—¿Quién empieza? —pregunta Samir.</p>
+              <p>—Primero Lucas, después tú y luego yo —explica Eva.</p>
+              <p>Lucas tropieza con la cuerda y pierde su turno.</p>
+              <p>—No pasa nada —dice Samir—. Puedes intentarlo otra vez.</p>
+              <p>Al final, los tres acuerdan cambiar de juego para que otros compañeros también puedan participar.</p>
+            </div>
+            <h4>Compruebo lo que he leído</h4>
+            <div class="quiz" role="group" aria-labelledby="q-4-1-1">
+              <p class="quiz-prompt" id="q-4-1-1">1. ¿Con qué están jugando?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Con unas cartas.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">Con una cuerda.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Con una pelota.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="quiz" role="group" aria-labelledby="q-4-1-2">
+              <p class="quiz-prompt" id="q-4-1-2">2. ¿Quién salta después de Lucas?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Eva.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">Samir.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Nadie.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="quiz" role="group" aria-labelledby="q-4-1-3">
+              <p class="quiz-prompt" id="q-4-1-3">3. ¿Qué demuestra Samir cuando Lucas tropieza?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Ganas de expulsarlo.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Que no quiere jugar.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">Comprensión y compañerismo.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="oral-task"><strong>Mi reto de lectura:</strong> Representa el diálogo y añade una despedida amable.</div>
+            <div class="done-area">
+              <button type="button" class="reset-quiz quiet-btn">Repetir preguntas</button>
+              <button type="button" class="done-btn" aria-pressed="false">He practicado</button>
+            </div>
+          </details>
+        </article>
+        <article class="practice" id="practica-4-2" data-practice="4-2">
+          <div class="practice-head">
+            <div class="practice-title">
+              <span class="practice-icon" aria-hidden="true">📝</span>
+              <div><span class="practice-no">Lectura 4.2 · 64 palabras</span><h3>Una nota en la nevera</h3><span class="text-genre">Nota personal</span></div>
+            </div>
+          </div>
+          <details class="practice-content">
+            <summary class="read-summary">Leer el texto y practicar</summary>
+            <p class="reading-label">Lee la nota entera y localiza las tareas.</p>
+            <div class="reading-text ">
+              <p>Hola, Adrián:</p>
+              <p>He dejado tu merienda en la nevera. Es el bocadillo que está dentro de la bolsa azul. La fruta está en el frutero de la cocina.</p>
+              <p>Cuando termines de merendar, guarda el plato y prepara tu mochila para mañana. Recuerda que hoy toca llevar el libro de la biblioteca a casa de la abuela para leer juntos.</p>
+              <p>¡Nos vemos esta tarde!</p>
+              <p>Mamá</p>
+            </div>
+            <h4>Compruebo lo que he leído</h4>
+            <div class="quiz" role="group" aria-labelledby="q-4-2-1">
+              <p class="quiz-prompt" id="q-4-2-1">1. ¿A quién va dirigida la nota?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">A la maestra.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">A la abuela.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">A Adrián.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="quiz" role="group" aria-labelledby="q-4-2-2">
+              <p class="quiz-prompt" id="q-4-2-2">2. ¿Dónde está el bocadillo?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">En el frutero.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">En la mochila.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">En una bolsa azul en la nevera.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="quiz" role="group" aria-labelledby="q-4-2-3">
+              <p class="quiz-prompt" id="q-4-2-3">3. ¿Para qué debe llevar el libro?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Para devolverlo hoy al colegio.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">Para leer con la abuela.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Para venderlo.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="oral-task"><strong>Mi reto de lectura:</strong> Explica qué debe hacer Adrián después de merendar.</div>
+            <div class="done-area">
+              <button type="button" class="reset-quiz quiet-btn">Repetir preguntas</button>
+              <button type="button" class="done-btn" aria-pressed="false">He practicado</button>
+            </div>
+          </details>
+        </article>
+        <article class="practice" id="practica-4-3" data-practice="4-3">
+          <div class="practice-head">
+            <div class="practice-title">
+              <span class="practice-icon" aria-hidden="true">🎈</span>
+              <div><span class="practice-no">Lectura 4.3 · 75 palabras</span><h3>La invitación de Nora</h3><span class="text-genre">Invitación</span></div>
+            </div>
+          </div>
+          <details class="practice-content">
+            <summary class="read-summary">Leer el texto y practicar</summary>
+            <p class="reading-label">Lee con atención los datos de lugar, día y hora.</p>
+            <div class="reading-text ">
+              <p>¡Estás invitado a mi fiesta de cumpleaños!</p>
+              <p>Querido Pablo:</p>
+              <p>El sábado 18 celebraremos mi cumpleaños en el parque del barrio. La fiesta comenzará a las cinco de la tarde. Prepararemos juegos de pistas y merendaremos juntos junto a la fuente.</p>
+              <p>Trae ropa cómoda y una botella de agua. Si llueve, nos reuniremos en el salón de mi casa, a la misma hora. Dime antes del jueves si podrás venir.</p>
+              <p>¡Me hará mucha ilusión verte!</p>
+              <p>Nora</p>
+            </div>
+            <h4>Compruebo lo que he leído</h4>
+            <div class="quiz" role="group" aria-labelledby="q-4-3-1">
+              <p class="quiz-prompt" id="q-4-3-1">1. ¿Cuándo comienza la fiesta?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">El sábado 18 a las cinco de la tarde.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">El sábado por la mañana.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">El jueves a las cinco.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="quiz" role="group" aria-labelledby="q-4-3-2">
+              <p class="quiz-prompt" id="q-4-3-2">2. ¿Dónde se reunirán si llueve?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">En el salón de casa de Nora.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Junto a la fuente.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">En la biblioteca.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="quiz" role="group" aria-labelledby="q-4-3-3">
+              <p class="quiz-prompt" id="q-4-3-3">3. ¿Qué debe hacer Pablo antes del jueves?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Comprar una cuerda.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">Confirmar si podrá asistir.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Preparar la merienda de todos.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="oral-task"><strong>Mi reto de lectura:</strong> Inventa una respuesta amable a la invitación.</div>
+            <div class="done-area">
+              <button type="button" class="reset-quiz quiet-btn">Repetir preguntas</button>
+              <button type="button" class="done-btn" aria-pressed="false">He practicado</button>
+            </div>
+          </details>
+        </article>
+        <article class="practice" id="practica-4-4" data-practice="4-4">
+          <div class="practice-head">
+            <div class="practice-title">
+              <span class="practice-icon" aria-hidden="true">📬</span>
+              <div><span class="practice-no">Lectura 4.4 · 80 palabras</span><h3>Carta desde el pueblo</h3><span class="text-genre">Carta personal</span></div>
+            </div>
+          </div>
+          <details class="practice-content">
+            <summary class="read-summary">Leer el texto y practicar</summary>
+            <p class="reading-label">Lee como si estuvieras contando algo a un amigo.</p>
+            <div class="reading-text ">
+              <p>Querida Irene:</p>
+              <p>Estoy pasando unos días en el pueblo de mis primos. Por las mañanas vamos a comprar pan y paseamos por una calle llena de macetas. Ayer vimos cómo preparaban una exposición de dibujos en la plaza.</p>
+              <p>Mañana participaré en un taller de cerámica. Quiero hacer una taza pequeña para regalártela. Cuando vuelva a casa, te enseñaré las fotos y te contaré todas las aventuras.</p>
+              <p>¿Cómo van tus vacaciones? Espero que podamos jugar juntas muy pronto.</p>
+              <p>Un abrazo,</p>
+              <p>Lucía</p>
+            </div>
+            <h4>Compruebo lo que he leído</h4>
+            <div class="quiz" role="group" aria-labelledby="q-4-4-1">
+              <p class="quiz-prompt" id="q-4-4-1">1. ¿Quién escribe la carta?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Irene.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">Lucía.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Los primos.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="quiz" role="group" aria-labelledby="q-4-4-2">
+              <p class="quiz-prompt" id="q-4-4-2">2. ¿Qué hará mañana?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Una excursión en barco.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">Un taller de cerámica.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Una exposición de fotos.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="quiz" role="group" aria-labelledby="q-4-4-3">
+              <p class="quiz-prompt" id="q-4-4-3">3. ¿Por qué escribe Lucía?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">Para contar sus experiencias y mantener el contacto.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Para pedir que cierren una calle.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Para anunciar una noticia pública.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="oral-task"><strong>Mi reto de lectura:</strong> Responde oralmente a la pregunta que aparece en la carta.</div>
+            <div class="done-area">
+              <button type="button" class="reset-quiz quiet-btn">Repetir preguntas</button>
+              <button type="button" class="done-btn" aria-pressed="false">He practicado</button>
+            </div>
+          </details>
+        </article>
+        <article class="practice" id="practica-4-5" data-practice="4-5">
+          <div class="practice-head">
+            <div class="practice-title">
+              <span class="practice-icon" aria-hidden="true">🚌</span>
+              <div><span class="practice-no">Lectura 4.5 · 81 palabras</span><h3>El aviso de la excursión</h3><span class="text-genre">Aviso y recordatorio</span></div>
+            </div>
+          </div>
+          <details class="practice-content">
+            <summary class="read-summary">Leer el texto y practicar</summary>
+            <p class="reading-label">Busca primero la información y después lee los dos textos seguidos.</p>
+            <div class="reading-text ">
+              <p>AVISO PARA SEGUNDO</p>
+              <p>El próximo miércoles visitaremos el huerto municipal. Saldremos del colegio a las nueve de la mañana y regresaremos antes de comer. Cada alumno deberá llevar agua, una gorra y una pequeña merienda. No es necesario traer juguetes.</p>
+              <p>RECORDATORIO DEL MARTES</p>
+              <p>Debido a las obras de la entrada principal, mañana nos reuniremos en la puerta del patio. La hora de salida no cambia. Si alguien tiene dudas, puede preguntar a su tutor o tutora antes de terminar las clases.</p>
+            </div>
+            <h4>Compruebo lo que he leído</h4>
+            <div class="quiz" role="group" aria-labelledby="q-4-5-1">
+              <p class="quiz-prompt" id="q-4-5-1">1. ¿Qué lugar visitará la clase?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">La piscina.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">El museo.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">El huerto municipal.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="quiz" role="group" aria-labelledby="q-4-5-2">
+              <p class="quiz-prompt" id="q-4-5-2">2. ¿Qué cambia en el recordatorio?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">La puerta donde se reunirán.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">La hora de salida.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">El día de la excursión.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="quiz" role="group" aria-labelledby="q-4-5-3">
+              <p class="quiz-prompt" id="q-4-5-3">3. ¿Qué información sigue siendo válida?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">La salida a las nueve.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Que hay que llevar juguetes.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">La reunión en la entrada principal.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="oral-task"><strong>Mi reto de lectura:</strong> Explica a un compañero qué necesita saber antes de la excursión.</div>
+            <div class="done-area">
+              <button type="button" class="reset-quiz quiet-btn">Repetir preguntas</button>
+              <button type="button" class="done-btn" aria-pressed="false">He practicado</button>
+            </div>
+          </details>
+        </article>
+        <div class="block-end"><span class="progress-caption" data-count="4">0 de 5 prácticas</span><a href="#indice">Mis bloques de lectura</a></div>
+      </details>
+      <!-- BLOQUE 5: LNL2.5 -->
+      <details class="reading-block" id="bloque-5">
+        <summary><span class="block-num">5</span><span>Contamos experiencias</span></summary>
+        <div class="block-meta"><span class="block-focus">Orden temporal, verbos y conectores</span><a href="/recursos/segundo/lengua2/acciones/">LNL2.5</a></div>
+        <nav class="practice-list" aria-label="Lecturas del bloque 5">
+          <a href="#practica-5-1">5.1 Una mañana de lluvia</a>
+          <a href="#practica-5-2">5.2 El ensayo de la canción</a>
+          <a href="#practica-5-3">5.3 Mi primera receta</a>
+          <a href="#practica-5-4">5.4 La carrera de barcos de papel</a>
+          <a href="#practica-5-5">5.5 Un paseo por Alcolea</a>
+        </nav>
+        <article class="practice" id="practica-5-1" data-practice="5-1">
+          <div class="practice-head">
+            <div class="practice-title">
+              <span class="practice-icon" aria-hidden="true">🌧️</span>
+              <div><span class="practice-no">Lectura 5.1 · 97 palabras</span><h3>Una mañana de lluvia</h3><span class="text-genre">Experiencia personal</span></div>
+            </div>
+          </div>
+          <details class="practice-content">
+            <summary class="read-summary">Leer el texto y practicar</summary>
+            <p class="reading-label">Lee destacando las palabras que indican cuándo ocurre algo.</p>
+            <div class="reading-text ">
+              <p>Ayer, cuando me levanté, el cielo estaba cubierto de nubes. Preparé el desayuno y miré por la ventana. Llovía tanto que decidimos cambiar nuestros planes.</p>
+              <p>Primero, mi hermano y yo construimos una cabaña con mantas en el salón. Después inventamos un juego de pistas. Nuestra madre nos ayudó a esconder unas tarjetas por la habitación. Cada tarjeta nos conducía a la siguiente.</p>
+              <p>Por la tarde dejó de llover y salimos a dar un paseo. Al volver, escribí en mi diario todo lo que habíamos hecho. Aunque no fuimos al parque por la mañana, pasamos un día estupendo.</p>
+            </div>
+            <h4>Compruebo lo que he leído</h4>
+            <div class="quiz" role="group" aria-labelledby="q-5-1-1">
+              <p class="quiz-prompt" id="q-5-1-1">1. ¿Por qué cambiaron sus planes?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">Porque llovía mucho.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Porque no tenían mantas.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Porque era de noche.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="quiz" role="group" aria-labelledby="q-5-1-2">
+              <p class="quiz-prompt" id="q-5-1-2">2. ¿Qué hicieron primero en el salón?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Salieron a pasear.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">Construyeron una cabaña.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Escribieron el diario.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="quiz" role="group" aria-labelledby="q-5-1-3">
+              <p class="quiz-prompt" id="q-5-1-3">3. ¿Por qué fue un día estupendo?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">Encontraron maneras de divertirse a pesar de la lluvia.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">No hicieron nada durante el día.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">La lluvia no les permitió hablar.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="oral-task"><strong>Mi reto de lectura:</strong> Cuenta una experiencia siguiendo el orden primero, después y al final.</div>
+            <div class="done-area">
+              <button type="button" class="reset-quiz quiet-btn">Repetir preguntas</button>
+              <button type="button" class="done-btn" aria-pressed="false">He practicado</button>
+            </div>
+          </details>
+        </article>
+        <article class="practice" id="practica-5-2" data-practice="5-2">
+          <div class="practice-head">
+            <div class="practice-title">
+              <span class="practice-icon" aria-hidden="true">🎵</span>
+              <div><span class="practice-no">Lectura 5.2 · 95 palabras</span><h3>El ensayo de la canción</h3><span class="text-genre">Relato temporal</span></div>
+            </div>
+          </div>
+          <details class="practice-content">
+            <summary class="read-summary">Leer el texto y practicar</summary>
+            <p class="reading-label">Diferencia lo que ya pasó, lo que pasa y lo que ocurrirá.</p>
+            <div class="reading-text ">
+              <p>Ayer aprendimos la letra de una canción para la fiesta del colegio. Al principio nos costaba recordar algunos versos. Nuestra maestra propuso leerlos juntos y repetirlos con un ritmo suave.</p>
+              <p>Hoy ensayamos en el salón de actos. Un grupo canta la primera estrofa y el otro responde con la segunda. Yo escucho atentamente para empezar en el momento adecuado. Poco a poco, todos conseguimos seguir el ritmo.</p>
+              <p>Mañana volveremos a ensayar y prepararemos los carteles para decorar el escenario. El viernes cantaremos delante de las familias. Estamos algo nerviosos, pero confiamos en que saldrá bien.</p>
+            </div>
+            <h4>Compruebo lo que he leído</h4>
+            <div class="quiz" role="group" aria-labelledby="q-5-2-1">
+              <p class="quiz-prompt" id="q-5-2-1">1. ¿Qué hicieron ayer?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Colgaron los carteles.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">Aprendieron la letra.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Actuaron ante las familias.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="quiz" role="group" aria-labelledby="q-5-2-2">
+              <p class="quiz-prompt" id="q-5-2-2">2. ¿Qué hacen hoy?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Celebran la fiesta.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">Ensayan en el salón de actos.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Deciden cancelar la canción.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="quiz" role="group" aria-labelledby="q-5-2-3">
+              <p class="quiz-prompt" id="q-5-2-3">3. ¿Por qué escuchan antes de cantar?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Para dejar de participar.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">Para entrar en el momento adecuado.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Para olvidar los versos.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="oral-task"><strong>Mi reto de lectura:</strong> Cuenta el texto usando ayer, hoy y mañana.</div>
+            <div class="done-area">
+              <button type="button" class="reset-quiz quiet-btn">Repetir preguntas</button>
+              <button type="button" class="done-btn" aria-pressed="false">He practicado</button>
+            </div>
+          </details>
+        </article>
+        <article class="practice" id="practica-5-3" data-practice="5-3">
+          <div class="practice-head">
+            <div class="practice-title">
+              <span class="practice-icon" aria-hidden="true">🥣</span>
+              <div><span class="practice-no">Lectura 5.3 · 96 palabras</span><h3>Mi primera receta</h3><span class="text-genre">Experiencia e instrucciones</span></div>
+            </div>
+          </div>
+          <details class="practice-content">
+            <summary class="read-summary">Leer el texto y practicar</summary>
+            <p class="reading-label">Lee respetando el orden de las acciones.</p>
+            <div class="reading-text ">
+              <p>El sábado preparé una macedonia con mi padre. Antes de empezar nos lavamos las manos y limpiamos la mesa. Elegimos una manzana, una pera, un plátano y unas uvas.</p>
+              <p>Mi padre cortó la fruta en trozos adecuados y yo los puse en un cuenco. Después exprimimos una naranja y añadimos su zumo. Mezclamos todo con cuidado para no aplastar la fruta.</p>
+              <p>Por último, repartimos la macedonia en varios cuencos y guardamos los utensilios. La compartimos con mi familia después de comer. Me gustó participar en la cocina y aprender que ordenar las tareas facilita el trabajo.</p>
+            </div>
+            <h4>Compruebo lo que he leído</h4>
+            <div class="quiz" role="group" aria-labelledby="q-5-3-1">
+              <p class="quiz-prompt" id="q-5-3-1">1. ¿Qué hicieron antes de preparar la fruta?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Repartieron los cuencos.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">Se lavaron las manos y limpiaron la mesa.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Añadieron el zumo.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="quiz" role="group" aria-labelledby="q-5-3-2">
+              <p class="quiz-prompt" id="q-5-3-2">2. ¿De qué fruta exprimieron el zumo?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">De naranja.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">De pera.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">De plátano.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="quiz" role="group" aria-labelledby="q-5-3-3">
+              <p class="quiz-prompt" id="q-5-3-3">3. ¿Qué aprendió quien cuenta la historia?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Que no hay que limpiar la mesa.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">Que ordenar las tareas facilita el trabajo.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Que cocinar siempre es imposible.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="oral-task"><strong>Mi reto de lectura:</strong> Explica oralmente cómo se prepara la macedonia.</div>
+            <div class="done-area">
+              <button type="button" class="reset-quiz quiet-btn">Repetir preguntas</button>
+              <button type="button" class="done-btn" aria-pressed="false">He practicado</button>
+            </div>
+          </details>
+        </article>
+        <article class="practice" id="practica-5-4" data-practice="5-4">
+          <div class="practice-head">
+            <div class="practice-title">
+              <span class="practice-icon" aria-hidden="true">⛵</span>
+              <div><span class="practice-no">Lectura 5.4 · 107 palabras</span><h3>La carrera de barcos de papel</h3><span class="text-genre">Relato</span></div>
+            </div>
+          </div>
+          <details class="practice-content">
+            <summary class="read-summary">Leer el texto y practicar</summary>
+            <p class="reading-label">Lee las palabras de acción con claridad, sin correr.</p>
+            <div class="reading-text ">
+              <p>Durante el recreo organizamos una carrera de barcos de papel en una bandeja con agua. Primero doblamos las hojas y escribimos un nombre en cada barco. El mío se llamaba Estrella.</p>
+              <p>Cuando comenzó la carrera, soplamos suavemente para que los barcos avanzaran. El barco de Celia giró hacia un lado y el de Marcos se quedó quieto. Decidimos repetir la prueba cambiando la posición de salida. Esta vez todos llegaron al otro extremo de la bandeja.</p>
+              <p>Al terminar, recogimos los papeles mojados y secamos la mesa. Aprendimos que probar de nuevo puede ayudarnos a mejorar. Lo importante no era ganar, sino disfrutar del juego y buscar soluciones.</p>
+            </div>
+            <h4>Compruebo lo que he leído</h4>
+            <div class="quiz" role="group" aria-labelledby="q-5-4-1">
+              <p class="quiz-prompt" id="q-5-4-1">1. ¿Dónde hicieron la carrera?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">En un río.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">En una bandeja con agua.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">En el suelo del patio.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="quiz" role="group" aria-labelledby="q-5-4-2">
+              <p class="quiz-prompt" id="q-5-4-2">2. ¿Qué cambiaron en la segunda prueba?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">El nombre de la clase.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">La posición de salida.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">El material de la mesa.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="quiz" role="group" aria-labelledby="q-5-4-3">
+              <p class="quiz-prompt" id="q-5-4-3">3. ¿Cuál es la idea principal del final?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Solo debe participar el ganador.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">Probar y colaborar importa más que ganar.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Hay que tirar los barcos al suelo.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="oral-task"><strong>Mi reto de lectura:</strong> Narra una actividad que hayas repetido para mejorarla.</div>
+            <div class="done-area">
+              <button type="button" class="reset-quiz quiet-btn">Repetir preguntas</button>
+              <button type="button" class="done-btn" aria-pressed="false">He practicado</button>
+            </div>
+          </details>
+        </article>
+        <article class="practice" id="practica-5-5" data-practice="5-5">
+          <div class="practice-head">
+            <div class="practice-title">
+              <span class="practice-icon" aria-hidden="true">🚶</span>
+              <div><span class="practice-no">Lectura 5.5 · 100 palabras</span><h3>Un paseo por Alcolea</h3><span class="text-genre">Diario de una experiencia</span></div>
+            </div>
+          </div>
+          <details class="practice-content">
+            <summary class="read-summary">Leer el texto y practicar</summary>
+            <p class="reading-label">Lee como si estuvieras recordando tu propia excursión.</p>
+            <div class="reading-text ">
+              <p>El jueves dimos un paseo por Alcolea para observar nuestro entorno. Salimos del colegio en grupo y seguimos las indicaciones de los adultos. Primero nos fijamos en las señales y en los pasos de peatones. Después observamos los árboles y las fachadas de las casas.</p>
+              <p>En una parada, anotamos sonidos que escuchábamos: pájaros, conversaciones y algunos vehículos. También dibujamos una planta que crecía junto a una pared. No la arrancamos, porque queríamos respetar el lugar.</p>
+              <p>Al regresar, compartimos nuestras notas. Cada equipo contó algo diferente. Descubrimos que incluso un recorrido conocido puede convertirse en una aventura si miramos con atención.</p>
+            </div>
+            <h4>Compruebo lo que he leído</h4>
+            <div class="quiz" role="group" aria-labelledby="q-5-5-1">
+              <p class="quiz-prompt" id="q-5-5-1">1. ¿Qué observaron primero?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Unas montañas lejanas.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">Señales y pasos de peatones.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Los dibujos de la biblioteca.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="quiz" role="group" aria-labelledby="q-5-5-2">
+              <p class="quiz-prompt" id="q-5-5-2">2. ¿Qué hicieron con la planta?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">La dibujaron sin arrancarla.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">La llevaron al colegio.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">La pisaron.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="quiz" role="group" aria-labelledby="q-5-5-3">
+              <p class="quiz-prompt" id="q-5-5-3">3. ¿Qué descubrieron al compartir sus notas?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Que no habían visto nada interesante.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Que todos habían anotado lo mismo.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">Que cada equipo se había fijado en cosas distintas.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="oral-task"><strong>Mi reto de lectura:</strong> Cuenta un paseo que recuerdes y describe algo que observaste.</div>
+            <div class="done-area">
+              <button type="button" class="reset-quiz quiet-btn">Repetir preguntas</button>
+              <button type="button" class="done-btn" aria-pressed="false">He practicado</button>
+            </div>
+          </details>
+        </article>
+        <div class="block-end"><span class="progress-caption" data-count="5">0 de 5 prácticas</span><a href="#indice">Mis bloques de lectura</a></div>
+      </details>
+      <!-- BLOQUE 6: LNL2.6 -->
+      <details class="reading-block" id="bloque-6">
+        <summary><span class="block-num">6</span><span>Leemos para descubrir</span></summary>
+        <div class="block-meta"><span class="block-focus">Textos informativos, vocabulario y búsqueda de datos</span><a href="/recursos/segundo/lengua2/lectura-informativa/">LNL2.6</a></div>
+        <nav class="practice-list" aria-label="Lecturas del bloque 6">
+          <a href="#practica-6-1">6.1 Las abejas y las flores</a>
+          <a href="#practica-6-2">6.2 Un viaje por el espacio</a>
+          <a href="#practica-6-3">6.3 El olivo de Andalucía</a>
+          <a href="#practica-6-4">6.4 ¿Por qué flotan algunos objetos?</a>
+          <a href="#practica-6-5">6.5 Del papel usado al papel nuevo</a>
+        </nav>
+        <article class="practice" id="practica-6-1" data-practice="6-1">
+          <div class="practice-head">
+            <div class="practice-title">
+              <span class="practice-icon" aria-hidden="true">🐝</span>
+              <div><span class="practice-no">Lectura 6.1 · 100 palabras</span><h3>Las abejas y las flores</h3><span class="text-genre">Texto informativo</span></div>
+            </div>
+          </div>
+          <details class="practice-content">
+            <summary class="read-summary">Leer el texto y practicar</summary>
+            <p class="reading-label">Lee cada apartado y busca su idea principal.</p>
+            <div class="reading-text ">
+              <p>Las abejas visitan las flores para recoger néctar y polen. El néctar es un líquido dulce que les sirve de alimento. El polen contiene unos granos muy pequeños.</p>
+              <p>Cuando una abeja se posa sobre una flor, algunos granos de polen se quedan pegados a su cuerpo. Al visitar otra flor, puede transportar esos granos. Este proceso se llama polinización y ayuda a muchas plantas a producir frutos y semillas.</p>
+              <p>En jardines y huertos podemos favorecer la presencia de abejas plantando flores variadas. También debemos observarlas con respeto y sin molestarlas. Estos pequeños animales desempeñan una tarea importante en la naturaleza.</p>
+            </div>
+            <h4>Compruebo lo que he leído</h4>
+            <div class="quiz" role="group" aria-labelledby="q-6-1-1">
+              <p class="quiz-prompt" id="q-6-1-1">1. ¿Qué recogen las abejas en las flores?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Piedras y hojas.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">Néctar y polen.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Agua y arena.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="quiz" role="group" aria-labelledby="q-6-1-2">
+              <p class="quiz-prompt" id="q-6-1-2">2. ¿Cómo pueden transportar el polen?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">En una cesta de papel.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">Pegado a su cuerpo.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Dentro de las semillas.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="quiz" role="group" aria-labelledby="q-6-1-3">
+              <p class="quiz-prompt" id="q-6-1-3">3. ¿Por qué es importante la polinización?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Hace que todas las flores sean amarillas.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">Ayuda a muchas plantas a producir frutos y semillas.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Impide que crezcan las plantas.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="oral-task"><strong>Mi reto de lectura:</strong> Explica la palabra polinización usando tus propias palabras.</div>
+            <div class="done-area">
+              <button type="button" class="reset-quiz quiet-btn">Repetir preguntas</button>
+              <button type="button" class="done-btn" aria-pressed="false">He practicado</button>
+            </div>
+          </details>
+        </article>
+        <article class="practice" id="practica-6-2" data-practice="6-2">
+          <div class="practice-head">
+            <div class="practice-title">
+              <span class="practice-icon" aria-hidden="true">🌍</span>
+              <div><span class="practice-no">Lectura 6.2 · 116 palabras</span><h3>Un viaje por el espacio</h3><span class="text-genre">Texto informativo</span></div>
+            </div>
+          </div>
+          <details class="practice-content">
+            <summary class="read-summary">Leer el texto y practicar</summary>
+            <p class="reading-label">Detente al acabar cada párrafo y resume lo que has leído.</p>
+            <div class="reading-text ">
+              <p>La Tierra es el planeta en el que vivimos. Gira sobre sí misma y tarda aproximadamente un día en completar una vuelta. Este movimiento produce la sucesión del día y la noche: cuando nuestra parte del planeta mira hacia el Sol, es de día.</p>
+              <p>La Tierra también se mueve alrededor del Sol. Tarda aproximadamente un año en completar ese recorrido.</p>
+              <p>La Luna es el satélite natural de la Tierra. No produce luz propia, sino que refleja la luz que recibe del Sol. Desde nuestro planeta podemos ver distintas partes de su zona iluminada. Por eso, a lo largo del mes, parece cambiar de forma. Observar el cielo durante varias noches nos ayuda a descubrir estos cambios.</p>
+            </div>
+            <h4>Compruebo lo que he leído</h4>
+            <div class="quiz" role="group" aria-labelledby="q-6-2-1">
+              <p class="quiz-prompt" id="q-6-2-1">1. ¿Cuánto tarda la Tierra en girar sobre sí misma?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Un mes.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">Aproximadamente un día.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Un año.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="quiz" role="group" aria-labelledby="q-6-2-2">
+              <p class="quiz-prompt" id="q-6-2-2">2. ¿De dónde procede la luz que refleja la Luna?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">De la propia Luna.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">Del Sol.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">De las estrellas de papel.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="quiz" role="group" aria-labelledby="q-6-2-3">
+              <p class="quiz-prompt" id="q-6-2-3">3. ¿Por qué parece cambiar de forma la Luna?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Cambia de tamaño cada noche.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">Vemos distintas partes de su zona iluminada.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Se rompe y vuelve a unirse.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="oral-task"><strong>Mi reto de lectura:</strong> Explica la diferencia entre la vuelta de la Tierra sobre sí misma y su vuelta alrededor del Sol.</div>
+            <div class="done-area">
+              <button type="button" class="reset-quiz quiet-btn">Repetir preguntas</button>
+              <button type="button" class="done-btn" aria-pressed="false">He practicado</button>
+            </div>
+          </details>
+        </article>
+        <article class="practice" id="practica-6-3" data-practice="6-3">
+          <div class="practice-head">
+            <div class="practice-title">
+              <span class="practice-icon" aria-hidden="true">🫒</span>
+              <div><span class="practice-no">Lectura 6.3 · 125 palabras</span><h3>El olivo de Andalucía</h3><span class="text-genre">Texto informativo</span></div>
+            </div>
+          </div>
+          <details class="practice-content">
+            <summary class="read-summary">Leer el texto y practicar</summary>
+            <p class="reading-label">Identifica los datos sobre el árbol y su fruto.</p>
+            <div class="reading-text ">
+              <p>El olivo es un árbol muy conocido en Andalucía. Tiene un tronco que puede hacerse grueso y retorcido con los años. Sus hojas son estrechas y tienen un color verde grisáceo. El olivo puede vivir muchos años y está adaptado a los veranos secos.</p>
+              <p>Su fruto se llama aceituna. Las aceitunas se recogen cuando alcanzan el estado adecuado para su uso. Algunas se preparan para comer y otras se llevan a la almazara. Allí se obtiene el aceite de oliva mediante un proceso de trituración y separación.</p>
+              <p>El aceite se utiliza en muchas recetas. Los olivares forman parte de numerosos paisajes andaluces y del trabajo de muchas familias. Cuidar el suelo y los seres vivos que habitan en ellos es importante para conservar ese entorno.</p>
+            </div>
+            <h4>Compruebo lo que he leído</h4>
+            <div class="quiz" role="group" aria-labelledby="q-6-3-1">
+              <p class="quiz-prompt" id="q-6-3-1">1. ¿Cómo se llama el fruto del olivo?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Almendra.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Bellota.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">Aceituna.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="quiz" role="group" aria-labelledby="q-6-3-2">
+              <p class="quiz-prompt" id="q-6-3-2">2. ¿Dónde se obtiene el aceite de oliva?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">En la almazara.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">En la biblioteca.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">En la panadería.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="quiz" role="group" aria-labelledby="q-6-3-3">
+              <p class="quiz-prompt" id="q-6-3-3">3. ¿Qué tema explica principalmente el texto?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Los tipos de animales domésticos.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">El olivo, sus frutos y su importancia.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Cómo hacer un dibujo del mar.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="oral-task"><strong>Mi reto de lectura:</strong> Busca en un diccionario la palabra almazara y compara su significado con el texto.</div>
+            <div class="done-area">
+              <button type="button" class="reset-quiz quiet-btn">Repetir preguntas</button>
+              <button type="button" class="done-btn" aria-pressed="false">He practicado</button>
+            </div>
+          </details>
+        </article>
+        <article class="practice" id="practica-6-4" data-practice="6-4">
+          <div class="practice-head">
+            <div class="practice-title">
+              <span class="practice-icon" aria-hidden="true">🛶</span>
+              <div><span class="practice-no">Lectura 6.4 · 135 palabras</span><h3>¿Por qué flotan algunos objetos?</h3><span class="text-genre">Texto explicativo</span></div>
+            </div>
+          </div>
+          <details class="practice-content">
+            <summary class="read-summary">Leer el texto y practicar</summary>
+            <p class="reading-label">Lee las palabras densidad y superficie con calma.</p>
+            <div class="reading-text ">
+              <p>Cuando dejamos un objeto en el agua, puede flotar o hundirse. Una pieza pequeña de metal macizo suele hundirse, mientras que muchos trozos de madera flotan. No depende únicamente del tamaño ni del peso del objeto.</p>
+              <p>La densidad relaciona la masa de un material con el espacio que ocupa. Además, la forma de un objeto puede cambiar su comportamiento en el agua. Un barco de metal puede flotar porque su estructura contiene mucho espacio con aire y desplaza agua suficiente para sostenerse.</p>
+              <p>Podemos observarlo con dos trozos iguales de plastilina. Si hacemos una bola compacta, normalmente se hunde. Si damos al otro trozo forma de cuenco ancho y hueco, puede flotar. La prueba funciona mejor si no entra agua dentro del cuenco. Así descubrimos que una misma cantidad de material puede comportarse de forma distinta.</p>
+            </div>
+            <h4>Compruebo lo que he leído</h4>
+            <div class="quiz" role="group" aria-labelledby="q-6-4-1">
+              <p class="quiz-prompt" id="q-6-4-1">1. ¿Qué puede hacer un trozo de plastilina con forma de cuenco?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Convertirse en madera.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">Flotar si su forma es adecuada.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Desaparecer siempre.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="quiz" role="group" aria-labelledby="q-6-4-2">
+              <p class="quiz-prompt" id="q-6-4-2">2. ¿Qué debe evitarse en la prueba?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">Que entre agua en el cuenco.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Que los trozos sean iguales.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Que haya agua en el recipiente.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="quiz" role="group" aria-labelledby="q-6-4-3">
+              <p class="quiz-prompt" id="q-6-4-3">3. ¿Qué nos ayuda a descubrir la prueba?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Que todos los objetos flotan.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Que el peso es lo único importante.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">Que la forma influye en la flotación.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="oral-task"><strong>Mi reto de lectura:</strong> Explica qué cambiarías en la forma de la plastilina para intentar que flote.</div>
+            <div class="done-area">
+              <button type="button" class="reset-quiz quiet-btn">Repetir preguntas</button>
+              <button type="button" class="done-btn" aria-pressed="false">He practicado</button>
+            </div>
+          </details>
+        </article>
+        <article class="practice" id="practica-6-5" data-practice="6-5">
+          <div class="practice-head">
+            <div class="practice-title">
+              <span class="practice-icon" aria-hidden="true">♻️</span>
+              <div><span class="practice-no">Lectura 6.5 · 148 palabras</span><h3>Del papel usado al papel nuevo</h3><span class="text-genre">Texto informativo</span></div>
+            </div>
+          </div>
+          <details class="practice-content">
+            <summary class="read-summary">Leer el texto y practicar</summary>
+            <p class="reading-label">Localiza las etapas del proceso antes de contarlas.</p>
+            <div class="reading-text ">
+              <p>El papel se fabrica principalmente con fibras vegetales. Cuando utilizamos una hoja por las dos caras y después la depositamos en el contenedor adecuado, podemos contribuir a que esas fibras se aprovechen de nuevo.</p>
+              <p>En las instalaciones de reciclaje, el papel y el cartón se clasifican y se mezclan con agua para obtener una pasta. Durante el proceso se retiran materiales que no sirven, como algunos plásticos y grapas. Según el tipo de papel que se quiera producir, también se eliminan parte de las tintas y otras impurezas.</p>
+              <p>Después, la pasta se extiende, se prensa y se seca hasta formar nuevas hojas. El papel reciclado puede emplearse en cajas, cuadernos y muchos otros productos. Reciclar no evita todos los gastos de agua y energía, pero permite aprovechar materiales que de otro modo se desecharían. Por eso también conviene reducir el consumo y reutilizar las hojas cuando sea posible.</p>
+            </div>
+            <h4>Compruebo lo que he leído</h4>
+            <div class="quiz" role="group" aria-labelledby="q-6-5-1">
+              <p class="quiz-prompt" id="q-6-5-1">1. ¿Qué se obtiene al mezclar el papel con agua?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">Una pasta.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Una piedra.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Una tela.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="quiz" role="group" aria-labelledby="q-6-5-2">
+              <p class="quiz-prompt" id="q-6-5-2">2. ¿Qué hacen después con la pasta?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">La guardan sin usar.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">La mezclan con juguetes.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">La extienden, prensan y secan.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="quiz" role="group" aria-labelledby="q-6-5-3">
+              <p class="quiz-prompt" id="q-6-5-3">3. ¿Qué recomienda el texto además de reciclar?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">Reducir el consumo y reutilizar.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Usar una hoja nueva para cada palabra.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Mezclar el papel con restos de comida.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="oral-task"><strong>Mi reto de lectura:</strong> Cuenta tres etapas del reciclaje de papel por orden.</div>
+            <div class="done-area">
+              <button type="button" class="reset-quiz quiet-btn">Repetir preguntas</button>
+              <button type="button" class="done-btn" aria-pressed="false">He practicado</button>
+            </div>
+          </details>
+        </article>
+        <div class="block-end"><span class="progress-caption" data-count="6">0 de 5 prácticas</span><a href="#indice">Mis bloques de lectura</a></div>
+      </details>
+      <!-- BLOQUE 7: LNL2.7 -->
+      <details class="reading-block" id="bloque-7">
+        <summary><span class="block-num">7</span><span>Disfrutamos de la poesía</span></summary>
+        <div class="block-meta"><span class="block-focus">Versos, rimas, adivinanzas y lectura expresiva</span><a href="/recursos/segundo/lengua2/juegos-palabras/">LNL2.7</a></div>
+        <nav class="practice-list" aria-label="Lecturas del bloque 7">
+          <a href="#practica-7-1">7.1 El reloj de la mañana</a>
+          <a href="#practica-7-2">7.2 El viento y la cometa</a>
+          <a href="#practica-7-3">7.3 Tres misterios en verso</a>
+          <a href="#practica-7-4">7.4 La canción del río</a>
+          <a href="#practica-7-5">7.5 La estrella que quería bajar</a>
+        </nav>
+        <article class="practice" id="practica-7-1" data-practice="7-1">
+          <div class="practice-head">
+            <div class="practice-title">
+              <span class="practice-icon" aria-hidden="true">⏰</span>
+              <div><span class="practice-no">Lectura 7.1 · 59 palabras</span><h3>El reloj de la mañana</h3><span class="text-genre">Poema</span></div>
+            </div>
+          </div>
+          <details class="practice-content">
+            <summary class="read-summary">Leer el texto y practicar</summary>
+            <p class="reading-label">Recita con ritmo sin hacer una pausa larga al final de cada verso.</p>
+            <div class="reading-text poem">
+              <p>El reloj de la mañana
+llama al sol desde el balcón,
+y la luz por la ventana
+se convierte en canción.</p>
+              <p>En la calle un pajarillo
+busca migas de mi pan,
+y a la sombra del pasillo
+mis zapatos listos están.</p>
+              <p>La mochila me acompaña,
+y mi libro quiere hablar.
+Cada día hay una hazaña:
+¡cuántas cosas por contar!</p>
+            </div>
+            <h4>Compruebo lo que he leído</h4>
+            <div class="quiz" role="group" aria-labelledby="q-7-1-1">
+              <p class="quiz-prompt" id="q-7-1-1">1. ¿Qué objeto llama al sol en el poema?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">El reloj.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">El zapato.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">La mochila.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="quiz" role="group" aria-labelledby="q-7-1-2">
+              <p class="quiz-prompt" id="q-7-1-2">2. ¿Con qué palabra rima balcón?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Ventana.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">Canción.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Pasillo.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="quiz" role="group" aria-labelledby="q-7-1-3">
+              <p class="quiz-prompt" id="q-7-1-3">3. ¿Qué momento del día evoca el poema?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">La hora de cenar.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">La noche al dormir.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">La mañana antes de ir a clase.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="oral-task"><strong>Mi reto de lectura:</strong> Recita la primera estrofa dos veces, variando la expresión.</div>
+            <div class="done-area">
+              <button type="button" class="reset-quiz quiet-btn">Repetir preguntas</button>
+              <button type="button" class="done-btn" aria-pressed="false">He practicado</button>
+            </div>
+          </details>
+        </article>
+        <article class="practice" id="practica-7-2" data-practice="7-2">
+          <div class="practice-head">
+            <div class="practice-title">
+              <span class="practice-icon" aria-hidden="true">🪁</span>
+              <div><span class="practice-no">Lectura 7.2 · 68 palabras</span><h3>El viento y la cometa</h3><span class="text-genre">Poema narrativo</span></div>
+            </div>
+          </div>
+          <details class="practice-content">
+            <summary class="read-summary">Leer el texto y practicar</summary>
+            <p class="reading-label">Lee dando más fuerza a las exclamaciones.</p>
+            <div class="reading-text poem">
+              <p>Una cometa amarilla
+quiso subir hasta el cielo,
+voló sobre una sombrilla
+y saludó a un viejo abuelo.</p>
+              <p>El viento sopló contento,
+la cuerda se puso a bailar.
+¡Qué divertido momento!
+¡Qué ganas de navegar!</p>
+              <p>Cuando la tarde caía,
+la cometa regresó.
+Entre las manos de Lucía
+muy despacio descansó.</p>
+              <p>Mañana, si sopla el viento,
+volverá a subir al sol.
+Guardará en su movimiento
+un recuerdo de color.</p>
+            </div>
+            <h4>Compruebo lo que he leído</h4>
+            <div class="quiz" role="group" aria-labelledby="q-7-2-1">
+              <p class="quiz-prompt" id="q-7-2-1">1. ¿De qué color es la cometa?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">Amarilla.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Azul.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Roja.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="quiz" role="group" aria-labelledby="q-7-2-2">
+              <p class="quiz-prompt" id="q-7-2-2">2. ¿Quién la recoge al caer la tarde?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">Lucía.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">El abuelo.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Un pájaro.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="quiz" role="group" aria-labelledby="q-7-2-3">
+              <p class="quiz-prompt" id="q-7-2-3">3. ¿Qué palabras riman en la segunda estrofa?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Viento y cuerda.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Contento y bailar.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">Bailar y navegar.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="oral-task"><strong>Mi reto de lectura:</strong> Recita la segunda estrofa con alegría y la tercera con calma.</div>
+            <div class="done-area">
+              <button type="button" class="reset-quiz quiet-btn">Repetir preguntas</button>
+              <button type="button" class="done-btn" aria-pressed="false">He practicado</button>
+            </div>
+          </details>
+        </article>
+        <article class="practice" id="practica-7-3" data-practice="7-3">
+          <div class="practice-head">
+            <div class="practice-title">
+              <span class="practice-icon" aria-hidden="true">❓</span>
+              <div><span class="practice-no">Lectura 7.3 · 60 palabras</span><h3>Tres misterios en verso</h3><span class="text-genre">Adivinanzas</span></div>
+            </div>
+          </div>
+          <details class="practice-content">
+            <summary class="read-summary">Leer el texto y practicar</summary>
+            <p class="reading-label">Lee cada adivinanza completa antes de intentar resolverla.</p>
+            <div class="reading-text poem">
+              <p>Voy por el cielo sin alas,
+vestida de blanco o gris.
+A veces tapo la luna
+y a veces lluevo sobre ti.</p>
+              <p>Tengo hojas y no soy árbol,
+cuento historias sin hablar.
+Si me abres con cuidado,
+a otros mundos puedes viajar.</p>
+              <p>Tengo dos manos delgadas
+que no pueden aplaudir.
+Doy vueltas durante el día
+y te aviso cuándo dormir.</p>
+            </div>
+            <h4>Compruebo lo que he leído</h4>
+            <div class="quiz" role="group" aria-labelledby="q-7-3-1">
+              <p class="quiz-prompt" id="q-7-3-1">1. ¿Qué es el primer misterio?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">Una nube.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Una montaña.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Una mariposa.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="quiz" role="group" aria-labelledby="q-7-3-2">
+              <p class="quiz-prompt" id="q-7-3-2">2. ¿Qué es el segundo misterio?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Una silla.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Un árbol.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">Un libro.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="quiz" role="group" aria-labelledby="q-7-3-3">
+              <p class="quiz-prompt" id="q-7-3-3">3. ¿Qué es el tercer misterio?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Una puerta.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">Un reloj.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Un lápiz.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="oral-task"><strong>Mi reto de lectura:</strong> Inventa una adivinanza de cuatro versos sobre un objeto del aula.</div>
+            <div class="done-area">
+              <button type="button" class="reset-quiz quiet-btn">Repetir preguntas</button>
+              <button type="button" class="done-btn" aria-pressed="false">He practicado</button>
+            </div>
+          </details>
+        </article>
+        <article class="practice" id="practica-7-4" data-practice="7-4">
+          <div class="practice-head">
+            <div class="practice-title">
+              <span class="practice-icon" aria-hidden="true">🌊</span>
+              <div><span class="practice-no">Lectura 7.4 · 80 palabras</span><h3>La canción del río</h3><span class="text-genre">Poema</span></div>
+            </div>
+          </div>
+          <details class="practice-content">
+            <summary class="read-summary">Leer el texto y practicar</summary>
+            <p class="reading-label">Lee en voz alta intentando reproducir el ritmo del agua.</p>
+            <div class="reading-text poem">
+              <p>Corre, río, entre las piedras,
+lleva espuma y claridad.
+Pasa junto a las adelfas,
+cruza el campo y la ciudad.</p>
+              <p>En tu orilla canta el mirlo,
+en el puente hay un balcón.
+Quien se sienta para oírlo
+oye el agua y su canción.</p>
+              <p>No te arrojo ni un papel,
+ni una lata, ni un botón.
+Quiero verte siempre limpio,
+quiero oír tu alegre son.</p>
+              <p>Corre, río, sigue andando,
+lleva vida hasta el final.
+Nos iremos recordando
+que cuidarte es esencial.</p>
+            </div>
+            <h4>Compruebo lo que he leído</h4>
+            <div class="quiz" role="group" aria-labelledby="q-7-4-1">
+              <p class="quiz-prompt" id="q-7-4-1">1. ¿Qué animal canta en la orilla?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">El caballo.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">La rana.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">El mirlo.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="quiz" role="group" aria-labelledby="q-7-4-2">
+              <p class="quiz-prompt" id="q-7-4-2">2. ¿Qué desea quien habla en el poema?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">Que el río se mantenga limpio.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Que desaparezca el agua.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Que el río deje de correr.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="quiz" role="group" aria-labelledby="q-7-4-3">
+              <p class="quiz-prompt" id="q-7-4-3">3. ¿Qué enseñanza transmite el poema?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Debemos echar papeles al agua.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Solo importa escuchar canciones.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">Debemos cuidar los ríos.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="oral-task"><strong>Mi reto de lectura:</strong> Repite la tercera estrofa como si quisieras convencer a alguien.</div>
+            <div class="done-area">
+              <button type="button" class="reset-quiz quiet-btn">Repetir preguntas</button>
+              <button type="button" class="done-btn" aria-pressed="false">He practicado</button>
+            </div>
+          </details>
+        </article>
+        <article class="practice" id="practica-7-5" data-practice="7-5">
+          <div class="practice-head">
+            <div class="practice-title">
+              <span class="practice-icon" aria-hidden="true">⭐</span>
+              <div><span class="practice-no">Lectura 7.5 · 104 palabras</span><h3>La estrella que quería bajar</h3><span class="text-genre">Diálogo teatral</span></div>
+            </div>
+          </div>
+          <details class="practice-content">
+            <summary class="read-summary">Leer el texto y practicar</summary>
+            <p class="reading-label">Reparte los personajes y lee respetando los turnos.</p>
+            <div class="reading-text ">
+              <p>NARRADOR: Una estrella miraba desde el cielo una fiesta en la plaza del pueblo. Quería bajar para escuchar la música.</p>
+              <p>ESTRELLA: ¿Podré bailar con los niños?</p>
+              <p>LUNA: Si bajas, ¿quién iluminará este rincón del cielo?</p>
+              <p>ESTRELLA: No lo había pensado. Pero me gustaría conocer sus canciones.</p>
+              <p>LUNA: Podemos escuchar desde aquí. Cuando el viento sople, traerá algunas notas de la música.</p>
+              <p>NARRADOR: La estrella se quedó en su sitio. A medianoche, una niña miró hacia arriba.</p>
+              <p>NIÑA: ¡Qué bonita está esa estrella!</p>
+              <p>ESTRELLA: Ahora sé que también puedo acompañar la fiesta desde lejos.</p>
+              <p>NARRADOR: La luna sonrió y la estrella brilló un poco más.</p>
+            </div>
+            <h4>Compruebo lo que he leído</h4>
+            <div class="quiz" role="group" aria-labelledby="q-7-5-1">
+              <p class="quiz-prompt" id="q-7-5-1">1. ¿Qué quería hacer la estrella?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">Bajar a la fiesta.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Esconderse del viento.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Apagar la luna.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="quiz" role="group" aria-labelledby="q-7-5-2">
+              <p class="quiz-prompt" id="q-7-5-2">2. ¿Qué le propone la luna?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Cerrar los ojos todo el día.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Salir corriendo.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">Escuchar la música desde el cielo.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="quiz" role="group" aria-labelledby="q-7-5-3">
+              <p class="quiz-prompt" id="q-7-5-3">3. ¿Qué descubre la estrella al final?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">Que puede acompañar la fiesta desde lejos.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Que debe dejar de brillar.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Que nadie la puede ver.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="oral-task"><strong>Mi reto de lectura:</strong> Representa la escena con dos compañeros o familiares.</div>
+            <div class="done-area">
+              <button type="button" class="reset-quiz quiet-btn">Repetir preguntas</button>
+              <button type="button" class="done-btn" aria-pressed="false">He practicado</button>
+            </div>
+          </details>
+        </article>
+        <div class="block-end"><span class="progress-caption" data-count="7">0 de 5 prácticas</span><a href="#indice">Mis bloques de lectura</a></div>
+      </details>
+      <!-- BLOQUE 8: LNL2.8 -->
+      <details class="reading-block" id="bloque-8">
+        <summary><span class="block-num">8</span><span>Leemos todo tipo de textos</span></summary>
+        <div class="block-meta"><span class="block-focus">Noticias, instrucciones, relatos y lectura autónoma</span><a href="/recursos/segundo/lengua2/escritura-creativa/">LNL2.8</a></div>
+        <nav class="practice-list" aria-label="Lecturas del bloque 8">
+          <a href="#practica-8-1">8.1 Un jardín de lectura en el patio</a>
+          <a href="#practica-8-2">8.2 Un marcapáginas para tu libro</a>
+          <a href="#practica-8-3">8.3 Dos textos sobre el mismo animal</a>
+          <a href="#practica-8-4">8.4 La bicicleta de segunda mano</a>
+          <a href="#practica-8-5">8.5 El libro que dejó una pregunta</a>
+        </nav>
+        <article class="practice" id="practica-8-1" data-practice="8-1">
+          <div class="practice-head">
+            <div class="practice-title">
+              <span class="practice-icon" aria-hidden="true">🪴</span>
+              <div><span class="practice-no">Lectura 8.1 · 139 palabras</span><h3>Un jardín de lectura en el patio</h3><span class="text-genre">Noticia escolar ficticia</span></div>
+            </div>
+          </div>
+          <details class="practice-content">
+            <summary class="read-summary">Leer el texto y practicar</summary>
+            <p class="reading-label">Lee primero el titular y luego localiza qué, quién, cuándo y dónde.</p>
+            <div class="reading-text ">
+              <p>El alumnado de segundo estrena un rincón de lectura al aire libre</p>
+              <p>El pasado viernes, los alumnos de segundo inauguraron un nuevo espacio de lectura en el patio de su colegio. La iniciativa comenzó después de que varios niños propusieran aprovechar una zona tranquila que había junto a los árboles.</p>
+              <p>Durante dos semanas, los equipos prepararon carteles, ordenaron los libros y decoraron unas cajas para transportarlos. Las familias colaboraron aportando algunos cuentos en buen estado. En la inauguración, varios alumnos leyeron fragmentos de sus libros favoritos a los compañeros de otras clases.</p>
+              <p>El rincón se utilizará durante los recreos en los días de buen tiempo. Cada grupo deberá cuidar los libros y devolverlos a las cajas al terminar. Según la clase, el objetivo es disfrutar de la lectura en compañía y hacer que más niños se animen a participar.</p>
+            </div>
+            <h4>Compruebo lo que he leído</h4>
+            <div class="quiz" role="group" aria-labelledby="q-8-1-1">
+              <p class="quiz-prompt" id="q-8-1-1">1. ¿Qué inauguraron el viernes?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">Un rincón de lectura en el patio.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Un comedor nuevo.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Una piscina.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="quiz" role="group" aria-labelledby="q-8-1-2">
+              <p class="quiz-prompt" id="q-8-1-2">2. ¿Cómo colaboraron las familias?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Quitaron los árboles.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">Aportaron cuentos en buen estado.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Vendieron los libros.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="quiz" role="group" aria-labelledby="q-8-1-3">
+              <p class="quiz-prompt" id="q-8-1-3">3. ¿Cuál es la finalidad principal de la noticia?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">Informar de una actividad escolar.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Enseñar a doblar papel.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Contar una aventura imaginaria de dragones.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="oral-task"><strong>Mi reto de lectura:</strong> Resume la noticia indicando qué ocurrió, dónde y quién participó.</div>
+            <div class="done-area">
+              <button type="button" class="reset-quiz quiet-btn">Repetir preguntas</button>
+              <button type="button" class="done-btn" aria-pressed="false">He practicado</button>
+            </div>
+          </details>
+        </article>
+        <article class="practice" id="practica-8-2" data-practice="8-2">
+          <div class="practice-head">
+            <div class="practice-title">
+              <span class="practice-icon" aria-hidden="true">✂️</span>
+              <div><span class="practice-no">Lectura 8.2 · 135 palabras</span><h3>Un marcapáginas para tu libro</h3><span class="text-genre">Texto instructivo</span></div>
+            </div>
+          </div>
+          <details class="practice-content">
+            <summary class="read-summary">Leer el texto y practicar</summary>
+            <p class="reading-label">Lee las instrucciones completas antes de empezar.</p>
+            <div class="reading-text ">
+              <p>Materiales: cartulina, lápiz, regla, colores y tijeras escolares. Pide ayuda si necesitas utilizar las tijeras.</p>
+              <p>1. Dibuja sobre la cartulina un rectángulo de cinco centímetros de ancho y quince de largo. Utiliza la regla para que los lados queden rectos.</p>
+              <p>2. Recorta el rectángulo con cuidado siguiendo las líneas. Si quieres que las esquinas sean redondeadas, dibuja primero una curva suave en cada una.</p>
+              <p>3. Elige un dibujo relacionado con tu libro favorito y decora una de las caras. En la otra, escribe una frase breve que te anime a leer.</p>
+              <p>4. Comprueba que los colores estén secos antes de colocar el marcapáginas entre las hojas del libro.</p>
+              <p>5. Cuando termines de leer, déjalo en la página donde te has quedado. Así podrás continuar la historia otro día sin doblar las esquinas de las hojas.</p>
+            </div>
+            <h4>Compruebo lo que he leído</h4>
+            <div class="quiz" role="group" aria-labelledby="q-8-2-1">
+              <p class="quiz-prompt" id="q-8-2-1">1. ¿Para qué se usa la regla?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">Para dibujar los lados rectos.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Para pintar la cartulina.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Para abrir el libro.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="quiz" role="group" aria-labelledby="q-8-2-2">
+              <p class="quiz-prompt" id="q-8-2-2">2. ¿Qué debes comprobar antes de usarlo?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">Que los colores estén secos.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Que el libro esté cerrado con llave.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Que la cartulina esté mojada.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="quiz" role="group" aria-labelledby="q-8-2-3">
+              <p class="quiz-prompt" id="q-8-2-3">3. ¿Cuál es la finalidad del texto?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Describir un personaje de cuento.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">Explicar cómo hacer y utilizar un marcapáginas.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Contar una noticia del colegio.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="oral-task"><strong>Mi reto de lectura:</strong> Explica los pasos sin mirar el texto y después comprueba si te has saltado alguno.</div>
+            <div class="done-area">
+              <button type="button" class="reset-quiz quiet-btn">Repetir preguntas</button>
+              <button type="button" class="done-btn" aria-pressed="false">He practicado</button>
+            </div>
+          </details>
+        </article>
+        <article class="practice" id="practica-8-3" data-practice="8-3">
+          <div class="practice-head">
+            <div class="practice-title">
+              <span class="practice-icon" aria-hidden="true">🐢</span>
+              <div><span class="practice-no">Lectura 8.3 · 131 palabras</span><h3>Dos textos sobre el mismo animal</h3><span class="text-genre">Lectura comparada</span></div>
+            </div>
+          </div>
+          <details class="practice-content">
+            <summary class="read-summary">Leer el texto y practicar</summary>
+            <p class="reading-label">Distingue lo que informa de lo que cuenta una historia inventada.</p>
+            <div class="reading-text ">
+              <p>TEXTO A. La tortuga terrestre</p>
+              <p>Las tortugas terrestres son reptiles. Su cuerpo está protegido por un caparazón que forma parte de su esqueleto. Muchas especies comen principalmente plantas, aunque la alimentación depende de la especie. No todas las tortugas viven en los mismos lugares ni necesitan los mismos cuidados. Si observamos una tortuga silvestre, debemos respetar su espacio y no llevarla a casa.</p>
+              <p>TEXTO B. El paseo de Tina</p>
+              <p>Tina era una tortuga que soñaba con conocer el otro lado del jardín. Una mañana inició su viaje y encontró una hoja enorme que le servía de sombrilla. Cuando llegó a la fuente, se hizo amiga de un caracol que quería visitar las flores. Los dos avanzaron despacio, contando historias durante el camino. Antes de regresar, prometieron repetir juntos aquella pequeña aventura.</p>
+            </div>
+            <h4>Compruebo lo que he leído</h4>
+            <div class="quiz" role="group" aria-labelledby="q-8-3-1">
+              <p class="quiz-prompt" id="q-8-3-1">1. ¿En qué texto se explica qué es el caparazón?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">En el texto A.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">En el texto B.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">En ninguno.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="quiz" role="group" aria-labelledby="q-8-3-2">
+              <p class="quiz-prompt" id="q-8-3-2">2. ¿Quién acompaña a Tina?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">Un caracol.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Una ardilla.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Una liebre.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="quiz" role="group" aria-labelledby="q-8-3-3">
+              <p class="quiz-prompt" id="q-8-3-3">3. ¿Qué diferencia hay entre los textos?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Los dos son instrucciones.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">A informa y B cuenta una historia inventada.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">A es un poema y B una noticia.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="oral-task"><strong>Mi reto de lectura:</strong> Cuenta un dato real de la tortuga y un suceso imaginario de Tina.</div>
+            <div class="done-area">
+              <button type="button" class="reset-quiz quiet-btn">Repetir preguntas</button>
+              <button type="button" class="done-btn" aria-pressed="false">He practicado</button>
+            </div>
+          </details>
+        </article>
+        <article class="practice" id="practica-8-4" data-practice="8-4">
+          <div class="practice-head">
+            <div class="practice-title">
+              <span class="practice-icon" aria-hidden="true">🚲</span>
+              <div><span class="practice-no">Lectura 8.4 · 148 palabras</span><h3>La bicicleta de segunda mano</h3><span class="text-genre">Relato</span></div>
+            </div>
+          </div>
+          <details class="practice-content">
+            <summary class="read-summary">Leer el texto y practicar</summary>
+            <p class="reading-label">Haz una primera lectura silenciosa y después otra en voz alta.</p>
+            <div class="reading-text ">
+              <p>A Marcos se le había quedado pequeña su bicicleta. Su padre propuso buscar otra que pudiera seguir usando durante unos años. El sábado visitaron un mercadillo de objetos de segunda mano. Allí encontraron una bicicleta azul con el sillín algo desgastado, pero de un tamaño adecuado.</p>
+              <p>Antes de comprarla, un adulto comprobó las ruedas, los frenos y el estado general de la bicicleta. En casa limpiaron el cuadro y ajustaron el sillín. Marcos también se puso el casco y practicó en un lugar seguro con su padre.</p>
+              <p>La bicicleta antigua todavía estaba en buen estado. Decidieron donarla para que otra familia pudiera aprovecharla. Marcos comprendió que no todo lo que dejamos de usar tiene que convertirse en basura. A veces basta con encontrar a alguien que lo necesite. Aquella tarde salió a pasear orgulloso de su bicicleta azul y de haber dado una nueva oportunidad a la anterior.</p>
+            </div>
+            <h4>Compruebo lo que he leído</h4>
+            <div class="quiz" role="group" aria-labelledby="q-8-4-1">
+              <p class="quiz-prompt" id="q-8-4-1">1. ¿Dónde encontraron la bicicleta azul?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">En un mercadillo de segunda mano.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">En la biblioteca.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">En un río.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="quiz" role="group" aria-labelledby="q-8-4-2">
+              <p class="quiz-prompt" id="q-8-4-2">2. ¿Qué comprobaron antes de comprarla?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">Las ruedas, los frenos y su estado general.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">El número de libros de la familia.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Solo el color del sillín.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="quiz" role="group" aria-labelledby="q-8-4-3">
+              <p class="quiz-prompt" id="q-8-4-3">3. ¿Qué idea principal transmite el relato?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">Reutilizar objetos puede beneficiar a otras personas y evitar residuos.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Todo lo usado debe tirarse.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Siempre debemos comprar objetos nuevos.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="oral-task"><strong>Mi reto de lectura:</strong> Explica qué podrías hacer con un juguete que ya no utilizas y está en buen estado.</div>
+            <div class="done-area">
+              <button type="button" class="reset-quiz quiet-btn">Repetir preguntas</button>
+              <button type="button" class="done-btn" aria-pressed="false">He practicado</button>
+            </div>
+          </details>
+        </article>
+        <article class="practice" id="practica-8-5" data-practice="8-5">
+          <div class="practice-head">
+            <div class="practice-title">
+              <span class="practice-icon" aria-hidden="true">📚</span>
+              <div><span class="practice-no">Lectura 8.5 · 171 palabras</span><h3>El libro que dejó una pregunta</h3><span class="text-genre">Cuento de final de curso</span></div>
+            </div>
+          </div>
+          <details class="practice-content">
+            <summary class="read-summary">Leer el texto y practicar</summary>
+            <p class="reading-label">Lee con expresión, haciendo pausas para imaginar la historia.</p>
+            <div class="reading-text ">
+              <p>El último día de clase, la maestra colocó un libro sobre la mesa y pidió a los alumnos que observaran su cubierta. Era un cuento de aventuras que habían leído durante el curso. En la última página, alguien había dejado una tarjeta con una pregunta: «¿Qué te gustaría descubrir este verano?».</p>
+              <p>Cada niño pensó en una respuesta. Amira quería aprender los nombres de las estrellas. Pablo deseaba conocer la historia de su pueblo. Julia soñaba con preparar un pequeño teatro para sus primos. La maestra les explicó que los libros podían acompañarlos en todas aquellas aventuras, aunque no estuvieran en el colegio.</p>
+              <p>Entre todos prepararon una lista de lecturas para las vacaciones. Algunos eligieron cuentos; otros prefirieron revistas, libros de animales o poemas. Antes de marcharse, dejaron sus recomendaciones en un mural para compartirlas con las demás clases.</p>
+              <p>Al salir al patio, Julia sonrió. Había comprendido que terminar el curso no significaba terminar de aprender. Cada libro podía abrir una nueva pregunta y cada pregunta podía conducir a una historia diferente.</p>
+            </div>
+            <h4>Compruebo lo que he leído</h4>
+            <div class="quiz" role="group" aria-labelledby="q-8-5-1">
+              <p class="quiz-prompt" id="q-8-5-1">1. ¿Qué había en la última página del libro?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Un dibujo de un castillo.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">Una tarjeta con una pregunta.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Un mapa del tesoro.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="quiz" role="group" aria-labelledby="q-8-5-2">
+              <p class="quiz-prompt" id="q-8-5-2">2. ¿Qué hicieron para compartir sus recomendaciones?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">Las dejaron en un mural.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Las escondieron en una caja.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Las guardaron sin enseñarlas.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="quiz" role="group" aria-labelledby="q-8-5-3">
+              <p class="quiz-prompt" id="q-8-5-3">3. ¿Qué comprende Julia al final?</p>
+              <div class="answer-list">
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Que ya no necesita leer nunca.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="false">Que todos deben leer el mismo cuento.</button>
+                <button type="button" class="answer-choice" aria-pressed="false" data-correct="true">Que puede seguir aprendiendo y leyendo durante las vacaciones.</button>
+              </div>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="oral-task"><strong>Mi reto de lectura:</strong> Elige un tipo de libro que quieras leer y explica por qué lo recomendarías.</div>
+            <div class="done-area">
+              <button type="button" class="reset-quiz quiet-btn">Repetir preguntas</button>
+              <button type="button" class="done-btn" aria-pressed="false">He practicado</button>
+            </div>
+          </details>
+        </article>
+        <div class="block-end"><span class="progress-caption" data-count="8">0 de 5 prácticas</span><a href="#indice">Mis bloques de lectura</a></div>
+      </details>
+    </div>
+  </main>
+  <!-- Pie institucional -->
+  <footer class="site-footer">
+<div class="footer-container">
+<div class="footer-junta">
+<img alt="Junta de Andalucía - Consejería de Educación" src="/img/junta-educacion.png"/>
+</div>
+<div class="footer-school">
+<p class="footer-school-name">
+            CEIP Joaquín Tena Artigas
+          </p>
+<p>
+            Alcolea · Córdoba
+          </p>
+<a href="https://blogsaverroes.juntadeandalucia.es/ceipjoaquintenaartigas/" rel="noopener noreferrer" target="_blank">
+            Web oficial del Centro
+            <span aria-hidden="true">
+              ↗
+            </span>
+</a>
+</div>
+</div>
+</footer>
+  <script src="/js/main.js" defer></script>
+  <script>
+    /* Tamaño de lectura, comprobación visual y marcas personales. */
+    (() => {
+      'use strict';
+      const shell = document.querySelector('.cartilla-shell');
+      const practices = [...shell.querySelectorAll('[data-practice]')];
+      const blocks = [...shell.querySelectorAll('.reading-block')];
+      const key = 'ceipjta-cartilla-2-progreso-v1';
+      const sizeKey = 'ceipjta-cartilla-2-tamano-v1';
+      let completed = new Set();
+      let storageOK = true;
+      try {
+        const saved = JSON.parse(localStorage.getItem(key) || '[]');
+        if (Array.isArray(saved)) completed = new Set(saved.filter(id => practices.some(p => p.dataset.practice === id)));
+      } catch (_) { storageOK = false; }
+      function note() {
+        if (!storageOK) document.getElementById('storage-note').textContent = 'Las marcas se conservan solo mientras esta página está abierta.';
+      }
+      function save() {
+        try { localStorage.setItem(key, JSON.stringify([...completed])); } catch (_) { storageOK = false; }
+        note();
+      }
+      function update() {
+        practices.forEach(p => {
+          const done = completed.has(p.dataset.practice);
+          const button = p.querySelector('.done-btn');
+          button.setAttribute('aria-pressed', String(done));
+          button.textContent = done ? '✓ He practicado' : 'He practicado';
+        });
+        blocks.forEach((b, i) => {
+          const pages = [...b.querySelectorAll('[data-practice]')];
+          const n = pages.filter(p => completed.has(p.dataset.practice)).length;
+          shell.querySelectorAll(`[data-count="${i+1}"]`).forEach(el => {el.textContent = `${n} de ${pages.length} prácticas`;});
+        });
+        const track = shell.querySelector('.progress-track');
+        track.setAttribute('aria-valuenow', String(completed.size));
+        track.querySelector('.progress-fill').style.width = `${100*completed.size/practices.length}%`;
+        document.getElementById('total-progress').textContent = `${completed.size} de ${practices.length} prácticas realizadas.`;
+      }
+      practices.forEach(p => p.querySelector('.done-btn').addEventListener('click', () => {
+        const id = p.dataset.practice;
+        if (completed.has(id)) completed.delete(id); else completed.add(id);
+        save(); update();
+      }));
+      document.getElementById('reset-progress').addEventListener('click', () => {
+        if (!completed.size || !window.confirm('¿Quieres borrar todas tus marcas de lectura?')) return;
+        completed.clear(); save(); update();
+      });
+      function setSize(size, persist) {
+        if (!['1.6','2','2.5'].includes(size)) size = '1.6';
+        shell.style.setProperty('--reading', size + 'rem');
+        shell.querySelectorAll('.size-btn').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.size === size)));
+        if (persist) {try {localStorage.setItem(sizeKey,size);} catch (_) {}}
+      }
+      let size = '1.6';
+      try {size = localStorage.getItem(sizeKey) || size;} catch (_) {}
+      setSize(size,false);
+      shell.querySelectorAll('.size-btn').forEach(b => b.addEventListener('click', () => setSize(b.dataset.size,true)));
+      shell.querySelectorAll('.quiz').forEach(q => {
+        q.querySelectorAll('.answer-choice').forEach(button => button.addEventListener('click', () => {
+          q.querySelectorAll('.answer-choice').forEach(b => {b.classList.remove('correct','wrong'); b.setAttribute('aria-pressed','false');});
+          button.setAttribute('aria-pressed','true');
+          const correct = button.dataset.correct === 'true';
+          button.classList.add(correct ? 'correct' : 'wrong');
+          q.querySelector('.feedback').textContent = correct ? '¡Muy bien!' : 'Vuelve a leer el texto y prueba otra vez.';
+        }));
+      });
+      /* Tipo de letra y repetición de las preguntas. */
+      const fontKey = 'ceipjta-cartilla-2-fuente-v1';
+      function setFont(font, persist) {
+        if (!['escolar','imprenta'].includes(font)) font = 'escolar';
+        shell.dataset.font = font;
+        shell.querySelectorAll('.font-btn').forEach(b => b.setAttribute('aria-pressed',String(b.dataset.font === font)));
+        if (persist) {try {localStorage.setItem(fontKey,font);} catch (_) {}}
+      }
+      let font = 'escolar';
+      try {font = localStorage.getItem(fontKey) || font;} catch (_) {}
+      setFont(font,false);
+      shell.querySelectorAll('.font-btn').forEach(b => b.addEventListener('click',() => setFont(b.dataset.font,true)));
+      practices.forEach(p => p.querySelector('.reset-quiz').addEventListener('click',() => {
+        p.querySelectorAll('.answer-choice').forEach(b => {b.classList.remove('correct','wrong');b.setAttribute('aria-pressed','false');});
+        p.querySelectorAll('.feedback').forEach(f => f.textContent = '');
+      }));
+      function revealHash() {
+        const id = location.hash.slice(1);
+        const target = document.getElementById(id);
+        if (!target) return;
+        const block = target.closest('.reading-block');
+        if (block) {
+          block.open = true;
+          const practice = target.closest('.practice');
+          if (practice) practice.querySelector('.practice-content').open = true;
+          requestAnimationFrame(() => target.scrollIntoView({block:'start'}));
+        }
+      }
+      shell.querySelectorAll('a[href^="#bloque-"], a[href^="#practica-"]').forEach(a => a.addEventListener('click', () => {
+        const target = document.getElementById(a.hash.slice(1));
+        if (!target) return;
+        const block = target.closest('.reading-block');
+        if (block) block.open = true;
+        if (target.matches('.practice')) target.querySelector('.practice-content').open = true;
+      }));
+      window.addEventListener('hashchange', revealHash);
+      revealHash(); note(); update();
+    })();
+  </script>
+</body>
+</html>
