@@ -1,0 +1,2178 @@
+<!DOCTYPE html>
+<html lang="es" class="no-site-css">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My picture dictionary | CEIP Joaquín Tena Artigas</title>
+  <meta name="description" content="Diccionario ilustrado de Inglés de 1.º de Primaria: vocabulario, audios y juegos.">
+  <link rel="icon" type="image/png" href="/img/logo-centro.png">
+  <link rel="stylesheet" href="/css/base.css"
+    onload="document.documentElement.classList.remove('no-site-css')">
+  <!-- ESTILOS DEL DICCIONARIO ILUSTRADO -->
+  <style>
+    /* TIPOGRAFÍA ESCOLAR Y VARIABLES */
+    @font-face {
+      font-family: Escolar;
+      src: url('/fonts/Escolar_G.TTF') format('truetype');
+      font-weight: 400;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: Escolar;
+      src: url('/fonts/Escolar_N.TTF') format('truetype');
+      font-weight: 700;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: EscolarP;
+      src: url('/fonts/Escolar_P.TTF') format('truetype');
+      font-display: swap;
+    }
+    @font-face {
+      font-family: EscolarC;
+      src: url('/fonts/Escolar_C.TTF') format('truetype');
+      font-display: swap;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    .no-site-css body { margin: 0; color: #23332f; font-family: Arial, sans-serif; background: #f5f8f6; }
+    .no-site-css .skip-link { position: absolute; left: 1rem; top: -100px; z-index: 20; }
+    .no-site-css .skip-link:focus { top: 1rem; background: white; padding: 1rem; }
+    .no-site-css .site-banner { text-align: center; background: #fff; }
+    .no-site-css .banner-image { display: block; width: 100%; max-height: 220px; object-fit: cover; }
+    .no-site-css .navigation-wrapper { background: white; border-bottom: 1px solid #dfe7df; }
+    .no-site-css .navigation-container { width: min(94%, 1200px); margin: auto; display: flex; align-items: center; gap: 1rem; }
+    .no-site-css .navigation-logo img { width: 54px; height: auto; }
+    .no-site-css .main-navigation ul { display: flex; flex-wrap: wrap; gap: .75rem; list-style: none; padding: 0; }
+    .no-site-css .main-navigation a { color: #24352e; font-weight: 700; text-decoration: none; }
+    .no-site-css .menu-toggle { display: none; }
+    .no-site-css .site-footer { background: #fff; padding: 1.5rem; border-top: 1px solid #d7e5d7; }
+    .no-site-css .footer-container { width: min(94%, 1200px); margin: auto; display: flex; align-items: center; flex-wrap: wrap; gap: 2rem; }
+    .no-site-css .footer-junta img { max-width: 190px; width: 100%; }
+    .no-site-css .footer-school p { margin: .25rem 0; }
+    .no-site-css .footer-school a { color: #236449; }
+    /* CONTENEDOR, PORTADA Y NAVEGACIÓN INTERNA */
+    .topic-page { --green: #237b48; --green-dark: #195c36; --purple: #6a58b8; --purple-light: #f1edfc; --line: #d7e3da; --ink: #25382e; --school: Escolar, 'Comic Sans MS', Arial, sans-serif; color: var(--ink); }
+    .topic-shell { width: min(94%, 1160px); margin: 0 auto; padding: 1.3rem 0 3rem; }
+    .topic-shell img, .topic-shell svg { max-width: 100%; }
+    .breadcrumbs ol { padding: 0; margin: 0 0 1.2rem; display: flex; flex-wrap: wrap; list-style: none; gap: .4rem; font-size: .9rem; }
+    .breadcrumbs li:not(:last-child)::after { content: ' /'; margin-left: .4rem; color: #839589; }
+    .breadcrumbs a { color: var(--green-dark); }
+    .topic-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 260px); gap: 1.4rem; align-items: center; border-radius: 22px; background: linear-gradient(120deg, #eaf5e9, #fff 58%, #eee8ff); border: 1px solid #d5e8d7; padding: clamp(1rem, 3vw, 2rem); margin-bottom: 1.5rem; }
+    .eyebrow { color: var(--green-dark); font-weight: 800; font-size: .8rem; letter-spacing: .06em; }
+    .topic-hero h1 { font-family: var(--school); color: var(--green-dark); font-size: clamp(2.4rem, 5vw, 3.8rem); margin: .5rem 0 .1rem; line-height: 1.18; }
+    .hero-subtitle { font-family: var(--school); font-size: 1.7rem; color: var(--purple); font-weight: 700; margin: .25rem 0; }
+    .topic-hero p { line-height: 1.65; }
+    .topic-hero-image { width: min(100%, 17rem); max-height: 240px; object-fit: contain; display: block; margin: auto; }
+    .hero-fallback { font-size: clamp(2rem, 5vw, 3.7rem); text-align: center; }
+    .start-link { display: inline-block; color: white; background: var(--green); padding: .8rem 1rem; text-decoration: none; font-weight: 700; border-radius: 12px; }
+    .contents, .lesson-section { background: #fff; padding: clamp(.85rem, 2.8vw, 1.65rem); border: 1px solid var(--line); border-radius: 20px; margin: 1.3rem 0; min-width: 0; scroll-margin-top: 1rem; box-shadow: 0 3px 15px #1f492008; }
+    .section-heading { color: white; background: var(--green); border-radius: 12px; font-family: var(--school); font-size: clamp(1.35rem, 3.2vw, 1.95rem); padding: .8rem 1rem; margin: 0 0 1.1rem; line-height: 1.35; overflow-wrap: anywhere; }
+    .section-heading small { display: block; font-size: .73em; font-weight: 400; }
+    .contents p, .lesson-section p, .lesson-section label { font-family: var(--school); font-size: 1.35rem; line-height: 1.5; }
+    .contents-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; }
+    .contents-card { display: flex; gap: .8rem; align-items: center; padding: .8rem; background: #f3f8f2; border: 1px solid #d6e5d5; border-radius: 12px; color: var(--green-dark); text-decoration: none; min-width: 0; }
+    .contents-card > span { font-size: 1.7rem; }
+    .contents-card strong, .contents-card small { display: block; overflow-wrap: anywhere; }
+    .contents-card strong { font-family: var(--school); font-size: 1.35rem; }
+    .contents-card small { color: #53665b; margin-top: .25rem; }
+    .contents-card:hover { background: #e4f2e3; }
+    .quick-links { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1rem; }
+    .quick-links a { color: var(--green-dark); padding: .45rem .7rem; border-radius: 8px; border: 1px solid #b9d1be; text-decoration: none; font-weight: 700; }
+    .audio-help { padding: .85rem 1rem; border-radius: 12px; background: #f0edfc; color: #473c75; line-height: 1.6; }
+    .lead { color: #415b48; margin: 0 0 1.2rem; }
+    .subheading { font-family: var(--school); font-size: 1.6rem; color: var(--green-dark); margin: 1.5rem 0 .7rem; }
+    /* TARJETAS, DIBUJOS Y EJEMPLOS */
+    .vocab-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr)); gap: .8rem; margin: .8rem 0 1.3rem; }
+    .vocab-card, .example, .phonics-card { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: .45rem; border-radius: 14px; padding: .8rem .55rem; background: #f9fbf8; border: 1px solid #dce8dc; min-width: 0; overflow-wrap: anywhere; }
+    .vocab-card strong, .example strong, .phonics-card strong { font-family: var(--school); font-size: 1.5rem; line-height: 1.25; color: #2b3c2c; }
+    .translation { color: #5b6c60; font-size: .95rem; }
+    .emoji-art { display: inline-block; font-size: 3.6rem; line-height: 1.2; }
+    .object-art { width: 76px; height: 76px; display: inline-block; vertical-align: middle; }
+    .number-art { display: inline-flex; min-width: 62px; height: 64px; align-items: center; justify-content: center; font-family: var(--school); font-size: 3.2rem; font-weight: 700; color: var(--purple); }
+    .swatch { display: inline-block; width: 66px; height: 66px; border: 1px solid #858e85; border-radius: 14px; background: var(--swatch); vertical-align: middle; }
+    .count-art { display: inline-block; font-size: clamp(1.6rem, 3vw, 2.5rem); max-width: 100%; overflow-wrap: anywhere; line-height: 1.5; }
+    .mini-grid, .examples { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: .8rem; margin: 1rem 0; }
+    .example span:not(.emoji-art):not(.count-art):not(.swatch) { font-size: 1rem; }
+    .phonics-card { background: #f3efff; border-color: #dbd3f0; }
+    .phonics-card .big-letter { font-size: 3.4rem; color: var(--purple); }
+    .phonics-card small { font-size: .95rem; line-height: 1.5; }
+
+    /* DICCIONARIO: TARJETAS, FILTROS Y JUEGOS */
+    .topic-page button, .topic-page input, .topic-page select { font: inherit; max-width: 100%; }
+    .topic-page button { cursor: pointer; border: 1px solid #b9d1be; border-radius: 10px; padding: .65rem .85rem; background: #f3f8f2; color: var(--green-dark); min-height: 44px; }
+    .topic-page button:focus-visible, .topic-page input:focus-visible, .topic-page select:focus-visible, .topic-page a:focus-visible { outline: 3px solid #6a58b8; outline-offset: 3px; }
+    .topic-page button:disabled { opacity: .6; cursor: default; }
+    .topic-page .audio-button { font-family: Arial, sans-serif; background: #eeebfc; color: #4b3b8f; border: 1px solid #cfc5ef; padding: .55rem .7rem; font-size: .9rem; font-weight: 700; }
+    .topic-page .audio-button.playing { background: #6a58b8; color: white; }
+    .audio-status { color: #923b24; font: .9rem Arial, sans-serif; overflow-wrap: anywhere; }
+    .filter-panel, .game-controls { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,225px),1fr)); gap: .85rem; align-items: end; }
+    .field { min-width: 0; display: flex; flex-direction: column; gap: .35rem; }
+    .field input, .field select { width: 100%; padding: .65rem; border: 1px solid #b9d1be; background: white; color: #25382e; border-radius: 10px; min-height: 44px; }
+    .filter-panel label, .game-controls label { font-size: 1.2rem; font-weight: 700; }
+    .topic-page .primary { color: white; background: var(--green); border-color: var(--green); font-weight: 700; }
+    .toggle-row { display: flex; gap: .8rem; flex-wrap: wrap; align-items: center; margin: .9rem 0; }
+    .toggle-row label { display: flex; align-items: center; gap: .45rem; }
+    .toggle-row input { width: 22px; height: 22px; accent-color: var(--purple); }
+    .topic-page .dictionary-card { justify-content: flex-start; min-height: 205px; }
+    .dictionary-card .art { height: 94px; display: flex; align-items: center; justify-content: center; width: 100%; }
+    .dictionary-card .object-art { width: 88px; height: 88px; }
+    .dictionary-card .audio-button { margin-top: auto; }
+    .dictionary-card strong { font-size: 1.7rem; }
+    .dictionary-card .translation { min-height: 1.4em; }
+    .hide-translations .translation { visibility: hidden; }
+    .hide-words .dictionary-card strong { visibility: hidden; }
+    .group-meta { margin: 0 0 .7rem; font-size: .95rem !important; color: #53665b; }
+    .dictionary-card .number-art { font-family: Arial,sans-serif; }
+    .game-board { border: 1px solid #d5c7e9; border-radius: 16px; padding: clamp(.65rem,2vw,1.3rem); background: #faf8ff; margin-top: 1rem; text-align: center; }
+    .game-board p { margin: .6rem 0; }
+    .game-options { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .75rem; margin: 1rem 0; }
+    .topic-page .game-choice { background: white; border: 2px solid #d5c7e9; min-height: 85px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .4rem; overflow-wrap: anywhere; font-family: var(--school); font-size: 1.4rem; color: #25382e; }
+    .game-choice.correct { border-color: #31894b; background: #e4f4e3; }
+    .game-choice.incorrect { border-color: #b8594e; background: #fbe9e6; }
+    .game-choice:disabled { opacity: 1; }
+    .game-art { display: flex; justify-content: center; align-items: center; min-height: 95px; }
+    .game-art .object-art { width: 92px; height: 92px; }
+    .game-progress { color: #4b3b8f; font-weight: bold; }
+    .feedback { min-height: 1.6em; }
+    .feedback.good { color: #186c36; }
+    .feedback.try { color: #9c3d2c; }
+    .hero-art svg { width: min(100%, 220px); display: block; margin: auto; }
+    @media (max-width:740px) {
+      .topic-hero { grid-template-columns: minmax(0,1fr); }
+      .hero-art { order: -1; }
+      .hero-art svg { max-height: 140px; }
+      .contents-grid { grid-template-columns: minmax(0,1fr); }
+      .no-site-css .navigation-container { flex-wrap: wrap; }
+      .no-site-css .main-navigation ul { gap:.6rem; }
+    }
+    @media(max-width:420px) {
+      .vocab-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap:.5rem; }
+      .dictionary-card { padding: .65rem .3rem; }
+      .dictionary-card strong { font-size: 1.4rem; }
+      .dictionary-card .audio-button { padding:.45rem; }
+      .game-options { grid-template-columns: minmax(0,1fr); }
+    }
+  </style>
+</head>
+<body>
+  <!-- ENLACE DE ACCESIBILIDAD -->
+  <a class="skip-link" href="#contenido-principal">
+    Ir al contenido principal
+  </a>
+
+  <!-- BANNER PRINCIPAL -->
+  <header class="site-banner">
+    <a href="/" aria-label="Ir a la página de inicio">
+      <img
+        src="/img/banner-principal.png"
+        alt="CEIP Joaquín Tena Artigas - Alcolea, Córdoba"
+        class="banner-image"
+      >
+    </a>
+  </header>
+
+  <!-- NAVEGACIÓN PRINCIPAL -->
+  <div class="navigation-wrapper">
+    <div class="navigation-container">
+      <a href="/" class="navigation-logo" aria-label="Ir a la página de inicio">
+        <img src="/img/logo-centro.png" alt="">
+      </a>
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-label="Abrir menú de navegación"
+        aria-expanded="false"
+        aria-controls="main-navigation"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav
+        id="main-navigation"
+        class="main-navigation"
+        aria-label="Navegación principal"
+      >
+        <ul>
+          <li class="nav-green"><a href="/">Inicio</a></li>
+          <li class="nav-yellow"><a href="/familias/">Familias</a></li>
+          <li class="nav-blue">
+            <a href="/recursos/" aria-current="page">Recursos educativos</a>
+          </li>
+          <li class="nav-red">
+            <a
+              href="https://profesorado.ceipjta.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span aria-hidden="true">🔒</span>
+              Área privada Profesorado
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+
+<main id="contenido-principal" class="topic-page">
+  <div class="topic-shell">
+    <nav class="breadcrumbs" aria-label="Migas de pan">
+      <ol>
+        <li><a href="/">Inicio</a></li>
+        <li><a href="/recursos/">Recursos educativos</a></li>
+        <li><a href="/recursos/primero/">1.º de Primaria</a></li>
+        <li><a href="/recursos/primero/ingles1/">Inglés</a></li>
+        <li aria-current="page">My picture dictionary</li>
+      </ol>
+    </nav>
+    <!-- PORTADA -->
+    <section class="topic-hero">
+      <div>
+        <span class="eyebrow">INGLÉS · 1.º DE PRIMARIA · RECURSO COMPLEMENTARIO</span>
+        <h1 lang="en">My picture dictionary</h1>
+        <p class="hero-subtitle">Mi diccionario ilustrado</p>
+        <p>Mira los dibujos, escucha las palabras y repítelas. Busca tus palabras favoritas y juega para recordar lo que has aprendido.</p>
+        <a class="start-link" href="#contenidos">Let's learn! · ¡Aprendemos!</a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 220 180">
+          <rect x="12" y="20" width="196" height="142" rx="18" fill="#e6dcfa"/>
+          <path d="M22 40Q65 26 110 46Q155 26 198 40V141Q155 128 110 148Q65 128 22 141Z" fill="#fff" stroke="#6a58b8" stroke-width="3"/>
+          <path d="M110 46V148" stroke="#6a58b8" stroke-width="3"/>
+          <circle cx="65" cy="79" r="19" fill="#e76567"/><path d="M65 60q2-12 13-11" fill="none" stroke="#45874c" stroke-width="5"/>
+          <text x="65" y="119" text-anchor="middle" font-size="17" fill="#513e94" font-family="Escolar,Arial">apple</text>
+          <path d="M131 92L166 56L184 74L149 110L128 113Z" fill="#f2ca59" stroke="#9c7139" stroke-width="2"/><path d="M128 113l5-16 11 11Z" fill="#b88c69"/>
+          <text x="158" y="128" text-anchor="middle" font-size="17" fill="#513e94" font-family="Escolar,Arial">pencil</text>
+        </svg>
+      </div>
+    </section>
+    <!-- ÍNDICE DE TEMAS -->
+    <section class="contents" id="contenidos">
+      <h2 class="section-heading">Choose a topic <small>Elige un tema</small></h2>
+      <p>En este diccionario encontrarás 158 tarjetas de palabras y expresiones, organizadas por temas.</p>
+      <div class="contents-grid">
+        <a class="contents-card" href="#greetings" data-topic-link="greetings"><span aria-hidden="true">👋</span>
+          <div><strong lang="en">Greetings and courtesy</strong><small>Saludos y cortesía · 13 tarjetas</small></div>
+        </a>
+        <a class="contents-card" href="#instructions" data-topic-link="instructions"><span aria-hidden="true">👂</span>
+          <div><strong lang="en">Classroom language</strong><small>Instrucciones del aula · 15 tarjetas</small></div>
+        </a>
+        <a class="contents-card" href="#school" data-topic-link="school"><span aria-hidden="true">🎒</span>
+          <div><strong lang="en">School things</strong><small>El colegio y el material escolar · 16 tarjetas</small></div>
+        </a>
+        <a class="contents-card" href="#colours" data-topic-link="colours"><span aria-hidden="true">🎨</span>
+          <div><strong lang="en">Colours</strong><small>Colores · 10 tarjetas</small></div>
+        </a>
+        <a class="contents-card" href="#numbers" data-topic-link="numbers"><span aria-hidden="true">🔢</span>
+          <div><strong lang="en">Numbers</strong><small>Números del 1 al 20 · 20 tarjetas</small></div>
+        </a>
+        <a class="contents-card" href="#family" data-topic-link="family"><span aria-hidden="true">👪</span>
+          <div><strong lang="en">Family</strong><small>Familia · 6 tarjetas</small></div>
+        </a>
+        <a class="contents-card" href="#body" data-topic-link="body"><span aria-hidden="true">👀</span>
+          <div><strong lang="en">Body and face</strong><small>Cuerpo y cara · 9 tarjetas</small></div>
+        </a>
+        <a class="contents-card" href="#feelings" data-topic-link="feelings"><span aria-hidden="true">😊</span>
+          <div><strong lang="en">Feelings</strong><small>Emociones · 4 tarjetas</small></div>
+        </a>
+        <a class="contents-card" href="#clothes" data-topic-link="clothes"><span aria-hidden="true">👕</span>
+          <div><strong lang="en">Clothes</strong><small>Ropa · 4 tarjetas</small></div>
+        </a>
+        <a class="contents-card" href="#toys" data-topic-link="toys"><span aria-hidden="true">🧸</span>
+          <div><strong lang="en">Toys</strong><small>Juguetes · 7 tarjetas</small></div>
+        </a>
+        <a class="contents-card" href="#shapes" data-topic-link="shapes"><span aria-hidden="true">🔺</span>
+          <div><strong lang="en">Shapes</strong><small>Formas geométricas · 4 tarjetas</small></div>
+        </a>
+        <a class="contents-card" href="#size" data-topic-link="size"><span aria-hidden="true">⚪</span>
+          <div><strong lang="en">Size and condition</strong><small>Tamaño y estado · 4 tarjetas</small></div>
+        </a>
+        <a class="contents-card" href="#animals" data-topic-link="animals"><span aria-hidden="true">🐶</span>
+          <div><strong lang="en">Animals</strong><small>Animales domésticos y de granja · 11 tarjetas</small></div>
+        </a>
+        <a class="contents-card" href="#actions" data-topic-link="actions"><span aria-hidden="true">🏃</span>
+          <div><strong lang="en">Actions</strong><small>Acciones · 4 tarjetas</small></div>
+        </a>
+        <a class="contents-card" href="#food" data-topic-link="food"><span aria-hidden="true">🍎</span>
+          <div><strong lang="en">Food and drinks</strong><small>Alimentos y bebidas · 14 tarjetas</small></div>
+        </a>
+        <a class="contents-card" href="#home" data-topic-link="home"><span aria-hidden="true">🏠</span>
+          <div><strong lang="en">My home</strong><small>Habitaciones, muebles y objetos · 10 tarjetas</small></div>
+        </a>
+        <a class="contents-card" href="#positions" data-topic-link="positions"><span aria-hidden="true">📦</span>
+          <div><strong lang="en">Positions</strong><small>Posiciones · 3 tarjetas</small></div>
+        </a>
+        <a class="contents-card" href="#weather" data-topic-link="weather"><span aria-hidden="true">☀️</span>
+          <div><strong lang="en">Weather</strong><small>Tiempo atmosférico · 4 tarjetas</small></div>
+        </a>
+      </div>
+      <div class="quick-links"><a href="#practice">🎮 Let's play! · Juegos de repaso</a></div>
+    </section>
+    <!-- BUSCADOR Y MODOS DE ESTUDIO -->
+    <section class="contents" id="buscar">
+      <h2 class="section-heading">Find a word <small>Busca una palabra</small></h2>
+      <div class="filter-panel">
+        <div class="field"><label for="search">Busca en inglés o castellano</label><input id="search" type="search" placeholder="Ej.: cat, gato, 12" autocomplete="off"></div>
+        <div class="field"><label for="topic-filter">Tema</label><select id="topic-filter"><option value="all">Todos los temas</option>
+          <option value="greetings">Greetings and courtesy · Saludos y cortesía</option>
+          <option value="instructions">Classroom language · Instrucciones del aula</option>
+          <option value="school">School things · El colegio y el material escolar</option>
+          <option value="colours">Colours · Colores</option>
+          <option value="numbers">Numbers · Números del 1 al 20</option>
+          <option value="family">Family · Familia</option>
+          <option value="body">Body and face · Cuerpo y cara</option>
+          <option value="feelings">Feelings · Emociones</option>
+          <option value="clothes">Clothes · Ropa</option>
+          <option value="toys">Toys · Juguetes</option>
+          <option value="shapes">Shapes · Formas geométricas</option>
+          <option value="size">Size and condition · Tamaño y estado</option>
+          <option value="animals">Animals · Animales domésticos y de granja</option>
+          <option value="actions">Actions · Acciones</option>
+          <option value="food">Food and drinks · Alimentos y bebidas</option>
+          <option value="home">My home · Habitaciones, muebles y objetos</option>
+          <option value="positions">Positions · Posiciones</option>
+          <option value="weather">Weather · Tiempo atmosférico</option>
+        </select></div>
+        <button type="button" id="clear-filter">Mostrar todo</button>
+      </div>
+      <div class="toggle-row">
+        <label><input type="checkbox" id="hide-translations"> Ocultar castellano</label>
+        <label><input type="checkbox" id="hide-words"> Ocultar inglés</label>
+      </div>
+      <p id="filter-count" role="status" aria-live="polite"></p>
+      <p class="audio-help">Pulsa 🔊 para escuchar. Si no está disponible el MP3 de la SdA, se intentará usar una voz inglesa del dispositivo. Puedes volver a mostrar las palabras cuando quieras.</p>
+      <noscript><p>Activa JavaScript para usar el buscador, los audios y los juegos. Las tarjetas se pueden consultar sin JavaScript.</p></noscript>
+    </section>
+    <!-- TARJETAS POR CAMPOS SEMÁNTICOS -->
+    <div id="dictionary">
+      <section class="lesson-section dictionary-group" id="greetings" data-group="greetings">
+        <h2 class="section-heading"><span lang="en">Greetings and courtesy</span><small>Saludos y cortesía</small></h2>
+        <p class="group-meta">ING1.1–1.2 · 13 tarjetas</p>
+        <div class="vocab-grid">
+          <article class="vocab-card dictionary-card" data-card="greetings-1">
+            <div class="art" aria-hidden="true"><span aria-hidden="true" class="emoji-art">👋</span></div>
+            <strong lang="en">Hello!</strong>
+            <span class="translation">¡Hola!</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Hello!" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.1-greeting-hello.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="greetings-2">
+            <div class="art" aria-hidden="true"><span aria-hidden="true" class="emoji-art">👋</span></div>
+            <strong lang="en">Hi!</strong>
+            <span class="translation">¡Hola!</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Hi!" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.1-greeting-hi.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="greetings-3">
+            <div class="art" aria-hidden="true"><span aria-hidden="true" class="emoji-art">🌞</span></div>
+            <strong lang="en">Good morning!</strong>
+            <span class="translation">¡Buenos días!</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Good morning!" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.1-greeting-good-morning.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="greetings-4">
+            <div class="art" aria-hidden="true"><span aria-hidden="true" class="emoji-art">👋</span></div>
+            <strong lang="en">Goodbye!</strong>
+            <span class="translation">¡Adiós!</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Goodbye!" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.1-greeting-goodbye.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="greetings-5">
+            <div class="art" aria-hidden="true"><span aria-hidden="true" class="emoji-art">👋</span></div>
+            <strong lang="en">Bye!</strong>
+            <span class="translation">¡Adiós!</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Bye!" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.1-greeting-bye.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="greetings-6">
+            <div class="art" aria-hidden="true"><span aria-hidden="true" class="emoji-art">👋</span></div>
+            <strong lang="en">See you!</strong>
+            <span class="translation">¡Hasta luego!</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="See you!" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.1-greeting-see-you.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="greetings-7">
+            <div class="art" aria-hidden="true"><span aria-hidden="true" class="emoji-art">🙏</span></div>
+            <strong lang="en">Please</strong>
+            <span class="translation">Por favor</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Please" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.1-polite-please.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="greetings-8">
+            <div class="art" aria-hidden="true"><span aria-hidden="true" class="emoji-art">💛</span></div>
+            <strong lang="en">Thank you</strong>
+            <span class="translation">Gracias</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Thank you" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.1-polite-thank-you.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="greetings-9">
+            <div class="art" aria-hidden="true"><svg aria-hidden="true" class="object-art" viewBox="0 0 80 80">
+<circle cx="40" cy="40" fill="#ffe3a2" r="29"></circle>
+<circle cx="30" cy="34" r="3"></circle>
+<circle cx="50" cy="34" r="3"></circle>
+<path d="M29 52q11-12 22 0" fill="none" stroke="#6d4a3b" stroke-width="3"></path>
+</svg></div>
+            <strong lang="en">Sorry</strong>
+            <span class="translation">Perdón</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Sorry" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.1-polite-sorry.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="greetings-10">
+            <div class="art" aria-hidden="true"><span aria-hidden="true" class="emoji-art">😊</span></div>
+            <strong lang="en">How are you?</strong>
+            <span class="translation">¿Cómo estás?</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="How are you?" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.2-routine-how-are-you.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="greetings-11">
+            <div class="art" aria-hidden="true"><span aria-hidden="true" class="emoji-art">😊</span></div>
+            <strong lang="en">I’m fine, thank you.</strong>
+            <span class="translation">Estoy bien, gracias.</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="I’m fine, thank you." data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.2-routine-i-m-fine-thank-you.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="greetings-12">
+            <div class="art" aria-hidden="true"><span class="emoji-art" aria-hidden="true">💬</span></div>
+            <strong lang="en">What’s your name?</strong>
+            <span class="translation">¿Cómo te llamas?</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="What’s your name?" data-lang="en-GB" data-audio="">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="greetings-13">
+            <div class="art" aria-hidden="true"><span class="emoji-art" aria-hidden="true">👤</span></div>
+            <strong lang="en">My name is…</strong>
+            <span class="translation">Me llamo…</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="My name is…" data-lang="en-GB" data-audio="">🔊 Escuchar</button>
+          </article>
+        </div>
+      </section>
+      <section class="lesson-section dictionary-group" id="instructions" data-group="instructions">
+        <h2 class="section-heading"><span lang="en">Classroom language</span><small>Instrucciones del aula</small></h2>
+        <p class="group-meta">ING1.1–1.3 · 15 tarjetas</p>
+        <div class="vocab-grid">
+          <article class="vocab-card dictionary-card" data-card="instructions-1">
+            <div class="art" aria-hidden="true"><span aria-hidden="true" class="emoji-art">👂</span></div>
+            <strong lang="en">Listen</strong>
+            <span class="translation">Escucha</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Listen" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.1-classroom-listen.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="instructions-2">
+            <div class="art" aria-hidden="true"><span aria-hidden="true" class="emoji-art">👀</span></div>
+            <strong lang="en">Look</strong>
+            <span class="translation">Mira</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Look" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.1-classroom-look.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="instructions-3">
+            <div class="art" aria-hidden="true"><span aria-hidden="true" class="emoji-art">🧍</span></div>
+            <strong lang="en">Stand up</strong>
+            <span class="translation">Levántate</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Stand up" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.1-classroom-stand-up.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="instructions-4">
+            <div class="art" aria-hidden="true"><span aria-hidden="true" class="emoji-art">🪑</span></div>
+            <strong lang="en">Sit down</strong>
+            <span class="translation">Siéntate</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Sit down" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.1-classroom-sit-down.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="instructions-5">
+            <div class="art" aria-hidden="true"><span aria-hidden="true" class="emoji-art">📖</span></div>
+            <strong lang="en">Open your book</strong>
+            <span class="translation">Abre el libro</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Open your book" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.1-classroom-open-your-book.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="instructions-6">
+            <div class="art" aria-hidden="true"><span aria-hidden="true" class="emoji-art">📕</span></div>
+            <strong lang="en">Close your book</strong>
+            <span class="translation">Cierra el libro</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Close your book" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.1-classroom-close-your-book.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="instructions-7">
+            <div class="art" aria-hidden="true"><span aria-hidden="true" class="emoji-art">👉</span></div>
+            <strong lang="en">Point to the book</strong>
+            <span class="translation">Señala el libro</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Point to the book" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.1-classroom-point-to-the-book.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="instructions-8">
+            <div class="art" aria-hidden="true"><svg aria-hidden="true" class="object-art" viewBox="0 0 80 80">
+<rect fill="#a7c7f5" height="46" rx="3" stroke="#446da8" width="34" x="23" y="14"></rect>
+<path d="M12 49q6-10 15-3l11 15m30-12q-6-10-15-3L42 61" fill="none" stroke="#ca9066" stroke-linecap="round" stroke-width="7"></path>
+</svg></div>
+            <strong lang="en">Show me your pencil</strong>
+            <span class="translation">Enséñame tu lápiz</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Show me your pencil" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.1-classroom-show-me-your-pencil.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="instructions-9">
+            <div class="art" aria-hidden="true"><span aria-hidden="true" class="emoji-art">🔁</span></div>
+            <strong lang="en">Repeat</strong>
+            <span class="translation">Repite</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Repeat" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.1-classroom-repeat.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="instructions-10">
+            <div class="art" aria-hidden="true"><span aria-hidden="true" class="emoji-art">🤫</span></div>
+            <strong lang="en">Be quiet</strong>
+            <span class="translation">Guarda silencio</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Be quiet" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.1-classroom-be-quiet.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="instructions-11">
+            <div class="art" aria-hidden="true"><svg aria-hidden="true" class="object-art" viewBox="0 0 80 80">
+<circle cx="40" cy="40" fill="#e5484d" r="29" stroke="#344238" stroke-width="2"></circle>
+<path d="M12 40h56M40 11q-30 29 0 58M40 11q30 29 0 58" fill="none" stroke="#344238" stroke-width="1.5"></path>
+</svg></div>
+            <strong lang="en">Let’s play!</strong>
+            <span class="translation">¡Vamos a jugar!</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Let’s play!" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.3-play-let-s-play.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="instructions-12">
+            <div class="art" aria-hidden="true"><span aria-hidden="true" class="emoji-art">👧🏻</span></div>
+            <strong lang="en">My turn.</strong>
+            <span class="translation">Mi turno.</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="My turn." data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.3-play-my-turn.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="instructions-13">
+            <div class="art" aria-hidden="true"><span aria-hidden="true" class="emoji-art">👦🏽</span></div>
+            <strong lang="en">Your turn.</strong>
+            <span class="translation">Tu turno.</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Your turn." data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.3-play-your-turn.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="instructions-14">
+            <div class="art" aria-hidden="true"><span aria-hidden="true" class="emoji-art">🙏</span></div>
+            <strong lang="en">Wait, please.</strong>
+            <span class="translation">Espera, por favor.</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Wait, please." data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.3-play-wait-please.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="instructions-15">
+            <div class="art" aria-hidden="true"><span aria-hidden="true" class="emoji-art">💛</span></div>
+            <strong lang="en">Thank you!</strong>
+            <span class="translation">¡Gracias!</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Thank you!" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.3-play-thank-you.mp3">🔊 Escuchar</button>
+          </article>
+        </div>
+      </section>
+      <section class="lesson-section dictionary-group" id="school" data-group="school">
+        <h2 class="section-heading"><span lang="en">School things</span><small>El colegio y el material escolar</small></h2>
+        <p class="group-meta">ING1.1 · 16 tarjetas</p>
+        <div class="vocab-grid">
+          <article class="vocab-card dictionary-card" data-card="school-1">
+            <div class="art" aria-hidden="true"><span aria-hidden="true" class="emoji-art">✏️</span></div>
+            <strong lang="en">pencil</strong>
+            <span class="translation">Lápiz</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Pencil" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.1-word-pencil.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="school-2">
+            <div class="art" aria-hidden="true"><span aria-hidden="true" class="emoji-art">🖊️</span></div>
+            <strong lang="en">pen</strong>
+            <span class="translation">Bolígrafo</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Pen" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.1-word-pen.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="school-3">
+            <div class="art" aria-hidden="true"><span aria-hidden="true" class="emoji-art">📕</span></div>
+            <strong lang="en">book</strong>
+            <span class="translation">Libro</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Book" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.1-word-book.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="school-4">
+            <div class="art" aria-hidden="true"><svg aria-hidden="true" class="object-art" viewBox="0 0 80 80">
+<rect fill="#ed96b0" height="32" rx="6" stroke="#9b5267" width="56" x="12" y="22"></rect>
+<path d="M42 22h20q6 0 6 6v20q0 6-6 6H42Z" fill="#74b6e5"></path>
+</svg></div>
+            <strong lang="en">rubber</strong>
+            <span class="translation">Goma</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Rubber" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.1-word-rubber.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="school-5">
+            <div class="art" aria-hidden="true"><span aria-hidden="true" class="emoji-art">📏</span></div>
+            <strong lang="en">ruler</strong>
+            <span class="translation">Regla</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Ruler" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.1-word-ruler.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="school-6">
+            <div class="art" aria-hidden="true"><span aria-hidden="true" class="emoji-art">🎒</span></div>
+            <strong lang="en">school bag</strong>
+            <span class="translation">Mochila</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="School bag" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.1-word-school-bag.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="school-7">
+            <div class="art" aria-hidden="true"><svg aria-hidden="true" class="object-art" viewBox="0 0 80 80">
+<rect fill="#ad94eb" height="37" rx="12" stroke="#6a58b8" width="66" x="7" y="21"></rect>
+<path d="M13 30h53" stroke="#fff" stroke-dasharray="3 2" stroke-width="3"></path>
+<rect fill="#f5cb55" height="13" rx="2" width="7" x="58" y="27"></rect>
+</svg></div>
+            <strong lang="en">pencil case</strong>
+            <span class="translation">Estuche</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Pencil case" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.1-word-pencil-case.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="school-8">
+            <div class="art" aria-hidden="true"><span aria-hidden="true" class="emoji-art">✂️</span></div>
+            <strong lang="en">scissors</strong>
+            <span class="translation">Tijeras</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Scissors" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.1-word-scissors.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="school-9">
+            <div class="art" aria-hidden="true"><span aria-hidden="true" class="emoji-art">🏫</span></div>
+            <strong lang="en">school</strong>
+            <span class="translation">Colegio</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="School" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.1-word-school.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="school-10">
+            <div class="art" aria-hidden="true"><svg aria-hidden="true" class="object-art" viewBox="0 0 80 80">
+<rect fill="#f5e1ba" height="62" rx="5" width="64" x="8" y="9"></rect>
+<rect fill="#267653" height="25" rx="3" width="50" x="15" y="15"></rect>
+<path d="M14 51h20m12 0h20M14 64h20m12 0h20" stroke="#b47843" stroke-width="7"></path>
+</svg></div>
+            <strong lang="en">classroom</strong>
+            <span class="translation">Aula</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Classroom" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.1-word-classroom.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="school-11">
+            <div class="art" aria-hidden="true"><span aria-hidden="true" class="emoji-art">🧑‍🏫</span></div>
+            <strong lang="en">teacher</strong>
+            <span class="translation">Maestro/a</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Teacher" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.1-word-teacher.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="school-12">
+            <div class="art" aria-hidden="true"><span aria-hidden="true" class="emoji-art">🪑</span></div>
+            <strong lang="en">chair</strong>
+            <span class="translation">Silla</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Chair" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.1-word-chair.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="school-13">
+            <div class="art" aria-hidden="true"><svg aria-hidden="true" class="object-art" viewBox="0 0 80 80">
+<rect fill="#b87940" height="10" rx="3" width="66" x="7" y="23"></rect>
+<path d="M15 33v35m50-35v35" stroke="#956039" stroke-width="7"></path>
+</svg></div>
+            <strong lang="en">table</strong>
+            <span class="translation">Mesa</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Table" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.1-word-table.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="school-14">
+            <div class="art" aria-hidden="true"><span aria-hidden="true" class="emoji-art">🚪</span></div>
+            <strong lang="en">door</strong>
+            <span class="translation">Puerta</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Door" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.1-word-door.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="school-15">
+            <div class="art" aria-hidden="true"><span aria-hidden="true" class="emoji-art">🪟</span></div>
+            <strong lang="en">window</strong>
+            <span class="translation">Ventana</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Window" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.1-word-window.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="school-16">
+            <div class="art" aria-hidden="true"><svg aria-hidden="true" class="object-art" viewBox="0 0 80 80">
+<rect fill="#236849" height="49" rx="4" stroke="#ab7847" stroke-width="5" width="66" x="7" y="10"></rect>
+<path d="M17 25h34m-34 10h42" stroke="#fff" stroke-linecap="round" stroke-width="3"></path>
+</svg></div>
+            <strong lang="en">board</strong>
+            <span class="translation">Pizarra</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Board" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.1-word-board.mp3">🔊 Escuchar</button>
+          </article>
+        </div>
+      </section>
+      <section class="lesson-section dictionary-group" id="colours" data-group="colours">
+        <h2 class="section-heading"><span lang="en">Colours</span><small>Colores</small></h2>
+        <p class="group-meta">ING1.1 · 10 tarjetas</p>
+        <div class="vocab-grid">
+          <article class="vocab-card dictionary-card" data-card="colours-1">
+            <div class="art" aria-hidden="true"><span aria-hidden="true" class="swatch" style="--swatch:#e5484d"></span></div>
+            <strong lang="en">red</strong>
+            <span class="translation">Rojo</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Red" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.1-colour-red.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="colours-2">
+            <div class="art" aria-hidden="true"><span aria-hidden="true" class="swatch" style="--swatch:#347edb"></span></div>
+            <strong lang="en">blue</strong>
+            <span class="translation">Azul</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Blue" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.1-colour-blue.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="colours-3">
+            <div class="art" aria-hidden="true"><span aria-hidden="true" class="swatch" style="--swatch:#f7d943"></span></div>
+            <strong lang="en">yellow</strong>
+            <span class="translation">Amarillo</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Yellow" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.1-colour-yellow.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="colours-4">
+            <div class="art" aria-hidden="true"><span aria-hidden="true" class="swatch" style="--swatch:#45a45a"></span></div>
+            <strong lang="en">green</strong>
+            <span class="translation">Verde</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Green" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.1-colour-green.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="colours-5">
+            <div class="art" aria-hidden="true"><span aria-hidden="true" class="swatch" style="--swatch:#f49b36"></span></div>
+            <strong lang="en">orange</strong>
+            <span class="translation">Naranja</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Orange" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.1-colour-orange.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="colours-6">
+            <div class="art" aria-hidden="true"><span aria-hidden="true" class="swatch" style="--swatch:#efa3c2"></span></div>
+            <strong lang="en">pink</strong>
+            <span class="translation">Rosa</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Pink" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.1-colour-pink.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="colours-7">
+            <div class="art" aria-hidden="true"><span aria-hidden="true" class="swatch" style="--swatch:#9461c9"></span></div>
+            <strong lang="en">purple</strong>
+            <span class="translation">Morado</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Purple" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.1-colour-purple.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="colours-8">
+            <div class="art" aria-hidden="true"><span aria-hidden="true" class="swatch" style="--swatch:#282828"></span></div>
+            <strong lang="en">black</strong>
+            <span class="translation">Negro</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Black" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.1-colour-black.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="colours-9">
+            <div class="art" aria-hidden="true"><span aria-hidden="true" class="swatch" style="--swatch:#ffffff"></span></div>
+            <strong lang="en">white</strong>
+            <span class="translation">Blanco</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="White" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.1-colour-white.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="colours-10">
+            <div class="art" aria-hidden="true"><span aria-hidden="true" class="swatch" style="--swatch:#986444"></span></div>
+            <strong lang="en">brown</strong>
+            <span class="translation">Marrón</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Brown" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.1-colour-brown.mp3">🔊 Escuchar</button>
+          </article>
+        </div>
+      </section>
+      <section class="lesson-section dictionary-group" id="numbers" data-group="numbers">
+        <h2 class="section-heading"><span lang="en">Numbers</span><small>Números del 1 al 20</small></h2>
+        <p class="group-meta">ING1.1, 1.3, 1.5 · 20 tarjetas</p>
+        <div class="vocab-grid">
+          <article class="vocab-card dictionary-card" data-card="numbers-1">
+            <div class="art" aria-hidden="true"><span aria-hidden="true" class="number-art">1</span></div>
+            <strong lang="en">one</strong>
+            <span class="translation">1</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="One" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.3-numbers-one.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="numbers-2">
+            <div class="art" aria-hidden="true"><span aria-hidden="true" class="number-art">2</span></div>
+            <strong lang="en">two</strong>
+            <span class="translation">2</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Two" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.3-numbers-two.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="numbers-3">
+            <div class="art" aria-hidden="true"><span aria-hidden="true" class="number-art">3</span></div>
+            <strong lang="en">three</strong>
+            <span class="translation">3</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Three" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.3-numbers-three.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="numbers-4">
+            <div class="art" aria-hidden="true"><span aria-hidden="true" class="number-art">4</span></div>
+            <strong lang="en">four</strong>
+            <span class="translation">4</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Four" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.3-numbers-four.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="numbers-5">
+            <div class="art" aria-hidden="true"><span aria-hidden="true" class="number-art">5</span></div>
+            <strong lang="en">five</strong>
+            <span class="translation">5</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Five" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.3-numbers-five.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="numbers-6">
+            <div class="art" aria-hidden="true"><span aria-hidden="true" class="number-art">6</span></div>
+            <strong lang="en">six</strong>
+            <span class="translation">6</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Six" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.3-numbers-six.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="numbers-7">
+            <div class="art" aria-hidden="true"><span aria-hidden="true" class="number-art">7</span></div>
+            <strong lang="en">seven</strong>
+            <span class="translation">7</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Seven" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.3-numbers-seven.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="numbers-8">
+            <div class="art" aria-hidden="true"><span aria-hidden="true" class="number-art">8</span></div>
+            <strong lang="en">eight</strong>
+            <span class="translation">8</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Eight" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.3-numbers-eight.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="numbers-9">
+            <div class="art" aria-hidden="true"><span aria-hidden="true" class="number-art">9</span></div>
+            <strong lang="en">nine</strong>
+            <span class="translation">9</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Nine" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.3-numbers-nine.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="numbers-10">
+            <div class="art" aria-hidden="true"><span aria-hidden="true" class="number-art">10</span></div>
+            <strong lang="en">ten</strong>
+            <span class="translation">10</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Ten" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.3-numbers-ten.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="numbers-11">
+            <div class="art" aria-hidden="true"><span aria-hidden="true" class="number-art">11</span></div>
+            <strong lang="en">eleven</strong>
+            <span class="translation">11</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Eleven" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.3-numbers-eleven.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="numbers-12">
+            <div class="art" aria-hidden="true"><span aria-hidden="true" class="number-art">12</span></div>
+            <strong lang="en">twelve</strong>
+            <span class="translation">12</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Twelve" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.3-numbers-twelve.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="numbers-13">
+            <div class="art" aria-hidden="true"><span aria-hidden="true" class="number-art">13</span></div>
+            <strong lang="en">thirteen</strong>
+            <span class="translation">13</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Thirteen" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.3-numbers-thirteen.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="numbers-14">
+            <div class="art" aria-hidden="true"><span aria-hidden="true" class="number-art">14</span></div>
+            <strong lang="en">fourteen</strong>
+            <span class="translation">14</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Fourteen" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.3-numbers-fourteen.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="numbers-15">
+            <div class="art" aria-hidden="true"><span aria-hidden="true" class="number-art">15</span></div>
+            <strong lang="en">fifteen</strong>
+            <span class="translation">15</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Fifteen" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.3-numbers-fifteen.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="numbers-16">
+            <div class="art" aria-hidden="true"><span aria-hidden="true" class="number-art">16</span></div>
+            <strong lang="en">sixteen</strong>
+            <span class="translation">16</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Sixteen" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.5-numbers-sixteen.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="numbers-17">
+            <div class="art" aria-hidden="true"><span aria-hidden="true" class="number-art">17</span></div>
+            <strong lang="en">seventeen</strong>
+            <span class="translation">17</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Seventeen" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.5-numbers-seventeen.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="numbers-18">
+            <div class="art" aria-hidden="true"><span aria-hidden="true" class="number-art">18</span></div>
+            <strong lang="en">eighteen</strong>
+            <span class="translation">18</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Eighteen" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.5-numbers-eighteen.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="numbers-19">
+            <div class="art" aria-hidden="true"><span aria-hidden="true" class="number-art">19</span></div>
+            <strong lang="en">nineteen</strong>
+            <span class="translation">19</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Nineteen" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.5-numbers-nineteen.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="numbers-20">
+            <div class="art" aria-hidden="true"><span aria-hidden="true" class="number-art">20</span></div>
+            <strong lang="en">twenty</strong>
+            <span class="translation">20</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Twenty" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.5-numbers-twenty.mp3">🔊 Escuchar</button>
+          </article>
+        </div>
+      </section>
+      <section class="lesson-section dictionary-group" id="family" data-group="family">
+        <h2 class="section-heading"><span lang="en">Family</span><small>Familia</small></h2>
+        <p class="group-meta">ING1.2 · 6 tarjetas</p>
+        <div class="vocab-grid">
+          <article class="vocab-card dictionary-card" data-card="family-1">
+            <div class="art" aria-hidden="true"><span aria-hidden="true" class="emoji-art">👩🏽</span></div>
+            <strong lang="en">mum</strong>
+            <span class="translation">Mamá</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Mum" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.2-family-mum.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="family-2">
+            <div class="art" aria-hidden="true"><span aria-hidden="true" class="emoji-art">👨🏻</span></div>
+            <strong lang="en">dad</strong>
+            <span class="translation">Papá</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Dad" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.2-family-dad.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="family-3">
+            <div class="art" aria-hidden="true"><span aria-hidden="true" class="emoji-art">👦🏽</span></div>
+            <strong lang="en">brother</strong>
+            <span class="translation">Hermano</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Brother" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.2-family-brother.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="family-4">
+            <div class="art" aria-hidden="true"><span aria-hidden="true" class="emoji-art">👧🏻</span></div>
+            <strong lang="en">sister</strong>
+            <span class="translation">Hermana</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Sister" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.2-family-sister.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="family-5">
+            <div class="art" aria-hidden="true"><span aria-hidden="true" class="emoji-art">👵🏽</span></div>
+            <strong lang="en">grandma</strong>
+            <span class="translation">Abuela</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Grandma" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.2-family-grandma.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="family-6">
+            <div class="art" aria-hidden="true"><span aria-hidden="true" class="emoji-art">👴🏻</span></div>
+            <strong lang="en">grandad</strong>
+            <span class="translation">Abuelo</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Grandad" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.2-family-grandad.mp3">🔊 Escuchar</button>
+          </article>
+        </div>
+      </section>
+      <section class="lesson-section dictionary-group" id="body" data-group="body">
+        <h2 class="section-heading"><span lang="en">Body and face</span><small>Cuerpo y cara</small></h2>
+        <p class="group-meta">ING1.2 · 9 tarjetas</p>
+        <div class="vocab-grid">
+          <article class="vocab-card dictionary-card" data-card="body-1">
+            <div class="art" aria-hidden="true"><svg aria-hidden="true" class="object-art" viewBox="0 0 80 80">
+<circle cx="40" cy="35" fill="#efc19a" r="24" stroke="#80573e" stroke-width="2"></circle>
+<path d="M16 33Q12 4 40 7Q69 6 64 33Q45 26 35 17Q30 29 16 33" fill="#674631"></path>
+<circle cx="32" cy="36" r="2.5"></circle>
+<circle cx="48" cy="36" r="2.5"></circle>
+<path d="M32 47q8 8 16 0" fill="none" stroke="#974e49" stroke-width="2"></path>
+<path d="M32 59v10h16V59" fill="#efc19a"></path>
+</svg></div>
+            <strong lang="en">head</strong>
+            <span class="translation">Cabeza</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Head" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.2-body-head.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="body-2">
+            <div class="art" aria-hidden="true"><svg aria-hidden="true" class="object-art" viewBox="0 0 80 80">
+<path d="M29 20h22l8 40H21Z" fill="#8eb8e6"></path>
+<path d="M25 25L8 54M55 25l17 29" stroke="#e8b38f" stroke-linecap="round" stroke-width="12"></path>
+</svg></div>
+            <strong lang="en">arms</strong>
+            <span class="translation">Brazos</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Arms" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.2-body-arms.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="body-3">
+            <div class="art" aria-hidden="true"><span aria-hidden="true" class="emoji-art">🙌</span></div>
+            <strong lang="en">hands</strong>
+            <span class="translation">Manos</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Hands" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.2-body-hands.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="body-4">
+            <div class="art" aria-hidden="true"><svg aria-hidden="true" class="object-art" viewBox="0 0 80 80">
+<path d="M20 8h40l-5 25H25Z" fill="#7d99d6"></path>
+<path d="M28 29l-5 39M52 29l5 39" stroke="#e8b38f" stroke-linecap="round" stroke-width="13"></path>
+</svg></div>
+            <strong lang="en">legs</strong>
+            <span class="translation">Piernas (patas en animales)</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Legs" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.2-body-legs.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="body-5">
+            <div class="art" aria-hidden="true"><svg aria-hidden="true" class="object-art" viewBox="0 0 80 80"><ellipse cx="25" cy="43" fill="#eac09a" rx="13" ry="25" transform="rotate(-10 25 43)"></ellipse><ellipse cx="55" cy="43" fill="#eac09a" rx="13" ry="25" transform="rotate(10 55 43)"></ellipse>
+<path d="M13 25q12-9 24 0M43 25q12-9 24 0" fill="none" stroke="#9e6d50" stroke-width="2"></path>
+</svg></div>
+            <strong lang="en">feet</strong>
+            <span class="translation">Pies</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Feet" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.2-body-feet.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="body-6">
+            <div class="art" aria-hidden="true"><span aria-hidden="true" class="emoji-art">👀</span></div>
+            <strong lang="en">eyes</strong>
+            <span class="translation">Ojos</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Eyes" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.2-body-eyes.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="body-7">
+            <div class="art" aria-hidden="true"><svg aria-hidden="true" class="object-art" viewBox="0 0 80 80">
+<path d="M25 10Q5 10 8 35q2 15 11 20l5 10q8 0 8-11V23Q31 10 25 10ZM55 10q20 0 17 25q-2 15-11 20l-5 10q-8 0-8-11V23q1-13 7-13Z" fill="#efc19a" stroke="#9f7256" stroke-width="2"></path>
+<path d="M17 25q12-7 9 10M63 25q-12-7-9 10" fill="none" stroke="#9f7256" stroke-width="2"></path>
+</svg></div>
+            <strong lang="en">ears</strong>
+            <span class="translation">Orejas</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Ears" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.2-body-ears.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="body-8">
+            <div class="art" aria-hidden="true"><span aria-hidden="true" class="emoji-art">👃</span></div>
+            <strong lang="en">nose</strong>
+            <span class="translation">Nariz</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Nose" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.2-body-nose.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="body-9">
+            <div class="art" aria-hidden="true"><span aria-hidden="true" class="emoji-art">👄</span></div>
+            <strong lang="en">mouth</strong>
+            <span class="translation">Boca</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Mouth" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.2-body-mouth.mp3">🔊 Escuchar</button>
+          </article>
+        </div>
+      </section>
+      <section class="lesson-section dictionary-group" id="feelings" data-group="feelings">
+        <h2 class="section-heading"><span lang="en">Feelings</span><small>Emociones</small></h2>
+        <p class="group-meta">ING1.2 · 4 tarjetas</p>
+        <div class="vocab-grid">
+          <article class="vocab-card dictionary-card" data-card="feelings-1">
+            <div class="art" aria-hidden="true"><span aria-hidden="true" class="emoji-art">😊</span></div>
+            <strong lang="en">happy</strong>
+            <span class="translation">Feliz</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Happy" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.2-feelings-happy.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="feelings-2">
+            <div class="art" aria-hidden="true"><span aria-hidden="true" class="emoji-art">😢</span></div>
+            <strong lang="en">sad</strong>
+            <span class="translation">Triste</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Sad" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.2-feelings-sad.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="feelings-3">
+            <div class="art" aria-hidden="true"><span aria-hidden="true" class="emoji-art">😠</span></div>
+            <strong lang="en">angry</strong>
+            <span class="translation">Enfadado/a</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Angry" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.2-feelings-angry.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="feelings-4">
+            <div class="art" aria-hidden="true"><span aria-hidden="true" class="emoji-art">😴</span></div>
+            <strong lang="en">tired</strong>
+            <span class="translation">Cansado/a</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Tired" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.2-feelings-tired.mp3">🔊 Escuchar</button>
+          </article>
+        </div>
+      </section>
+      <section class="lesson-section dictionary-group" id="clothes" data-group="clothes">
+        <h2 class="section-heading"><span lang="en">Clothes</span><small>Ropa</small></h2>
+        <p class="group-meta">ING1.2 · 4 tarjetas</p>
+        <div class="vocab-grid">
+          <article class="vocab-card dictionary-card" data-card="clothes-1">
+            <div class="art" aria-hidden="true"><span aria-hidden="true" class="emoji-art">👕</span></div>
+            <strong lang="en">t-shirt</strong>
+            <span class="translation">Camiseta</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="T-shirt" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.2-clothes-t-shirt.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="clothes-2">
+            <div class="art" aria-hidden="true"><span aria-hidden="true" class="emoji-art">👟</span></div>
+            <strong lang="en">shoes</strong>
+            <span class="translation">Zapatos</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Shoes" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.2-clothes-shoes.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="clothes-3">
+            <div class="art" aria-hidden="true"><span aria-hidden="true" class="emoji-art">🧥</span></div>
+            <strong lang="en">coat</strong>
+            <span class="translation">Abrigo</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Coat" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.2-clothes-coat.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="clothes-4">
+            <div class="art" aria-hidden="true"><span aria-hidden="true" class="emoji-art">👒</span></div>
+            <strong lang="en">hat</strong>
+            <span class="translation">Sombrero / gorro</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Hat" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.2-clothes-hat.mp3">🔊 Escuchar</button>
+          </article>
+        </div>
+      </section>
+      <section class="lesson-section dictionary-group" id="toys" data-group="toys">
+        <h2 class="section-heading"><span lang="en">Toys</span><small>Juguetes</small></h2>
+        <p class="group-meta">ING1.3 · 7 tarjetas</p>
+        <div class="vocab-grid">
+          <article class="vocab-card dictionary-card" data-card="toys-1">
+            <div class="art" aria-hidden="true"><svg aria-hidden="true" class="object-art" viewBox="0 0 80 80">
+<circle cx="40" cy="40" fill="#e5484d" r="29" stroke="#344238" stroke-width="2"></circle>
+<path d="M12 40h56M40 11q-30 29 0 58M40 11q30 29 0 58" fill="none" stroke="#344238" stroke-width="1.5"></path>
+</svg></div>
+            <strong lang="en">ball</strong>
+            <span class="translation">Pelota</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Ball" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.3-toys-ball.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="toys-2">
+            <div class="art" aria-hidden="true"><svg aria-hidden="true" class="object-art" viewBox="0 0 80 80">
+<circle cx="40" cy="20" fill="#efc19a" r="13" stroke="#80573e"></circle>
+<path d="M26 18Q25 3 40 4Q55 4 54 18L40 10Z" fill="#79553d"></path>
+<circle cx="36" cy="20" r="1.5"></circle>
+<circle cx="44" cy="20" r="1.5"></circle>
+<path d="M32 34h16l14 27H18Z" fill="#b58ad9" stroke="#77549e"></path>
+<path d="M29 36 15 50M51 36l14 14M32 61v14M48 61v14" stroke="#efc19a" stroke-linecap="round" stroke-width="7"></path>
+</svg></div>
+            <strong lang="en">doll</strong>
+            <span class="translation">Muñeca</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Doll" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.3-toys-doll.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="toys-3">
+            <div class="art" aria-hidden="true"><svg aria-hidden="true" class="object-art" viewBox="0 0 80 80">
+<path d="M8 40h12l10-17h24l12 17h6v20H8Z" fill="#e5484d" stroke="#344238" stroke-width="2"></path>
+<path d="M28 37l6-10h18l7 10Z" fill="#d6eafa"></path>
+<circle cx="23" cy="60" fill="#344238" r="9"></circle>
+<circle cx="58" cy="60" fill="#344238" r="9"></circle>
+</svg></div>
+            <strong lang="en">car</strong>
+            <span class="translation">Coche</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Car" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.3-toys-car.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="toys-4">
+            <div class="art" aria-hidden="true"><span aria-hidden="true" class="emoji-art">🧸</span></div>
+            <strong lang="en">teddy bear</strong>
+            <span class="translation">Oso de peluche</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Teddy bear" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.3-toys-teddy-bear.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="toys-5">
+            <div class="art" aria-hidden="true"><svg aria-hidden="true" class="object-art" viewBox="0 0 80 80">
+<path d="M40 5 69 32 40 64 11 32Z" fill="#347edb" stroke="#344238" stroke-width="2"></path>
+<path d="M40 5v59M11 32h58M40 64q-12 5 0 12" fill="none" stroke="#344238" stroke-width="1.6"></path>
+</svg></div>
+            <strong lang="en">kite</strong>
+            <span class="translation">Cometa</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Kite" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.3-toys-kite.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="toys-6">
+            <div class="art" aria-hidden="true"><span aria-hidden="true" class="emoji-art">🚂</span></div>
+            <strong lang="en">train</strong>
+            <span class="translation">Tren</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Train" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.3-toys-train.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="toys-7">
+            <div class="art" aria-hidden="true"><span aria-hidden="true" class="emoji-art">🤖</span></div>
+            <strong lang="en">robot</strong>
+            <span class="translation">Robot</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Robot" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.3-toys-robot.mp3">🔊 Escuchar</button>
+          </article>
+        </div>
+      </section>
+      <section class="lesson-section dictionary-group" id="shapes" data-group="shapes">
+        <h2 class="section-heading"><span lang="en">Shapes</span><small>Formas geométricas</small></h2>
+        <p class="group-meta">ING1.3 · 4 tarjetas</p>
+        <div class="vocab-grid">
+          <article class="vocab-card dictionary-card" data-card="shapes-1">
+            <div class="art" aria-hidden="true"><svg aria-hidden="true" class="object-art" viewBox="0 0 80 80">
+<circle cx="40" cy="40" fill="#78b6e6" r="30" stroke="#386f9a" stroke-width="2"></circle>
+</svg></div>
+            <strong lang="en">circle</strong>
+            <span class="translation">Círculo</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Circle" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.3-shapes-circle.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="shapes-2">
+            <div class="art" aria-hidden="true"><svg aria-hidden="true" class="object-art" viewBox="0 0 80 80">
+<rect fill="#f1cb55" height="56" stroke="#a68224" stroke-width="2" width="56" x="12" y="12"></rect>
+</svg></div>
+            <strong lang="en">square</strong>
+            <span class="translation">Cuadrado</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Square" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.3-shapes-square.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="shapes-3">
+            <div class="art" aria-hidden="true"><svg aria-hidden="true" class="object-art" viewBox="0 0 80 80">
+<path d="M40 7 73 67H7Z" fill="#72ba7c" stroke="#387944" stroke-width="2"></path>
+</svg></div>
+            <strong lang="en">triangle</strong>
+            <span class="translation">Triángulo</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Triangle" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.3-shapes-triangle.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="shapes-4">
+            <div class="art" aria-hidden="true"><svg aria-hidden="true" class="object-art" viewBox="0 0 80 80">
+<rect fill="#d9a1d9" height="38" stroke="#925b92" stroke-width="2" width="66" x="7" y="21"></rect>
+</svg></div>
+            <strong lang="en">rectangle</strong>
+            <span class="translation">Rectángulo</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Rectangle" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.3-shapes-rectangle.mp3">🔊 Escuchar</button>
+          </article>
+        </div>
+      </section>
+      <section class="lesson-section dictionary-group" id="size" data-group="size">
+        <h2 class="section-heading"><span lang="en">Size and condition</span><small>Tamaño y estado</small></h2>
+        <p class="group-meta">ING1.3 · 4 tarjetas</p>
+        <div class="vocab-grid">
+          <article class="vocab-card dictionary-card" data-card="size-1">
+            <div class="art" aria-hidden="true"><svg aria-hidden="true" class="object-art" viewBox="0 0 80 80">
+<circle cx="40" cy="40" fill="#b6a2e8" r="34" stroke="#7052a8" stroke-width="2"></circle>
+</svg></div>
+            <strong lang="en">big</strong>
+            <span class="translation">Grande</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Big" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.3-size-big.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="size-2">
+            <div class="art" aria-hidden="true"><svg aria-hidden="true" class="object-art" viewBox="0 0 80 80">
+<circle cx="40" cy="40" fill="#b6a2e8" r="13" stroke="#7052a8" stroke-width="2"></circle>
+</svg></div>
+            <strong lang="en">small</strong>
+            <span class="translation">Pequeño</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Small" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.3-size-small.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="size-3">
+            <div class="art" aria-hidden="true"><svg aria-hidden="true" class="object-art" viewBox="0 0 80 80">
+<rect fill="#f1cb55" height="40" rx="8" stroke="#987926" width="60" x="10" y="20"></rect>
+<path d="M60 4v15M53 11h14M15 5v10M10 10h10" stroke="#c59000" stroke-width="3"></path>
+</svg></div>
+            <strong lang="en">new</strong>
+            <span class="translation">Nuevo</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="New" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.3-size-new.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="size-4">
+            <div class="art" aria-hidden="true"><svg aria-hidden="true" class="object-art" viewBox="0 0 80 80">
+<rect fill="#d9b670" height="40" rx="8" stroke="#987926" width="60" x="10" y="20"></rect>
+<path d="M30 20l5 12-7 8 8 20M58 25l-8 9" fill="none" stroke="#866a3b" stroke-width="2"></path>
+</svg></div>
+            <strong lang="en">old</strong>
+            <span class="translation">Viejo</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Old" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.3-size-old.mp3">🔊 Escuchar</button>
+          </article>
+        </div>
+      </section>
+      <section class="lesson-section dictionary-group" id="animals" data-group="animals">
+        <h2 class="section-heading"><span lang="en">Animals</span><small>Animales domésticos y de granja</small></h2>
+        <p class="group-meta">ING1.4 · 11 tarjetas</p>
+        <div class="vocab-grid">
+          <article class="vocab-card dictionary-card" data-card="animals-1">
+            <div class="art" aria-hidden="true"><svg aria-hidden="true" class="object-art" viewBox="0 0 80 80"><ellipse cx="39" cy="48" fill="#ad7547" rx="24" ry="15" stroke="#725031" stroke-width="2"></ellipse>
+<circle cx="61" cy="30" fill="#ad7547" r="14" stroke="#725031" stroke-width="2"></circle><ellipse cx="51" cy="31" fill="#765033" rx="7" ry="13"></ellipse><ellipse cx="69" cy="38" fill="#e8b88b" rx="9" ry="6"></ellipse>
+<circle cx="65" cy="27" r="2"></circle>
+<circle cx="76" cy="37" r="2.5"></circle>
+<path d="M22 59v14m14-13v13m14-13v13m8-16v16M15 45Q0 36 7 28" fill="none" stroke="#925f39" stroke-linecap="round" stroke-width="6"></path>
+</svg></div>
+            <strong lang="en">dog</strong>
+            <span class="translation">Perro</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Dog" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.4-pets-dog.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="animals-2">
+            <div class="art" aria-hidden="true"><svg aria-hidden="true" class="object-art" viewBox="0 0 80 80"><ellipse cx="38" cy="53" fill="#353940" rx="23" ry="16" stroke="#22272a" stroke-width="2"></ellipse>
+<circle cx="57" cy="31" fill="#353940" r="15"></circle>
+<path d="M44 21l1-15 11 10 12-10 3 18" fill="#353940"></path>
+<circle cx="52" cy="30" fill="#b2da80" r="2.5"></circle>
+<circle cx="62" cy="30" fill="#b2da80" r="2.5"></circle>
+<path d="M55 36h5l-2.5 3Z" fill="#eca6b6"></path>
+<path d="M22 62v12m14-10v10m13-10v10m9-14v14M16 53Q1 52 7 30" fill="none" stroke="#353940" stroke-linecap="round" stroke-width="6"></path>
+</svg></div>
+            <strong lang="en">cat</strong>
+            <span class="translation">Gato</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Cat" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.4-pets-cat.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="animals-3">
+            <div class="art" aria-hidden="true"><svg aria-hidden="true" class="object-art" viewBox="0 0 80 80"><ellipse cx="39" cy="56" fill="#fff" rx="25" ry="17" stroke="#65717b" stroke-width="2"></ellipse><ellipse cx="61" cy="36" fill="#fff" rx="16" ry="17" stroke="#65717b" stroke-width="2"></ellipse><ellipse cx="55" cy="15" fill="#fff" rx="6" ry="13" stroke="#65717b" stroke-width="2" transform="rotate(-10 55 15)"></ellipse><ellipse cx="67" cy="15" fill="#fff" rx="6" ry="13" stroke="#65717b" stroke-width="2" transform="rotate(12 67 15)"></ellipse>
+<path d="M55 8v12m12-12v12" stroke="#edaabd" stroke-linecap="round" stroke-width="3"></path>
+<circle cx="66" cy="34" fill="#293238" r="2.5"></circle>
+<circle cx="76" cy="40" fill="#ed98ab" r="2.5"></circle>
+<circle cx="12" cy="52" fill="#fff" r="9" stroke="#65717b" stroke-width="2"></circle><ellipse cx="35" cy="72" fill="#fff" rx="13" ry="4" stroke="#65717b"></ellipse><ellipse cx="60" cy="68" fill="#fff" rx="10" ry="4" stroke="#65717b"></ellipse>
+</svg></div>
+            <strong lang="en">rabbit</strong>
+            <span class="translation">Conejo</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Rabbit" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.4-pets-rabbit.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="animals-4">
+            <div class="art" aria-hidden="true"><svg aria-hidden="true" class="object-art" viewBox="0 0 80 80"><ellipse cx="35" cy="49" fill="#7babdc" rx="24" ry="18" stroke="#4775a0" stroke-width="2"></ellipse>
+<circle cx="58" cy="32" fill="#7babdc" r="15" stroke="#4775a0" stroke-width="2"></circle>
+<path d="M71 30l9 5-9 5Z" fill="#edab45"></path>
+<circle cx="62" cy="28" r="2.5"></circle>
+<path d="M13 44 2 36l4 16 12 4M23 42q22-4 21 12-13 9-21-12Z" fill="#4c88c7"></path>
+<path d="M31 67v8m13-8v8" stroke="#c58b3d" stroke-width="3"></path>
+</svg></div>
+            <strong lang="en">bird</strong>
+            <span class="translation">Pájaro</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Bird" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.4-pets-bird.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="animals-5">
+            <div class="art" aria-hidden="true"><svg aria-hidden="true" class="object-art" viewBox="0 0 80 80">
+<path d="M20 39 4 20v38Z" fill="#65a4e7" stroke="#32669a" stroke-width="2"></path><ellipse cx="47" cy="39" fill="#65a4e7" rx="29" ry="19" stroke="#32669a" stroke-width="2"></ellipse>
+<path d="M39 21l9-10 10 12M39 55l11 11 9-10" fill="#387dbf"></path>
+<circle cx="63" cy="34" fill="white" r="5"></circle>
+<circle cx="64" cy="34" r="2.5"></circle>
+<path d="M70 45q-4 4-8 0" fill="none" stroke="#32669a" stroke-width="2"></path>
+</svg></div>
+            <strong lang="en">fish</strong>
+            <span class="translation">Pez</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Fish" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.4-pets-fish.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="animals-6">
+            <div class="art" aria-hidden="true"><svg aria-hidden="true" class="object-art" viewBox="0 0 80 80">
+<rect fill="#fff" height="36" rx="14" stroke="#4b5359" stroke-width="2" width="53" x="12" y="23"></rect>
+<path d="M23 24q20-4 18 14t-15 9q-13-3-3-23M49 42q13-9 16 7v9H48Z" fill="#343b3c"></path>
+<path d="M21 56v19m15-19v19m15-19v19m10-19v19" stroke="#535b5c" stroke-linecap="round" stroke-width="6"></path>
+<path d="M12 32Q1 23 4 14" fill="none" stroke="#535b5c" stroke-width="3"></path><ellipse cx="65" cy="27" fill="#fff" rx="13" ry="16" stroke="#4b5359" stroke-width="2"></ellipse>
+<path d="M56 14 49 6 48 19M73 13l6-8v13" fill="#d5b68c" stroke="#806f5b"></path><ellipse cx="65" cy="36" fill="#eeb0b6" rx="12" ry="7"></ellipse>
+<circle cx="60" cy="25" r="2"></circle>
+<circle cx="70" cy="25" r="2"></circle>
+<circle cx="61" cy="36" r="1.5"></circle>
+<circle cx="69" cy="36" r="1.5"></circle>
+</svg></div>
+            <strong lang="en">cow</strong>
+            <span class="translation">Vaca</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Cow" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.4-farm-cow.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="animals-7">
+            <div class="art" aria-hidden="true"><svg aria-hidden="true" class="object-art" viewBox="0 0 80 80"><ellipse cx="33" cy="43" fill="#ae7545" rx="23" ry="16" stroke="#785233" stroke-width="2"></ellipse>
+<path d="M48 43 50 17 64 10 76 25 73 37 61 39 56 52" fill="#ae7545" stroke="#785233" stroke-width="2"></path>
+<path d="M53 15 51 3 61 11 67 4 68 13M49 17l-7 26" fill="#ae7545" stroke="#67412b" stroke-width="4"></path>
+<circle cx="66" cy="23" r="2"></circle>
+<path d="M18 53v22m14-20v20m15-20v20m10-24v24M10 39Q-2 46 7 64" fill="none" stroke="#785233" stroke-linecap="round" stroke-width="5"></path>
+</svg></div>
+            <strong lang="en">horse</strong>
+            <span class="translation">Caballo</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Horse" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.4-farm-horse.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="animals-8">
+            <div class="art" aria-hidden="true"><svg aria-hidden="true" class="object-art" viewBox="0 0 80 80"><ellipse cx="35" cy="51" fill="#f3a5bb" rx="25" ry="18" stroke="#a65d76" stroke-width="2"></ellipse>
+<circle cx="58" cy="37" fill="#f3a5bb" r="17" stroke="#a65d76" stroke-width="2"></circle>
+<path d="M45 24 43 9 57 21M64 21l12-10-2 17" fill="#f3a5bb" stroke="#a65d76"></path><ellipse cx="68" cy="43" fill="#eb88a5" rx="10" ry="7"></ellipse>
+<circle cx="65" cy="43" r="1.5"></circle>
+<circle cx="71" cy="43" r="1.5"></circle>
+<circle cx="55" cy="32" r="2"></circle>
+<path d="M23 65v10m13-9v9m12-9v9m8-13v13M10 46q-11-8-4-13t5 7" fill="none" stroke="#a65d76" stroke-linecap="round" stroke-width="3"></path>
+</svg></div>
+            <strong lang="en">pig</strong>
+            <span class="translation">Cerdo</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Pig" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.4-farm-pig.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="animals-9">
+            <div class="art" aria-hidden="true"><svg aria-hidden="true" class="object-art" viewBox="0 0 80 80"><g fill="#fff" stroke="#828a8d" stroke-width="1.6">
+<circle cx="25" cy="40" r="16"></circle>
+<circle cx="40" cy="32" r="17"></circle>
+<circle cx="53" cy="43" r="16"></circle>
+<circle cx="41" cy="54" r="17"></circle>
+<circle cx="25" cy="55" r="15"></circle></g><ellipse cx="63" cy="40" fill="#626970" rx="12" ry="16"></ellipse>
+<path d="M20 66v10m14-8v8m15-10v10m8-12v12" stroke="#626970" stroke-linecap="round" stroke-width="5"></path>
+<circle cx="65" cy="36" fill="#fff" r="2"></circle>
+</svg></div>
+            <strong lang="en">sheep</strong>
+            <span class="translation">Oveja</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Sheep" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.4-farm-sheep.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="animals-10">
+            <div class="art" aria-hidden="true"><svg aria-hidden="true" class="object-art" viewBox="0 0 80 80"><ellipse cx="34" cy="53" fill="#f5d747" rx="27" ry="17" stroke="#b59025" stroke-width="2"></ellipse>
+<circle cx="59" cy="31" fill="#f5d747" r="16" stroke="#b59025" stroke-width="2"></circle>
+<path d="M71 30l9 6-10 5Z" fill="#f39a39" stroke="#bd7429"></path>
+<circle cx="64" cy="27" fill="#242e34" r="2.5"></circle>
+<path d="M21 47q17-5 25 8-17 10-25-8Z" fill="#e9b837"></path>
+<path d="M29 70v5h-8m26-5v5h8" fill="none" stroke="#dd8d2c" stroke-linecap="round" stroke-width="3"></path>
+</svg></div>
+            <strong lang="en">duck</strong>
+            <span class="translation">Pato</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Duck" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.4-farm-duck.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="animals-11">
+            <div class="art" aria-hidden="true"><svg aria-hidden="true" class="object-art" viewBox="0 0 80 80"><ellipse cx="34" cy="51" fill="#d49b5b" rx="25" ry="17" stroke="#906238" stroke-width="2"></ellipse>
+<circle cx="57" cy="29" fill="#d49b5b" r="14" stroke="#906238" stroke-width="2"></circle>
+<path d="M46 17q-3-12 5-9 4-10 8 0 8-5 10 8" fill="#df4d4d"></path>
+<path d="M69 28l11 6-11 5" fill="#edb449"></path>
+<circle cx="61" cy="26" r="2.5"></circle>
+<path d="M14 43 2 29l4 21 12 9M24 45q17-5 22 9-14 8-22-9Z" fill="#9c693e"></path>
+<path d="M29 68v8m16-8v8" stroke="#bb8737" stroke-width="3"></path>
+</svg></div>
+            <strong lang="en">hen</strong>
+            <span class="translation">Gallina</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Hen" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.4-farm-hen.mp3">🔊 Escuchar</button>
+          </article>
+        </div>
+      </section>
+      <section class="lesson-section dictionary-group" id="actions" data-group="actions">
+        <h2 class="section-heading"><span lang="en">Actions</span><small>Acciones</small></h2>
+        <p class="group-meta">ING1.4 · 4 tarjetas</p>
+        <div class="vocab-grid">
+          <article class="vocab-card dictionary-card" data-card="actions-1">
+            <div class="art" aria-hidden="true"><svg aria-hidden="true" class="object-art" viewBox="0 0 80 80"><g transform="translate(10 0) scale(.85)"><ellipse cx="39" cy="48" fill="#ad7547" rx="24" ry="15" stroke="#725031" stroke-width="2"></ellipse>
+<circle cx="61" cy="30" fill="#ad7547" r="14" stroke="#725031" stroke-width="2"></circle><ellipse cx="51" cy="31" fill="#765033" rx="7" ry="13"></ellipse><ellipse cx="69" cy="38" fill="#e8b88b" rx="9" ry="6"></ellipse>
+<circle cx="65" cy="27" r="2"></circle>
+<circle cx="76" cy="37" r="2.5"></circle>
+<path d="M22 59v14m14-13v13m14-13v13m8-16v16M15 45Q0 36 7 28" fill="none" stroke="#925f39" stroke-linecap="round" stroke-width="6"></path></g>
+<path d="M1 43h10m-9 7h8m-7 7h7" stroke="#6a58b8" stroke-linecap="round" stroke-width="2"></path>
+</svg></div>
+            <strong lang="en">run</strong>
+            <span class="translation">Correr</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Run" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.4-verbs-run.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="actions-2">
+            <div class="art" aria-hidden="true"><svg aria-hidden="true" class="object-art" viewBox="0 0 80 80"><g transform="translate(10 0) scale(.85)"><ellipse cx="39" cy="56" fill="#fff" rx="25" ry="17" stroke="#65717b" stroke-width="2"></ellipse><ellipse cx="61" cy="36" fill="#fff" rx="16" ry="17" stroke="#65717b" stroke-width="2"></ellipse><ellipse cx="55" cy="15" fill="#fff" rx="6" ry="13" stroke="#65717b" stroke-width="2" transform="rotate(-10 55 15)"></ellipse><ellipse cx="67" cy="15" fill="#fff" rx="6" ry="13" stroke="#65717b" stroke-width="2" transform="rotate(12 67 15)"></ellipse>
+<path d="M55 8v12m12-12v12" stroke="#edaabd" stroke-linecap="round" stroke-width="3"></path>
+<circle cx="66" cy="34" fill="#293238" r="2.5"></circle>
+<circle cx="76" cy="40" fill="#ed98ab" r="2.5"></circle>
+<circle cx="12" cy="52" fill="#fff" r="9" stroke="#65717b" stroke-width="2"></circle><ellipse cx="35" cy="72" fill="#fff" rx="13" ry="4" stroke="#65717b"></ellipse><ellipse cx="60" cy="68" fill="#fff" rx="10" ry="4" stroke="#65717b"></ellipse></g>
+<path d="M15 76q-7-11-1-21m-7 8 7-8 5 9" fill="none" stroke="#6a58b8" stroke-width="2"></path>
+</svg></div>
+            <strong lang="en">jump</strong>
+            <span class="translation">Saltar</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Jump" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.4-verbs-jump.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="actions-3">
+            <div class="art" aria-hidden="true"><svg aria-hidden="true" class="object-art" viewBox="0 0 80 80"><g transform="translate(10 0) scale(.85)"><ellipse cx="35" cy="49" fill="#7babdc" rx="24" ry="18" stroke="#4775a0" stroke-width="2"></ellipse>
+<circle cx="58" cy="32" fill="#7babdc" r="15" stroke="#4775a0" stroke-width="2"></circle>
+<path d="M71 30l9 5-9 5Z" fill="#edab45"></path>
+<circle cx="62" cy="28" r="2.5"></circle>
+<path d="M13 44 2 36l4 16 12 4M23 42q22-4 21 12-13 9-21-12Z" fill="#4c88c7"></path>
+<path d="M31 67v8m13-8v8" stroke="#c58b3d" stroke-width="3"></path></g>
+<path d="M7 12h20m-23 7h15m-4 10h10" stroke="#77a7ce" stroke-linecap="round" stroke-width="2"></path>
+</svg></div>
+            <strong lang="en">fly</strong>
+            <span class="translation">Volar</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Fly" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.4-verbs-fly.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="actions-4">
+            <div class="art" aria-hidden="true"><svg aria-hidden="true" class="object-art" viewBox="0 0 80 80"><g transform="translate(10 0) scale(.85)">
+<path d="M20 39 4 20v38Z" fill="#65a4e7" stroke="#32669a" stroke-width="2"></path><ellipse cx="47" cy="39" fill="#65a4e7" rx="29" ry="19" stroke="#32669a" stroke-width="2"></ellipse>
+<path d="M39 21l9-10 10 12M39 55l11 11 9-10" fill="#387dbf"></path>
+<circle cx="63" cy="34" fill="white" r="5"></circle>
+<circle cx="64" cy="34" r="2.5"></circle>
+<path d="M70 45q-4 4-8 0" fill="none" stroke="#32669a" stroke-width="2"></path></g>
+<path d="M2 62q8-5 16 0t16 0 16 0 16 0 12 0M2 71q8-5 16 0t16 0 16 0 16 0 12 0" fill="none" stroke="#4899d1" stroke-width="3"></path>
+</svg></div>
+            <strong lang="en">swim</strong>
+            <span class="translation">Nadar</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Swim" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.4-verbs-swim.mp3">🔊 Escuchar</button>
+          </article>
+        </div>
+      </section>
+      <section class="lesson-section dictionary-group" id="food" data-group="food">
+        <h2 class="section-heading"><span lang="en">Food and drinks</span><small>Alimentos y bebidas</small></h2>
+        <p class="group-meta">ING1.5 · 14 tarjetas</p>
+        <div class="vocab-grid">
+          <article class="vocab-card dictionary-card" data-card="food-1">
+            <div class="art" aria-hidden="true"><svg aria-hidden="true" class="object-art" viewBox="0 0 80 80">
+<path d="M40 25C20 9 5 31 12 51S29 78 40 70C51 78 69 67 72 49S60 12 40 25Z" fill="#e5484d" stroke="#ac3039" stroke-width="2"></path>
+<path d="M40 25Q36 13 43 7" fill="none" stroke="#775031" stroke-linecap="round" stroke-width="5"></path>
+<path d="M42 19Q58 3 68 13 58 26 42 19" fill="#47a45a"></path>
+<path d="M23 33q-8 9-5 18" fill="none" stroke="#ffb5a6" stroke-linecap="round" stroke-width="4"></path>
+</svg></div>
+            <strong lang="en">apple</strong>
+            <span class="translation">Manzana</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Apple" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.5-fruit-apple.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="food-2">
+            <div class="art" aria-hidden="true"><svg aria-hidden="true" class="object-art" viewBox="0 0 80 80">
+<path d="M12 17Q18 61 48 59 65 58 72 35L77 38Q75 72 45 74 9 72 5 23Z" fill="#f5d348" stroke="#b68f28" stroke-width="2"></path>
+<path d="M10 19l-2-9 7-3 4 12M72 35l4-7 5 5-4 8" fill="#8a7944"></path>
+<path d="M17 33q11 32 37 31" fill="none" stroke="#ffef9a" stroke-width="3"></path>
+</svg></div>
+            <strong lang="en">banana</strong>
+            <span class="translation">Plátano</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Banana" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.5-fruit-banana.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="food-3">
+            <div class="art" aria-hidden="true"><svg aria-hidden="true" class="object-art" viewBox="0 0 80 80">
+<circle cx="40" cy="43" fill="#f39832" r="32" stroke="#cf7224" stroke-width="2"></circle>
+<path d="M40 13q3-10 15-10 5 12-15 14" fill="#4c9f49"></path>
+<path d="M40 14v-7" stroke="#86623b" stroke-width="3"></path><g fill="#fbc568">
+<circle cx="23" cy="33" r="2"></circle>
+<circle cx="20" cy="45" r="1.5"></circle>
+<circle cx="30" cy="26" r="1.8"></circle>
+<circle cx="31" cy="42" r="1.2"></circle></g>
+</svg></div>
+            <strong lang="en">orange</strong>
+            <span class="translation">Naranja</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Orange" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.5-fruit-orange.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="food-4">
+            <div class="art" aria-hidden="true"><svg aria-hidden="true" class="object-art" viewBox="0 0 80 80">
+<path d="M28 27q1-16 12-16t12 16q0 12 13 24 11 19-9 25H24Q4 70 15 51q13-12 13-24Z" fill="#a6c85b" stroke="#78943c" stroke-width="2"></path>
+<path d="M40 13q-2-7 3-12" fill="none" stroke="#89613a" stroke-width="4"></path>
+<path d="M42 9q13-8 23 0-12 9-23 0" fill="#4b9e53"></path>
+</svg></div>
+            <strong lang="en">pear</strong>
+            <span class="translation">Pera</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Pear" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.5-fruit-pear.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="food-5">
+            <div class="art" aria-hidden="true"><svg aria-hidden="true" class="object-art" viewBox="0 0 80 80">
+<path d="M40 18C18 8 3 26 14 46L34 73q6 8 12 0l20-27C77 26 62 8 40 18Z" fill="#e74d5d" stroke="#b9364a" stroke-width="2"></path>
+<path d="M40 21 20 9l5 14-13 3 22 5 6-7 6 7 22-5-13-3 5-14Z" fill="#4a9d53"></path><g fill="#ffdf85"><ellipse cx="25" cy="39" rx="2" ry="3"></ellipse><ellipse cx="43" cy="38" rx="2" ry="3"></ellipse><ellipse cx="55" cy="45" rx="2" ry="3"></ellipse><ellipse cx="33" cy="54" rx="2" ry="3"></ellipse><ellipse cx="43" cy="65" rx="2" ry="3"></ellipse></g>
+</svg></div>
+            <strong lang="en">strawberry</strong>
+            <span class="translation">Fresa</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Strawberry" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.5-fruit-strawberry.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="food-6">
+            <div class="art" aria-hidden="true"><svg aria-hidden="true" class="object-art" viewBox="0 0 80 80">
+<path d="M8 48Q6 21 31 17H56Q77 22 75 49L69 65H13Z" fill="#c68c47" stroke="#8f5a2e" stroke-width="2"></path>
+<path d="M18 45Q14 27 33 25h23q14 4 11 20l-5 12H21Z" fill="#f5dfad"></path>
+<path d="M28 21l8 13m7-15 8 13m6-11 7 10" stroke="#f8e6bf" stroke-linecap="round" stroke-width="4"></path>
+</svg></div>
+            <strong lang="en">bread</strong>
+            <span class="translation">Pan</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Bread" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.5-food-bread.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="food-7">
+            <div class="art" aria-hidden="true"><svg aria-hidden="true" class="object-art" viewBox="0 0 80 80">
+<path d="M23 20 33 6h25l9 15v52H23Z" fill="#fff" stroke="#547d9d" stroke-width="2"></path>
+<path d="M23 20h44L57 6H33Z" fill="#cce5f6"></path>
+<path d="M23 27h44v30H23Z" fill="#75b7e5"></path>
+<path d="M45 31q-15 17-11 21 11 12 22 0 4-4-11-21Z" fill="#fff"></path>
+<path d="M57 7v14" stroke="#547d9d" stroke-width="2"></path>
+</svg></div>
+            <strong lang="en">milk</strong>
+            <span class="translation">Leche</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Milk" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.5-food-milk.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="food-8">
+            <div class="art" aria-hidden="true"><svg aria-hidden="true" class="object-art" viewBox="0 0 80 80">
+<path d="M15 12h50l-7 62H22Z" fill="#eaf8ff" stroke="#6498bc" stroke-width="2"></path>
+<path d="M20 33q10-4 20 0t20 0l-5 37H25Z" fill="#84c9f1"></path>
+<path d="M25 19l4 40" stroke="#fff" stroke-linecap="round" stroke-width="3"></path>
+</svg></div>
+            <strong lang="en">water</strong>
+            <span class="translation">Agua</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Water" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.5-food-water.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="food-9">
+            <div class="art" aria-hidden="true"><svg aria-hidden="true" class="object-art" viewBox="0 0 80 80">
+<path d="M7 36 49 12 74 31v37H7Z" fill="#f7cb51" stroke="#b99029" stroke-width="2"></path>
+<path d="M7 36h67L49 12Z" fill="#ffe18a" stroke="#b99029"></path><g fill="#d5a532">
+<circle cx="23" cy="49" r="6"></circle>
+<circle cx="48" cy="58" r="5"></circle>
+<circle cx="65" cy="43" r="4"></circle><ellipse cx="44" cy="28" rx="7" ry="3"></ellipse></g>
+</svg></div>
+            <strong lang="en">cheese</strong>
+            <span class="translation">Queso</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Cheese" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.5-food-cheese.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="food-10">
+            <div class="art" aria-hidden="true"><svg aria-hidden="true" class="object-art" viewBox="0 0 80 80"><ellipse cx="40" cy="46" fill="#fff4df" rx="25" ry="31" stroke="#b7a38a" stroke-width="2"></ellipse>
+<path d="M26 34q-6 10-4 22" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="4"></path>
+</svg></div>
+            <strong lang="en">egg</strong>
+            <span class="translation">Huevo</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Egg" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.5-food-egg.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="food-11">
+            <div class="art" aria-hidden="true"><svg aria-hidden="true" class="object-art" viewBox="0 0 80 80"><ellipse cx="40" cy="33" fill="#fffdf5" rx="32" ry="19" stroke="#c2baa7" stroke-width="2"></ellipse><g stroke="#dfd8c8" stroke-linecap="round" stroke-width="2">
+<path d="m18 28 6 3m8-11 5 2m9 6 6 3m7-7 5 4m-34 10 5 2m13-3 7 2"></path></g>
+<path d="M8 36h64q-4 35-32 35T8 36Z" fill="#739bcf" stroke="#476a9d" stroke-width="2"></path>
+<path d="M14 45h52" stroke="#afc8e9" stroke-width="3"></path>
+</svg></div>
+            <strong lang="en">rice</strong>
+            <span class="translation">Arroz</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Rice" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.5-food-rice.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="food-12">
+            <div class="art" aria-hidden="true"><svg aria-hidden="true" class="object-art" viewBox="0 0 80 80">
+<path d="M21 25Q6 12 26 7h28q20 5 5 18l7 42H14Z" fill="#b9783f" stroke="#82512d" stroke-width="2"></path>
+<path d="M27 27Q16 17 30 15h20q14 2 3 12l5 32H22Z" fill="#e8b979"></path>
+</svg></div>
+            <strong lang="en">toast</strong>
+            <span class="translation">Tostada</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Toast" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.5-more-food-toast.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="food-13">
+            <div class="art" aria-hidden="true"><svg aria-hidden="true" class="object-art" viewBox="0 0 80 80"><ellipse cx="40" cy="33" fill="#d8c2a0" rx="32" ry="17" stroke="#a69173" stroke-width="2"></ellipse><g fill="#ae9673">
+<circle cx="22" cy="29" r="2"></circle>
+<circle cx="32" cy="36" r="2"></circle>
+<circle cx="51" cy="27" r="2"></circle>
+<circle cx="58" cy="35" r="2"></circle></g>
+<path d="M8 37h64q-3 34-32 34T8 37Z" fill="#bc9bdc" stroke="#8968b0" stroke-width="2"></path>
+<path d="M58 25 72 5" stroke="#999" stroke-linecap="round" stroke-width="5"></path>
+</svg></div>
+            <strong lang="en">porridge</strong>
+            <span class="translation">Gachas de avena</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Porridge" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.5-more-food-porridge.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="food-14">
+            <div class="art" aria-hidden="true"><svg aria-hidden="true" class="object-art" viewBox="0 0 80 80">
+<path d="M42 30 47 73H29l6-43" fill="#a0c36d" stroke="#688a42"></path><g fill="#4f9954" stroke="#397742">
+<circle cx="22" cy="29" r="15"></circle>
+<circle cx="38" cy="19" r="16"></circle>
+<circle cx="57" cy="27" r="15"></circle>
+<circle cx="40" cy="38" r="15"></circle></g>
+</svg></div>
+            <strong lang="en">vegetables</strong>
+            <span class="translation">Verduras</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Vegetables" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.5-more-food-vegetables.mp3">🔊 Escuchar</button>
+          </article>
+        </div>
+      </section>
+      <section class="lesson-section dictionary-group" id="home" data-group="home">
+        <h2 class="section-heading"><span lang="en">My home</span><small>Habitaciones, muebles y objetos</small></h2>
+        <p class="group-meta">ING1.6 · 10 tarjetas</p>
+        <div class="vocab-grid">
+          <article class="vocab-card dictionary-card" data-card="home-1">
+            <div class="art" aria-hidden="true"><svg aria-hidden="true" class="object-art" viewBox="0 0 80 80">
+<rect fill="#fbe9c6" height="68" rx="5" width="70" x="5" y="6"></rect>
+<path d="M8 55h64v16H8Z" fill="#e6bd8b"></path>
+<rect fill="#d69761" height="19" rx="3" width="23" x="11" y="13"></rect>
+<rect fill="#d69761" height="19" rx="3" width="28" x="39" y="13"></rect>
+<rect fill="#7b8ea2" height="9" width="62" x="9" y="40"></rect>
+<rect fill="#d69761" height="22" width="29" x="10" y="49"></rect>
+<rect fill="#f5f7fa" height="22" stroke="#8f99a5" width="29" x="41" y="49"></rect>
+<rect fill="#8293a5" height="13" width="19" x="46" y="53"></rect><ellipse cx="25" cy="43" fill="#c6d9e3" rx="11" ry="4"></ellipse>
+<path d="M25 42v-10q8-5 8 3" fill="none" stroke="#8293a5" stroke-width="3"></path>
+</svg></div>
+            <strong lang="en">kitchen</strong>
+            <span class="translation">Cocina</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Kitchen" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.6-rooms-kitchen.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="home-2">
+            <div class="art" aria-hidden="true"><svg aria-hidden="true" class="object-art" viewBox="0 0 80 80">
+<rect fill="#e8e4f6" height="68" rx="5" width="70" x="5" y="6"></rect>
+<rect fill="#bce4fa" height="20" stroke="#7795b4" width="19" x="48" y="13"></rect>
+<path d="M57 13v20m-9-10h19" stroke="#fff"></path>
+<path d="M12 35v34m57-15v15" stroke="#946b48" stroke-width="5"></path>
+<rect fill="#fff" height="13" rx="4" width="19" x="14" y="41"></rect>
+<rect fill="#9d85cf" height="10" rx="3" width="58" x="13" y="54"></rect>
+<path d="M34 42h32q5 0 5 8v8H34Z" fill="#80bfe4"></path>
+</svg></div>
+            <strong lang="en">bedroom</strong>
+            <span class="translation">Dormitorio</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Bedroom" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.6-rooms-bedroom.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="home-3">
+            <div class="art" aria-hidden="true"><svg aria-hidden="true" class="object-art" viewBox="0 0 80 80">
+<rect fill="#dff2ef" height="68" rx="5" width="70" x="5" y="6"></rect>
+<path d="M8 24h64m-64 17h64M25 8v42M46 8v42" stroke="#bad9d8"></path>
+<rect fill="#b4d7ef" height="19" rx="8" stroke="#8aaabd" width="18" x="49" y="12"></rect><ellipse cx="58" cy="39" fill="#fff" rx="14" ry="6" stroke="#a1b7bf"></ellipse>
+<path d="M58 44v18" stroke="#fff" stroke-width="9"></path>
+<path d="M9 49h36l-4 18H15Z" fill="#fff" stroke="#a1b7bf" stroke-width="2"></path>
+<path d="M16 49V37h8" fill="none" stroke="#819ca7" stroke-width="3"></path>
+</svg></div>
+            <strong lang="en">bathroom</strong>
+            <span class="translation">Baño</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Bathroom" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.6-rooms-bathroom.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="home-4">
+            <div class="art" aria-hidden="true"><svg aria-hidden="true" class="object-art" viewBox="0 0 80 80">
+<rect fill="#f5e4d6" height="68" rx="5" width="70" x="5" y="6"></rect>
+<rect fill="#bce4fa" height="17" stroke="#7795b4" width="21" x="46" y="13"></rect>
+<path d="M56 13v17m-10-8h21" stroke="#fff"></path>
+<rect fill="#a18acb" height="27" rx="7" width="57" x="11" y="29"></rect>
+<rect fill="#bba6db" height="17" rx="6" width="63" x="8" y="43"></rect>
+<path d="M40 31v15" stroke="#7c66a5" stroke-width="2"></path><ellipse cx="40" cy="65" fill="#c99258" rx="22" ry="5"></ellipse>
+</svg></div>
+            <strong lang="en">living room</strong>
+            <span class="translation">Salón</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Living room" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.6-rooms-living-room.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="home-5">
+            <div class="art" aria-hidden="true"><svg aria-hidden="true" class="object-art" viewBox="0 0 80 80">
+<rect fill="#bce4fa" height="68" rx="5" width="70" x="5" y="6"></rect>
+<path d="M5 42q22-10 42 0t28 0v32H5Z" fill="#8ac778"></path>
+<path d="M23 60V32" stroke="#95643b" stroke-width="6"></path>
+<circle cx="23" cy="28" fill="#5aa65b" r="17"></circle><g stroke="#458d49" stroke-width="2">
+<path d="M47 64V48m15 17V45"></path></g><g fill="#f5a1bc">
+<circle cx="47" cy="48" r="5"></circle>
+<circle cx="62" cy="45" r="5"></circle></g>
+</svg></div>
+            <strong lang="en">garden</strong>
+            <span class="translation">Jardín</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Garden" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.6-rooms-garden.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="home-6">
+            <div class="art" aria-hidden="true"><svg aria-hidden="true" class="object-art" viewBox="0 0 80 80">
+<path d="M8 16v53m64-28v28" stroke="#855d43" stroke-linecap="round" stroke-width="6"></path>
+<rect fill="#fff" height="16" rx="5" stroke="#b4a9be" width="19" x="11" y="29"></rect>
+<rect fill="#a695d7" height="18" rx="3" stroke="#7662ab" width="64" x="10" y="43"></rect>
+<path d="M30 33h38q6 0 6 8v9H30Z" fill="#86bfe8" stroke="#5081b2"></path>
+</svg></div>
+            <strong lang="en">bed</strong>
+            <span class="translation">Cama</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Bed" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.6-furniture-bed.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="home-7">
+            <div class="art" aria-hidden="true"><svg aria-hidden="true" class="object-art" viewBox="0 0 80 80">
+<rect fill="#79aadd" height="31" rx="5" stroke="#4b77a7" stroke-width="2" width="40" x="20" y="8"></rect>
+<rect fill="#79aadd" height="12" rx="3" stroke="#4b77a7" width="50" x="15" y="38"></rect>
+<path d="M22 49v24m36-24v24" stroke="#855d43" stroke-linecap="round" stroke-width="6"></path>
+</svg></div>
+            <strong lang="en">chair</strong>
+            <span class="translation">Silla</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Chair" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.6-furniture-chair.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="home-8">
+            <div class="art" aria-hidden="true"><svg aria-hidden="true" class="object-art" viewBox="0 0 80 80">
+<rect fill="#b87940" height="10" rx="3" width="66" x="7" y="23"></rect>
+<path d="M15 33v35m50-35v35" stroke="#956039" stroke-width="7"></path>
+</svg></div>
+            <strong lang="en">table</strong>
+            <span class="translation">Mesa</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Table" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.6-furniture-table.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="home-9">
+            <div class="art" aria-hidden="true"><svg aria-hidden="true" class="object-art" viewBox="0 0 80 80">
+<rect fill="#9c80c9" height="39" rx="11" stroke="#6e53a2" stroke-width="2" width="56" x="12" y="19"></rect>
+<rect fill="#b79bdc" height="23" rx="7" stroke="#6e53a2" stroke-width="2" width="68" x="6" y="39"></rect>
+<path d="M40 23v19M17 62v8m46-8v8" stroke="#6e53a2" stroke-width="4"></path>
+</svg></div>
+            <strong lang="en">sofa</strong>
+            <span class="translation">Sofá</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Sofa" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.6-furniture-sofa.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="home-10">
+            <div class="art" aria-hidden="true"><svg aria-hidden="true" class="object-art" viewBox="0 0 80 80">
+<path d="M12 30 40 14 69 30 40 46Z" fill="#dfb985" stroke="#966e43" stroke-width="2"></path>
+<path d="M12 30v34l28 12V46Z" fill="#c68c51" stroke="#966e43" stroke-width="2"></path>
+<path d="M40 46 69 30v34L40 76Z" fill="#e6b87b" stroke="#966e43" stroke-width="2"></path>
+</svg></div>
+            <strong lang="en">box</strong>
+            <span class="translation">Caja</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Box" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.6-furniture-box.mp3">🔊 Escuchar</button>
+          </article>
+        </div>
+      </section>
+      <section class="lesson-section dictionary-group" id="positions" data-group="positions">
+        <h2 class="section-heading"><span lang="en">Positions</span><small>Posiciones</small></h2>
+        <p class="group-meta">ING1.6 · 3 tarjetas</p>
+        <div class="vocab-grid">
+          <article class="vocab-card dictionary-card" data-card="positions-1">
+            <div class="art" aria-hidden="true"><svg aria-hidden="true" class="object-art" viewBox="0 0 80 80">
+<path d="M12 40 40 24 68 40 40 53Z" fill="#c28b56" stroke="#916236" stroke-width="2"></path><g transform="translate(40 43)">
+<circle cx="0" cy="0" fill="#fff" r="8" stroke="#424b60" stroke-width="1.5"></circle>
+<path d="M-3-3 3-3 5 2 0 5-5 2Z" fill="#424b60"></path></g>
+<path d="M12 40 40 53 68 40v25L40 77 12 65Z" fill="#dfb07b" opacity=".8" stroke="#916236" stroke-width="2"></path>
+</svg></div>
+            <strong lang="en">in</strong>
+            <span class="translation">Dentro de</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="In" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.6-position-in.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="positions-2">
+            <div class="art" aria-hidden="true"><svg aria-hidden="true" class="object-art" viewBox="0 0 80 80">
+<rect fill="#b87940" height="8" rx="2" width="66" x="7" y="33"></rect>
+<path d="M15 41v32m50-32v32" stroke="#956039" stroke-linecap="round" stroke-width="6"></path><g transform="translate(40 24)">
+<circle cx="0" cy="0" fill="#fff" r="8" stroke="#424b60" stroke-width="1.5"></circle>
+<path d="M-3-3 3-3 5 2 0 5-5 2Z" fill="#424b60"></path></g>
+</svg></div>
+            <strong lang="en">on</strong>
+            <span class="translation">Encima de</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="On" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.6-position-on.mp3">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="positions-3">
+            <div class="art" aria-hidden="true"><svg aria-hidden="true" class="object-art" viewBox="0 0 80 80">
+<rect fill="#b87940" height="8" rx="2" width="66" x="7" y="33"></rect>
+<path d="M15 41v32m50-32v32" stroke="#956039" stroke-linecap="round" stroke-width="6"></path><g transform="translate(40 58)">
+<circle cx="0" cy="0" fill="#fff" r="8" stroke="#424b60" stroke-width="1.5"></circle>
+<path d="M-3-3 3-3 5 2 0 5-5 2Z" fill="#424b60"></path></g>
+</svg></div>
+            <strong lang="en">under</strong>
+            <span class="translation">Debajo de</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Under" data-lang="en-GB" data-audio="/media/ingles/ing1/ing1.6-position-under.mp3">🔊 Escuchar</button>
+          </article>
+        </div>
+      </section>
+      <section class="lesson-section dictionary-group" id="weather" data-group="weather">
+        <h2 class="section-heading"><span lang="en">Weather</span><small>Tiempo atmosférico</small></h2>
+        <p class="group-meta">Rutina de aula · 4 tarjetas</p>
+        <div class="vocab-grid">
+          <article class="vocab-card dictionary-card" data-card="weather-1">
+            <div class="art" aria-hidden="true"><span class="emoji-art" aria-hidden="true">☀️</span></div>
+            <strong lang="en">sunny</strong>
+            <span class="translation">Soleado</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Sunny" data-lang="en-GB" data-audio="">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="weather-2">
+            <div class="art" aria-hidden="true"><span class="emoji-art" aria-hidden="true">🌧️</span></div>
+            <strong lang="en">rainy</strong>
+            <span class="translation">Lluvioso</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Rainy" data-lang="en-GB" data-audio="">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="weather-3">
+            <div class="art" aria-hidden="true"><span class="emoji-art" aria-hidden="true">☁️</span></div>
+            <strong lang="en">cloudy</strong>
+            <span class="translation">Nublado</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Cloudy" data-lang="en-GB" data-audio="">🔊 Escuchar</button>
+          </article>
+          <article class="vocab-card dictionary-card" data-card="weather-4">
+            <div class="art" aria-hidden="true"><span class="emoji-art" aria-hidden="true">💨</span></div>
+            <strong lang="en">windy</strong>
+            <span class="translation">Ventoso</span>
+            <button type="button" class="audio-button" aria-label="Escuchar pronunciación" aria-pressed="false"
+              data-say="Windy" data-lang="en-GB" data-audio="">🔊 Escuchar</button>
+          </article>
+        </div>
+      </section>
+    </div>
+    <!-- JUEGOS DE REPASO -->
+    <section class="lesson-section" id="practice">
+      <h2 class="section-heading">Let's play! <small>Juegos de repaso</small></h2>
+      <p>Elige un tema y un juego. Haz cinco o diez preguntas y vuelve a practicar las palabras que te cuestan.</p>
+      <div class="game-controls">
+        <div class="field"><label for="mode">Juego</label><select id="mode">
+          <option value="listen">Listen and choose · Escucha y elige el dibujo</option>
+          <option value="picture">Look and read · Mira y elige la palabra</option>
+          <option value="meaning">Read and match · Lee y elige el significado</option>
+        </select></div>
+        <div class="field"><label for="game-topic">Tema del juego</label><select id="game-topic"></select></div>
+        <div class="field"><label for="rounds">Preguntas</label><select id="rounds"><option value="5">5</option><option value="10">10</option></select></div>
+        <button class="primary" id="start-game" type="button">Start! · Empezar</button>
+      </div>
+      <p id="game-note" role="status"></p>
+      <div class="game-board" id="game-board" hidden>
+        <p class="game-progress" id="progress"></p>
+        <p id="question" lang="en"></p>
+        <div id="prompt-art" class="game-art" hidden></div>
+        <button type="button" class="audio-button" id="game-audio" aria-pressed="false" hidden>🔊 Listen · Escucha</button>
+        <button type="button" id="reveal" hidden>Ver la palabra si no hay audio</button>
+        <p id="audio-word" lang="en" hidden></p>
+        <div id="game-options" class="game-options"></div>
+        <p id="game-feedback" class="feedback" role="status" aria-live="polite"></p>
+        <button class="primary" id="next-question" type="button" hidden>Next · Siguiente</button>
+      </div>
+      <div id="game-result" class="game-board" hidden>
+        <h3 class="subheading">Well done! · ¡Buen trabajo!</h3>
+        <p id="score" role="status"></p>
+        <div id="review" class="vocab-grid"></div>
+        <button type="button" id="again" class="primary">Play again · Jugar otra vez</button>
+      </div>
+    </section>
+  </div>
+</main>
+  <!-- PIE DE PÁGINA -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-junta">
+        <img
+          src="/img/junta-educacion.png"
+          alt="Junta de Andalucía - Consejería de Educación"
+        >
+      </div>
+      <div class="footer-school">
+        <p class="footer-school-name">CEIP Joaquín Tena Artigas</p>
+        <p>Alcolea · Córdoba</p>
+        <a
+          href="https://blogsaverroes.juntadeandalucia.es/ceipjoaquintenaartigas/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Web oficial del Centro <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT GENERAL DE LA WEB -->
+  <script src="/js/main.js"></script>
+
+<script>
+  (() => {
+    'use strict';
+    const $ = (s, root = document) => root.querySelector(s);
+    const $$ = (s, root = document) => [...root.querySelectorAll(s)];
+    const groupInfo = {"greetings": {"name": "Greetings and courtesy · Saludos y cortesía", "visual": false}, "instructions": {"name": "Classroom language · Instrucciones del aula", "visual": false}, "school": {"name": "School things · El colegio y el material escolar", "visual": true}, "colours": {"name": "Colours · Colores", "visual": true}, "numbers": {"name": "Numbers · Números del 1 al 20", "visual": true}, "family": {"name": "Family · Familia", "visual": false}, "body": {"name": "Body and face · Cuerpo y cara", "visual": true}, "feelings": {"name": "Feelings · Emociones", "visual": true}, "clothes": {"name": "Clothes · Ropa", "visual": true}, "toys": {"name": "Toys · Juguetes", "visual": true}, "shapes": {"name": "Shapes · Formas geométricas", "visual": true}, "size": {"name": "Size and condition · Tamaño y estado", "visual": false}, "animals": {"name": "Animals · Animales domésticos y de granja", "visual": true}, "actions": {"name": "Actions · Acciones", "visual": true}, "food": {"name": "Food and drinks · Alimentos y bebidas", "visual": true}, "home": {"name": "My home · Habitaciones, muebles y objetos", "visual": true}, "positions": {"name": "Positions · Posiciones", "visual": true}, "weather": {"name": "Weather · Tiempo atmosférico", "visual": true}};
+    const cards = $$('.dictionary-card').map(el => ({
+      el, id: el.dataset.card, group: el.closest('.dictionary-group').dataset.group,
+      word: $('strong', el).textContent, meaning: $('.translation', el).textContent,
+      art: $('.art', el).innerHTML, audio: $('.audio-button', el).dataset.audio,
+      say: $('.audio-button', el).dataset.say
+    }));
+    const normalise = text => text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’‘]/g,"'");
+    /* BUSCADOR: castellano, inglés, números y temas. */
+    function filter() {
+      const term = normalise($('#search').value.trim());
+      const group = $('#topic-filter').value;
+      let visible = 0;
+      cards.forEach(c => {
+        c.el.hidden = (group !== 'all' && c.group !== group) || !normalise(c.word + ' ' + c.meaning).includes(term);
+        if (!c.el.hidden) visible++;
+      });
+      $$('.dictionary-group').forEach(section => {
+        section.hidden = !$('.dictionary-card:not([hidden])', section);
+      });
+      $('#filter-count').textContent = visible ? `${visible} tarjetas disponibles.` : 'No encontramos esa palabra. Prueba otra búsqueda.';
+    }
+    $('#search').addEventListener('input', filter);
+    $('#topic-filter').addEventListener('change', filter);
+    $('#clear-filter').addEventListener('click', () => {
+      $('#search').value = ''; $('#topic-filter').value = 'all'; filter();
+    });
+    $$('[data-topic-link]').forEach(a => a.addEventListener('click', () => {
+      $('#search').value = ''; $('#topic-filter').value = a.dataset.topicLink; filter();
+    }));
+    $('#hide-translations').addEventListener('change', e => $('#dictionary').classList.toggle('hide-translations', e.target.checked));
+    $('#hide-words').addEventListener('change', e => $('#dictionary').classList.toggle('hide-words', e.target.checked));
+    filter();
+    /* AUDIOS EXTERNOS: MP3 Y VOZ DE APOYO DEL DISPOSITIVO.
+       No se envían nombres, dibujos ni datos del alumnado. */
+    let playingButton = null;
+    let activeAudio = null;
+    let audioGeneration = 0;
+    let activeUtterance = null;
+    function stopAudio() {
+      audioGeneration++;
+      if (activeAudio) {
+        activeAudio.pause();
+        activeAudio = null;
+      }
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      activeUtterance = null;
+      if (playingButton) {
+        playingButton.classList.remove('playing');
+        playingButton.setAttribute('aria-pressed', 'false');
+        playingButton = null;
+      }
+    }
+    function audioNotice(button, message) {
+      let note = button.nextElementSibling;
+      if (!note || !note.classList.contains('audio-status')) {
+        note = document.createElement('span');
+        note.className = 'audio-status';
+        note.setAttribute('role', 'status');
+        button.after(note);
+      }
+      note.textContent = message;
+      note.hidden = !message;
+    }
+    function playVoice(button, generation) {
+      if (generation !== audioGeneration) return;
+      if (activeAudio) {
+        activeAudio.pause();
+        activeAudio = null;
+      }
+      if (!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) {
+        audioNotice(button, 'Audio no disponible. Pide ayuda a tu maestra.');
+        stopAudio();
+        return;
+      }
+      const lang = button.dataset.lang || 'en-GB';
+      const voices = window.speechSynthesis.getVoices();
+      const matching = voices.filter(voice => voice.lang.toLowerCase().startsWith(lang.split('-')[0].toLowerCase()));
+      const preferred = matching.find(voice => voice.lang.toLowerCase() === lang.toLowerCase()) || matching[0];
+      if (voices.length && !preferred) {
+        audioNotice(button, 'No hay una voz de esta lengua instalada. Pide ayuda a tu maestra.');
+        stopAudio();
+        return;
+      }
+      const utterance = new SpeechSynthesisUtterance(button.dataset.say);
+      activeUtterance = utterance;
+      utterance.lang = lang;
+      if (preferred) utterance.voice = preferred;
+      utterance.rate = 0.8;
+      utterance.onend = () => { if (generation === audioGeneration) stopAudio(); };
+      utterance.onerror = () => {
+        if (generation !== audioGeneration) return;
+        audioNotice(button, 'Audio no disponible en este dispositivo.');
+        stopAudio();
+      };
+      window.speechSynthesis.speak(utterance);
+    }
+    document.addEventListener('click', event => {
+        const button = event.target.closest('.audio-button');
+        if (!button) return;
+        if (playingButton === button) { stopAudio(); return; }
+        stopAudio();
+        audioNotice(button, '');
+        playingButton = button;
+        button.classList.add('playing');
+        button.setAttribute('aria-pressed', 'true');
+        const generation = audioGeneration;
+        if (!button.dataset.audio) { playVoice(button, generation); return; }
+        const player = new Audio(button.dataset.audio);
+        activeAudio = player;
+        let fallbackStarted = false;
+        const fallback = () => {
+          if (fallbackStarted || generation !== audioGeneration) return;
+          fallbackStarted = true;
+          playVoice(button, generation);
+        };
+        player.addEventListener('error', fallback, { once: true });
+        player.addEventListener('ended', () => {
+          if (generation === audioGeneration && !fallbackStarted) stopAudio();
+        }, { once: true });
+        player.play().catch(fallback);
+      });
+
+    /* TRES JUEGOS: opciones distintas, turnos y corrección sin dobles puntos. */
+    const shuffle = values => {
+      const a = [...values];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    };
+    let questions = [], index = 0, points = 0, errors = [], answered = false, mode = 'listen';
+    function populateTopics() {
+      const prev = $('#game-topic').value;
+      const visual = $('#mode').value !== 'meaning';
+      $('#game-topic').replaceChildren(new Option(visual ? 'Todos los temas visuales' : 'Todos los temas', 'all'));
+      Object.entries(groupInfo).forEach(([id, g]) => {
+        if (!visual || g.visual) $('#game-topic').add(new Option(g.name, id));
+      });
+      if ([...$('#game-topic').options].some(o => o.value === prev)) $('#game-topic').value = prev;
+      $('#game-note').textContent = visual ? 'Los juegos de dibujos usan temas con imágenes fáciles de diferenciar.' : 'Incluye también saludos, instrucciones, familia y tamaños.';
+    }
+    $('#mode').addEventListener('change', populateTopics);
+    populateTopics();
+    const signature = (c, m) => m === 'listen' ? c.art : m === 'picture' ? normalise(c.word) : normalise(c.meaning);
+    function distractors(c, pool, m) {
+      const seen = new Set([signature(c, m)]);
+      const sameGroup = shuffle(pool.filter(x => x.group === c.group));
+      const other = shuffle(pool.filter(x => x.group !== c.group));
+      const result = [];
+      for (const x of [...sameGroup, ...other]) {
+        // Do not use words with the same spelling or translation as alternatives.
+        if (normalise(x.word) === normalise(c.word) || normalise(x.meaning) === normalise(c.meaning)) continue;
+        if (seen.has(signature(x,m))) continue;
+        seen.add(signature(x,m)); result.push(x);
+        if (result.length === 2) break;
+      }
+      return result;
+    }
+    function startGame() {
+      stopAudio(); mode = $('#mode').value;
+      const group = $('#game-topic').value;
+      const pool = cards.filter(c => (group === 'all' || c.group === group) && (mode === 'meaning' || groupInfo[c.group].visual));
+      // A word with multiple meanings is disambiguated by its topic in the prompt.
+      const candidates = shuffle(pool).filter(c => distractors(c,pool,mode).length === 2);
+      questions = candidates.slice(0,Number($('#rounds').value)).map(c => ({ c, options: shuffle([c,...distractors(c,pool,mode)]) }));
+      if (!questions.length) { $('#game-note').textContent = 'Elige otro tema para jugar.'; return; }
+      index = 0; points = 0; errors = []; answered = false;
+      $('#game-result').hidden = true; $('#game-board').hidden = false;
+      $('#game-note').textContent = `Ronda de ${questions.length} preguntas diferentes.`;
+      renderQuestion();
+    }
+    function renderQuestion() {
+      stopAudio(); answered = false;
+      const q = questions[index];
+      $('#progress').textContent = `Pregunta ${index + 1} de ${questions.length} · Aciertos: ${points}`;
+      $('#question').textContent = mode === 'listen' ? 'Listen and choose the picture.' : mode === 'picture' ? 'Look and choose the word.' : `What does “${q.c.word}” mean?`;
+      $('#question').textContent += ` (${groupInfo[q.c.group].name.split(' · ')[0]})`;
+      $('#prompt-art').hidden = mode !== 'picture';
+      $('#prompt-art').innerHTML = mode === 'picture' ? q.c.art : '';
+      const audio = $('#game-audio'); audio.hidden = mode !== 'listen'; audio.dataset.audio = q.c.audio; audio.dataset.say = q.c.say; audio.dataset.lang = 'en-GB';
+      audioNotice(audio, '');
+      $('#reveal').hidden = mode !== 'listen'; $('#audio-word').hidden = true; $('#audio-word').textContent = q.c.word;
+      $('#game-feedback').textContent = ''; $('#game-feedback').className = 'feedback';
+      $('#next-question').hidden = true; $('#game-options').replaceChildren();
+      q.options.forEach(c => {
+        const b = document.createElement('button'); b.type='button'; b.className='game-choice';
+        if (mode === 'listen') { b.innerHTML = c.art; b.setAttribute('aria-label', c.meaning); }
+        else { b.textContent = mode === 'picture' ? c.word : c.meaning; b.lang = mode === 'picture' ? 'en' : 'es'; }
+        b.addEventListener('click', () => answer(c,b)); $('#game-options').append(b);
+      });
+    }
+    function answer(c, b) {
+      if (answered) return; answered = true; stopAudio();
+      const q = questions[index]; const correct = c.id === q.c.id;
+      if (correct) points++; else errors.push(q.c);
+      $$('#game-options button').forEach((btn, i) => { btn.disabled = true; if(q.options[i].id === q.c.id) btn.classList.add('correct'); });
+      if (!correct) b.classList.add('incorrect');
+      $('#game-feedback').className = 'feedback ' + (correct ? 'good' : 'try');
+      $('#game-feedback').textContent = (correct ? 'Great! · ¡Muy bien! ' : 'Keep trying! · Sigue practicando. ') + q.c.word + ' — ' + q.c.meaning;
+      $('#progress').textContent = `Pregunta ${index+1} de ${questions.length} · Aciertos: ${points}`;
+      $('#next-question').hidden = false; $('#next-question').textContent = index === questions.length-1 ? 'See results · Ver resultados' : 'Next · Siguiente';
+      $('#next-question').focus();
+    }
+    function showResults() {
+      stopAudio(); $('#game-board').hidden = true; $('#game-result').hidden = false;
+      $('#score').textContent = `${points} de ${questions.length} aciertos. ${errors.length ? 'Repasa estas tarjetas:' : '¡Has acertado todas!'}`;
+      $('#review').replaceChildren();
+      errors.forEach(c => {
+        const clone = c.el.cloneNode(true); clone.hidden = false; clone.removeAttribute('data-card');
+        const b = $('.audio-button',clone); b.classList.remove('playing'); b.setAttribute('aria-pressed','false');
+        $$('.audio-status',clone).forEach(el => el.remove()); $('#review').append(clone);
+      });
+      $('#again').focus();
+    }
+    $('#start-game').addEventListener('click', startGame);
+    $('#again').addEventListener('click', startGame);
+    $('#reveal').addEventListener('click', () => { $('#audio-word').hidden = false; $('#question').textContent = 'Read and choose the picture. · Lee y elige el dibujo.'; });
+    $('#next-question').addEventListener('click', () => { index++; if(index < questions.length) { renderQuestion(); $('#game-options button').focus(); } else showResults(); });
+    // Si cambia un ajuste, la siguiente ronda comienza desde cero.
+    ['mode','game-topic','rounds'].forEach(id => $('#'+id).addEventListener('change', () => {
+      stopAudio(); $('#game-board').hidden = true; $('#game-result').hidden = true;
+    }));
+  })();
+</script>
+</body>
+</html>
