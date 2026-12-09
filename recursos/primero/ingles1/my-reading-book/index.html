@@ -1,0 +1,1575 @@
+<!DOCTYPE html>
+<html lang="es" class="no-site-css">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My reading book | CEIP Joaquín Tena Artigas</title>
+  <meta name="description" content="Libro de lectura de Inglés de 1.º: lecturas graduadas, audio y comprensión.">
+  <link rel="icon" type="image/png" href="/img/logo-centro.png">
+  <link rel="stylesheet" href="/css/base.css"
+    onload="document.documentElement.classList.remove('no-site-css')">
+  <!-- ESTILOS DEL LIBRO DE LECTURA -->
+  <style>
+    /* TIPOGRAFÍA ESCOLAR Y VARIABLES */
+    @font-face {
+      font-family: Escolar;
+      src: url('/fonts/Escolar_G.TTF') format('truetype');
+      font-weight: 400;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: Escolar;
+      src: url('/fonts/Escolar_N.TTF') format('truetype');
+      font-weight: 700;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: EscolarP;
+      src: url('/fonts/Escolar_P.TTF') format('truetype');
+      font-display: swap;
+    }
+    @font-face {
+      font-family: EscolarC;
+      src: url('/fonts/Escolar_C.TTF') format('truetype');
+      font-display: swap;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    .no-site-css body { margin: 0; color: #23332f; font-family: Arial, sans-serif; background: #f5f8f6; }
+    .no-site-css .skip-link { position: absolute; left: 1rem; top: -100px; z-index: 20; }
+    .no-site-css .skip-link:focus { top: 1rem; background: white; padding: 1rem; }
+    .no-site-css .site-banner { text-align: center; background: #fff; }
+    .no-site-css .banner-image { display: block; width: 100%; max-height: 220px; object-fit: cover; }
+    .no-site-css .navigation-wrapper { background: white; border-bottom: 1px solid #dfe7df; }
+    .no-site-css .navigation-container { width: min(94%, 1200px); margin: auto; display: flex; align-items: center; gap: 1rem; }
+    .no-site-css .navigation-logo img { width: 54px; height: auto; }
+    .no-site-css .main-navigation ul { display: flex; flex-wrap: wrap; gap: .75rem; list-style: none; padding: 0; }
+    .no-site-css .main-navigation a { color: #24352e; font-weight: 700; text-decoration: none; }
+    .no-site-css .menu-toggle { display: none; }
+    .no-site-css .site-footer { background: #fff; padding: 1.5rem; border-top: 1px solid #d7e5d7; }
+    .no-site-css .footer-container { width: min(94%, 1200px); margin: auto; display: flex; align-items: center; flex-wrap: wrap; gap: 2rem; }
+    .no-site-css .footer-junta img { max-width: 190px; width: 100%; }
+    .no-site-css .footer-school p { margin: .25rem 0; }
+    .no-site-css .footer-school a { color: #236449; }
+    /* CONTENEDOR, PORTADA Y NAVEGACIÓN INTERNA */
+    .topic-page { --green: #237b48; --green-dark: #195c36; --purple: #6a58b8; --purple-light: #f1edfc; --line: #d7e3da; --ink: #25382e; --school: Escolar, 'Comic Sans MS', Arial, sans-serif; color: var(--ink); }
+    .topic-shell { width: min(94%, 1160px); margin: 0 auto; padding: 1.3rem 0 3rem; }
+    .topic-shell img, .topic-shell svg { max-width: 100%; }
+    .breadcrumbs ol { padding: 0; margin: 0 0 1.2rem; display: flex; flex-wrap: wrap; list-style: none; gap: .4rem; font-size: .9rem; }
+    .breadcrumbs li:not(:last-child)::after { content: ' /'; margin-left: .4rem; color: #839589; }
+    .breadcrumbs a { color: var(--green-dark); }
+    .topic-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 260px); gap: 1.4rem; align-items: center; border-radius: 22px; background: linear-gradient(120deg, #eaf5e9, #fff 58%, #eee8ff); border: 1px solid #d5e8d7; padding: clamp(1rem, 3vw, 2rem); margin-bottom: 1.5rem; }
+    .eyebrow { color: var(--green-dark); font-weight: 800; font-size: .8rem; letter-spacing: .06em; }
+    .topic-hero h1 { font-family: var(--school); color: var(--green-dark); font-size: clamp(2.4rem, 5vw, 3.8rem); margin: .5rem 0 .1rem; line-height: 1.18; }
+    .hero-subtitle { font-family: var(--school); font-size: 1.7rem; color: var(--purple); font-weight: 700; margin: .25rem 0; }
+    .topic-hero p { line-height: 1.65; }
+    .topic-hero-image { width: min(100%, 17rem); max-height: 240px; object-fit: contain; display: block; margin: auto; }
+    .hero-fallback { font-size: clamp(2rem, 5vw, 3.7rem); text-align: center; }
+    .start-link { display: inline-block; color: white; background: var(--green); padding: .8rem 1rem; text-decoration: none; font-weight: 700; border-radius: 12px; }
+    .contents, .lesson-section { background: #fff; padding: clamp(.85rem, 2.8vw, 1.65rem); border: 1px solid var(--line); border-radius: 20px; margin: 1.3rem 0; min-width: 0; scroll-margin-top: 1rem; box-shadow: 0 3px 15px #1f492008; }
+    .section-heading { color: white; background: var(--green); border-radius: 12px; font-family: var(--school); font-size: clamp(1.35rem, 3.2vw, 1.95rem); padding: .8rem 1rem; margin: 0 0 1.1rem; line-height: 1.35; overflow-wrap: anywhere; }
+    .section-heading small { display: block; font-size: .73em; font-weight: 400; }
+    .contents p, .lesson-section p, .lesson-section label { font-family: var(--school); font-size: 1.35rem; line-height: 1.5; }
+    .contents-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; }
+    .contents-card { display: flex; gap: .8rem; align-items: center; padding: .8rem; background: #f3f8f2; border: 1px solid #d6e5d5; border-radius: 12px; color: var(--green-dark); text-decoration: none; min-width: 0; }
+    .contents-card > span { font-size: 1.7rem; }
+    .contents-card strong, .contents-card small { display: block; overflow-wrap: anywhere; }
+    .contents-card strong { font-family: var(--school); font-size: 1.35rem; }
+    .contents-card small { color: #53665b; margin-top: .25rem; }
+    .contents-card:hover { background: #e4f2e3; }
+    .quick-links { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1rem; }
+    .quick-links a { color: var(--green-dark); padding: .45rem .7rem; border-radius: 8px; border: 1px solid #b9d1be; text-decoration: none; font-weight: 700; }
+    .audio-help { padding: .85rem 1rem; border-radius: 12px; background: #f0edfc; color: #473c75; line-height: 1.6; }
+    .lead { color: #415b48; margin: 0 0 1.2rem; }
+    .subheading { font-family: var(--school); font-size: 1.6rem; color: var(--green-dark); margin: 1.5rem 0 .7rem; }
+    /* TARJETAS, DIBUJOS Y EJEMPLOS */
+    .vocab-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr)); gap: .8rem; margin: .8rem 0 1.3rem; }
+    .vocab-card, .example, .phonics-card { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: .45rem; border-radius: 14px; padding: .8rem .55rem; background: #f9fbf8; border: 1px solid #dce8dc; min-width: 0; overflow-wrap: anywhere; }
+    .vocab-card strong, .example strong, .phonics-card strong { font-family: var(--school); font-size: 1.5rem; line-height: 1.25; color: #2b3c2c; }
+    .translation { color: #5b6c60; font-size: .95rem; }
+    .emoji-art { display: inline-block; font-size: 3.6rem; line-height: 1.2; }
+    .object-art { width: 76px; height: 76px; display: inline-block; vertical-align: middle; }
+    .number-art { display: inline-flex; min-width: 62px; height: 64px; align-items: center; justify-content: center; font-family: var(--school); font-size: 3.2rem; font-weight: 700; color: var(--purple); }
+    .swatch { display: inline-block; width: 66px; height: 66px; border: 1px solid #858e85; border-radius: 14px; background: var(--swatch); vertical-align: middle; }
+    .count-art { display: inline-block; font-size: clamp(1.6rem, 3vw, 2.5rem); max-width: 100%; overflow-wrap: anywhere; line-height: 1.5; }
+    .mini-grid, .examples { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: .8rem; margin: 1rem 0; }
+    .example span:not(.emoji-art):not(.count-art):not(.swatch) { font-size: 1rem; }
+    .phonics-card { background: #f3efff; border-color: #dbd3f0; }
+    .phonics-card .big-letter { font-size: 3.4rem; color: var(--purple); }
+    .phonics-card small { font-size: .95rem; line-height: 1.5; }
+
+    /* DICCIONARIO: TARJETAS, FILTROS Y JUEGOS */
+    .topic-page button, .topic-page input, .topic-page select { font: inherit; max-width: 100%; }
+    .topic-page button { cursor: pointer; border: 1px solid #b9d1be; border-radius: 10px; padding: .65rem .85rem; background: #f3f8f2; color: var(--green-dark); min-height: 44px; }
+    .topic-page button:focus-visible, .topic-page input:focus-visible, .topic-page select:focus-visible, .topic-page a:focus-visible { outline: 3px solid #6a58b8; outline-offset: 3px; }
+    .topic-page button:disabled { opacity: .6; cursor: default; }
+    .topic-page .audio-button { font-family: Arial, sans-serif; background: #eeebfc; color: #4b3b8f; border: 1px solid #cfc5ef; padding: .55rem .7rem; font-size: .9rem; font-weight: 700; }
+    .topic-page .audio-button.playing { background: #6a58b8; color: white; }
+    .audio-status { color: #923b24; font: .9rem Arial, sans-serif; overflow-wrap: anywhere; }
+    .filter-panel, .game-controls { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,225px),1fr)); gap: .85rem; align-items: end; }
+    .field { min-width: 0; display: flex; flex-direction: column; gap: .35rem; }
+    .field input, .field select { width: 100%; padding: .65rem; border: 1px solid #b9d1be; background: white; color: #25382e; border-radius: 10px; min-height: 44px; }
+    .filter-panel label, .game-controls label { font-size: 1.2rem; font-weight: 700; }
+    .topic-page .primary { color: white; background: var(--green); border-color: var(--green); font-weight: 700; }
+    .toggle-row { display: flex; gap: .8rem; flex-wrap: wrap; align-items: center; margin: .9rem 0; }
+    .toggle-row label { display: flex; align-items: center; gap: .45rem; }
+    .toggle-row input { width: 22px; height: 22px; accent-color: var(--purple); }
+    .topic-page .dictionary-card { justify-content: flex-start; min-height: 205px; }
+    .dictionary-card .art { height: 94px; display: flex; align-items: center; justify-content: center; width: 100%; }
+    .dictionary-card .object-art { width: 88px; height: 88px; }
+    .dictionary-card .audio-button { margin-top: auto; }
+    .dictionary-card strong { font-size: 1.7rem; }
+    .dictionary-card .translation { min-height: 1.4em; }
+    .hide-translations .translation { visibility: hidden; }
+    .hide-words .dictionary-card strong { visibility: hidden; }
+    .group-meta { margin: 0 0 .7rem; font-size: .95rem !important; color: #53665b; }
+    .dictionary-card .number-art { font-family: Arial,sans-serif; }
+    .game-board { border: 1px solid #d5c7e9; border-radius: 16px; padding: clamp(.65rem,2vw,1.3rem); background: #faf8ff; margin-top: 1rem; text-align: center; }
+    .game-board p { margin: .6rem 0; }
+    .game-options { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .75rem; margin: 1rem 0; }
+    .topic-page .game-choice { background: white; border: 2px solid #d5c7e9; min-height: 85px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .4rem; overflow-wrap: anywhere; font-family: var(--school); font-size: 1.4rem; color: #25382e; }
+    .game-choice.correct { border-color: #31894b; background: #e4f4e3; }
+    .game-choice.incorrect { border-color: #b8594e; background: #fbe9e6; }
+    .game-choice:disabled { opacity: 1; }
+    .game-art { display: flex; justify-content: center; align-items: center; min-height: 95px; }
+    .game-art .object-art { width: 92px; height: 92px; }
+    .game-progress { color: #4b3b8f; font-weight: bold; }
+    .feedback { min-height: 1.6em; }
+    .feedback.good { color: #186c36; }
+    .feedback.try { color: #9c3d2c; }
+    .hero-art svg { width: min(100%, 220px); display: block; margin: auto; }
+    @media (max-width:740px) {
+      .topic-hero { grid-template-columns: minmax(0,1fr); }
+      .hero-art { order: -1; }
+      .hero-art svg { max-height: 140px; }
+      .contents-grid { grid-template-columns: minmax(0,1fr); }
+      .no-site-css .navigation-container { flex-wrap: wrap; }
+      .no-site-css .main-navigation ul { gap:.6rem; }
+    }
+    @media(max-width:420px) {
+      .vocab-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap:.5rem; }
+      .dictionary-card { padding: .65rem .3rem; }
+      .dictionary-card strong { font-size: 1.4rem; }
+      .dictionary-card .audio-button { padding:.45rem; }
+      .game-options { grid-template-columns: minmax(0,1fr); }
+    }
+
+    /* LIBRO DE LECTURA */
+    .reading-library {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:.8rem;margin:1rem 0;}
+    .topic-page .book-card {background:#fff;text-align:left;display:flex;flex-direction:column;gap:.45rem;padding:1rem;border:2px solid #dcd3ef;min-width:0;}
+    .topic-page .book-card[aria-pressed=true] {border-color:var(--purple);background:#f2edfc;}
+    .book-card strong {font:700 1.65rem/1.3 var(--school);overflow-wrap:anywhere;}
+    .book-card small {font: .85rem/1.4 Arial,sans-serif;}
+    .book-card .book-state {font:.85rem Arial,sans-serif;color:var(--green-dark);}
+    .reading-panel {background:#faf8ff;border:1px solid #ded5f0;padding:clamp(.65rem,2vw,1.3rem);border-radius:16px;}
+    .reading-layout {display:grid;grid-template-columns:minmax(0, .8fr) minmax(0,1.4fr);gap:1.2rem;align-items:center;margin:1rem 0;}
+    .reading-layout.no-art {grid-template-columns:minmax(0,1fr);}
+    .reading-illustration {background:#fff;border:1px solid #dfd6ed;border-radius:14px;min-height:145px;display:grid;place-items:center;padding:1rem;overflow:hidden;}
+    .reading-illustration .reading-art,.reading-illustration .mini-grid,.extra-art {display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.5rem;}
+    .reading-illustration svg.reading-art {width:min(100%,230px);height:auto;}
+    .reading-illustration svg.object-art {width:86px;height:86px;}
+    .reading-illustration .emoji-art,.extra-art span {font-size:clamp(2rem,4vw,3.8rem);line-height:1.25;}
+    .reading-lines {display:grid;gap:.45rem;min-width:0;}
+    .sentence {display:flex;align-items:center;gap:.5rem;background:white;border-radius:10px;padding:.55rem .65rem;min-width:0;}
+    .sentence .line-text {font:1.8rem/1.55 var(--school);flex:1;overflow-wrap:anywhere;}
+    .large-text .sentence .line-text {font-size:2.25rem;}
+    .topic-page .sentence .audio-button {flex:none;min-width:44px;padding:.35rem;}
+    .reader-tools,.reader-nav {display:flex;flex-wrap:wrap;align-items:center;gap:.65rem;margin:.75rem 0;}
+    .reader-nav {justify-content:space-between;}
+    .reading-title {font:700 clamp(1.7rem,4vw,2.4rem)/1.3 var(--school);color:var(--purple);margin:.3rem 0;}
+    .glossary {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:.6rem;}
+    .glossary > div {border:1px solid #ded5f0;background:white;padding:.7rem;border-radius:10px;overflow-wrap:anywhere;}
+    .glossary strong {font:700 1.45rem var(--school);display:block;}
+    .question {border:1px solid #dce8dc;padding:.8rem;margin:.8rem 0;border-radius:12px;background:#fff;min-width:0;}
+    .question h4 {font:700 1.35rem/1.4 var(--school);margin:0 0 .65rem;}
+    .question .game-options {margin:.3rem 0;}
+    .topic-page .game-choice[aria-pressed=true]:not(.correct):not(.incorrect) {border-color:var(--purple);background:#eee8fc;}
+    .question .game-choice {min-height:60px;}
+    .question .feedback {margin:0;min-height:0;font:1rem/1.5 Arial,sans-serif;}
+    .progress-meter {width:100%;height:18px;accent-color:var(--purple);}
+    .teacher-note {font:1rem/1.6 Arial,sans-serif!important;}
+    .topic-page summary {cursor:pointer;font-weight:700;color:var(--green-dark);padding:.6rem 0;}
+    .topic-page details {margin:1rem 0;}
+    .checklist label {display:flex;align-items:center;gap:.6rem;padding:.4rem 0;}
+    .checklist input {flex:none;width:22px;height:22px;accent-color:var(--purple);}
+    @media(max-width:740px) {.reading-layout {grid-template-columns:minmax(0,1fr);} .reading-illustration {min-height:100px;} .reading-illustration svg.reading-art {max-height:160px;} }
+    @media(max-width:420px) {.sentence .line-text {font-size:1.5rem;} .large-text .sentence .line-text {font-size:1.85rem;} }
+  </style>
+</head>
+<body>
+  <!-- ENLACE DE ACCESIBILIDAD -->
+  <a class="skip-link" href="#contenido-principal">
+    Ir al contenido principal
+  </a>
+
+  <!-- BANNER PRINCIPAL -->
+  <header class="site-banner">
+    <a href="/" aria-label="Ir a la página de inicio">
+      <img
+        src="/img/banner-principal.png"
+        alt="CEIP Joaquín Tena Artigas - Alcolea, Córdoba"
+        class="banner-image"
+      >
+    </a>
+  </header>
+
+  <!-- NAVEGACIÓN PRINCIPAL -->
+  <div class="navigation-wrapper">
+    <div class="navigation-container">
+      <a href="/" class="navigation-logo" aria-label="Ir a la página de inicio">
+        <img src="/img/logo-centro.png" alt="">
+      </a>
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-label="Abrir menú de navegación"
+        aria-expanded="false"
+        aria-controls="main-navigation"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav
+        id="main-navigation"
+        class="main-navigation"
+        aria-label="Navegación principal"
+      >
+        <ul>
+          <li class="nav-green"><a href="/">Inicio</a></li>
+          <li class="nav-yellow"><a href="/familias/">Familias</a></li>
+          <li class="nav-blue">
+            <a href="/recursos/" aria-current="page">Recursos educativos</a>
+          </li>
+          <li class="nav-red">
+            <a
+              href="https://profesorado.ceipjta.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span aria-hidden="true">🔒</span>
+              Área privada Profesorado
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+
+<main id="contenido-principal" class="topic-page">
+  <div class="topic-shell">
+    <nav class="breadcrumbs" aria-label="Migas de pan"><ol>
+      <li><a href="/">Inicio</a></li><li><a href="/recursos/">Recursos educativos</a></li>
+      <li><a href="/recursos/primero/">1.º de Primaria</a></li>
+      <li><a href="/recursos/primero/ingles1/">Inglés</a></li><li aria-current="page">My reading book</li>
+    </ol></nav>
+    <!-- PORTADA -->
+    <section class="topic-hero">
+      <div><span class="eyebrow">INGLÉS · 1.º DE PRIMARIA · RECURSO COMPLEMENTARIO</span>
+        <h1 lang="en">My reading book</h1><p class="hero-subtitle">Mi libro de lectura</p>
+        <p>¡Vamos a leer en inglés! Mira los dibujos, escucha, lee a tu ritmo y descubre lo que cuentan Emma, Ben y sus amigos.</p>
+        <a class="start-link" href="#library">Choose a story · Elige una lectura</a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 240 210" xmlns="http://www.w3.org/2000/svg">
+          <rect x="14" y="17" width="212" height="176" rx="25" fill="#e9e3fa"/>
+          <path d="M22 48 Q74 29 120 58 Q166 29 218 48 V166 Q168 151 120 180 Q72 151 22 166Z" fill="#7561bd" stroke="#564595" stroke-width="3"/>
+          <path d="M30 39 Q80 26 120 56 Q160 26 210 39 V155 Q160 143 120 170 Q80 143 30 155Z" fill="#fffdf5" stroke="#a397c9" stroke-width="2"/>
+          <path d="M120 56V170" stroke="#c2b9de" stroke-width="2"/>
+          <circle cx="74" cy="80" r="18" fill="#f2c65a"/><path d="M52 119L70 95L85 110L96 98L107 119Z" fill="#7bb68c"/>
+          <path d="M139 72Q164 65 192 70M139 88Q164 81 192 86M139 104Q164 97 192 102M139 120Q164 113 184 118" fill="none" stroke="#9f91cb" stroke-width="4" stroke-linecap="round"/>
+          <path d="M166 25V55L175 48L184 55V25Z" fill="#ec9b87"/>
+        </svg>
+      </div>
+    </section>
+    <section class="contents"><h2 class="section-heading">Let's read! <small>¿Cómo usamos el libro?</small></h2>
+      <div class="contents-grid">
+        <a class="contents-card" href="#library"><span aria-hidden="true">📚</span><div><strong>1. Choose</strong><small>Elige tu nivel y una lectura.</small></div></a>
+        <a class="contents-card" href="#reader"><span aria-hidden="true">🎧</span><div><strong>2. Listen and read</strong><small>Escucha y lee con ayuda.</small></div></a>
+        <a class="contents-card" href="#questions"><span aria-hidden="true">✏️</span><div><strong>3. Understand</strong><small>Responde y comprueba.</small></div></a>
+        <a class="contents-card" href="#review"><span aria-hidden="true">⭐</span><div><strong>4. My progress</strong><small>Valora lo que has aprendido.</small></div></a>
+      </div>
+      <p class="audio-help">Pulsa 🔊 para escuchar. Las lecturas de las SdA utilizan sus MP3 originales. Si faltan, se intenta usar una voz inglesa del dispositivo. Puedes pedir ayuda a tu maestra.</p>
+      <div class="quick-links"><a href="../my-picture-dictionary/">My picture dictionary</a><a href="../my-phonics-book/">My phonics book</a></div>
+    </section>
+    <!-- BIBLIOTECA Y SELECCIÓN DE LECTURAS -->
+    <section class="lesson-section" id="library">
+      <h2 class="section-heading">My library <small>18 lecturas en seis niveles</small></h2>
+      <p>En cada nivel encontrarás dos lecturas de clase y una nueva. No hace falta leerlas todas hoy.</p>
+      <div class="filter-panel">
+        <label class="field">Level · Nivel<select id="level"><option value="all">Todos los niveles</option><option value="1">ING1.1 · Hello, school!</option><option value="2">ING1.2 · My family and me</option><option value="3">ING1.3 · Let&#x27;s play!</option><option value="4">ING1.4 · Amazing animals</option><option value="5">ING1.5 · Yummy food!</option><option value="6">ING1.6 · My happy home</option></select></label>
+        <label class="field">Reading type · Tipo<select id="kind"><option value="all">Todas</option><option value="original">Lecturas de las SdA</option><option value="extra">Lecturas nuevas</option></select></label>
+      </div>
+      <p id="library-count" role="status" class="group-meta"></p>
+      <div class="reading-library" id="book-list"></div>
+    </section>
+    <!-- LECTOR Y AYUDAS -->
+    <section class="lesson-section" id="reader">
+      <h2 class="section-heading">Listen and read <small>Escucha y lee</small></h2>
+      <div class="reading-panel" id="reading-panel">
+        <p class="group-meta" id="reading-meta"></p><h3 class="reading-title" id="reading-title" lang="en" tabindex="-1"></h3>
+        <div class="reader-tools">
+          <button type="button" class="audio-button" id="read-all" aria-pressed="false">🔊 Escuchar lectura completa</button>
+          <label class="field">Modo de lectura<select id="read-mode"><option value="full">Texto completo</option><option value="line">Frase a frase</option></select></label>
+        </div>
+        <div class="toggle-row">
+          <label><input id="hide-art" type="checkbox"> Ocultar dibujo</label>
+          <label><input id="large-text" type="checkbox"> Letra más grande</label>
+        </div>
+        <div class="reading-layout" id="reading-layout"><div class="reading-illustration" id="reading-art" aria-hidden="true"></div><div class="reading-lines" id="reading-lines" lang="en"></div></div>
+        <div class="reader-nav" id="line-nav" hidden><button type="button" id="line-prev">← Frase anterior</button><span id="line-count" aria-live="polite"></span><button type="button" id="line-next">Siguiente frase →</button></div>
+        <details id="glossary-details"><summary>Words to help you · Palabras de ayuda</summary><div class="glossary" id="glossary"></div></details>
+        <p class="teacher-note">Lee primero con ayuda. Después, intenta leer de nuevo sin audio. Puedes señalar las palabras con el dedo.</p>
+      </div>
+      <div class="reader-nav"><button type="button" id="book-prev">← Lectura anterior</button><a href="#library">Elegir otra lectura</a><button type="button" id="book-next">Siguiente lectura →</button></div>
+    </section>
+    <!-- COMPRENSIÓN LECTORA -->
+    <section class="lesson-section" id="questions">
+      <h2 class="section-heading">Check your reading <small>Comprueba lo que has entendido</small></h2>
+      <p>Lee las preguntas. Puedes volver al texto tantas veces como quieras. Elige una respuesta en cada pregunta.</p>
+      <p class="group-meta" id="question-title"></p><div id="question-list"></div>
+      <div class="reader-tools"><button type="button" class="primary" id="check">Comprobar respuestas</button><button type="button" id="retry">Repetir preguntas</button><a href="#reader">Consultar la lectura</a></div>
+      <p id="result" class="feedback" role="status"></p>
+    </section>
+    <!-- PROGRESO Y AUTOEVALUACIÓN -->
+    <section class="lesson-section" id="review">
+      <h2 class="section-heading">My reading progress <small>Mi progreso lector</small></h2>
+      <p id="progress-status" role="status"></p><progress id="progress" class="progress-meter" max="18" value="0"></progress>
+      <p class="teacher-note">Se cuenta una lectura cuando compruebas sus cuatro respuestas. El progreso se conserva mientras esta página permanezca abierta.</p>
+      <div class="checklist" id="self-checks">
+        <label><input type="checkbox"> Escucho una lectura y sigo el texto.</label>
+        <label><input type="checkbox"> Reconozco palabras que ya conozco.</label>
+        <label><input type="checkbox"> Entiendo de qué trata una lectura.</label>
+        <label><input type="checkbox"> Busco pistas en el texto para responder.</label>
+        <label><input type="checkbox"> Leo alguna frase con menos ayuda.</label>
+      </div>
+      <button type="button" id="reset-self">Volver a valorar</button>
+      <details><summary>Orientaciones para la maestra</summary>
+        <p class="teacher-note">Las doce lecturas de las SdA se reproducen sin cambios. Las seis nuevas consolidan vocabulario y estructuras por niveles. Son lecturas compartidas o guiadas, no textos completamente descodificables según una secuencia de phonics. En los primeros niveles, se puede responder señalando las opciones o con apoyo oral.</p>
+        <p class="teacher-note">Los audios completos originales conservan las rutas ing1.1-reading1.mp3 a ing1.6-reading2.mp3 en /media/ingles/ing1/. Las nuevas lecturas, las frases individuales y las palabras de ayuda utilizan síntesis de voz en inglés, preferentemente británico (en-GB). No se evalúa automáticamente la pronunciación.</p>
+      </details>
+    </section>
+    <noscript><p>Para utilizar las lecturas y actividades interactivas, activa JavaScript en tu navegador.</p></noscript>
+  </div>
+</main>
+  <!-- PIE DE PÁGINA -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-junta">
+        <img
+          src="/img/junta-educacion.png"
+          alt="Junta de Andalucía - Consejería de Educación"
+        >
+      </div>
+      <div class="footer-school">
+        <p class="footer-school-name">CEIP Joaquín Tena Artigas</p>
+        <p>Alcolea · Córdoba</p>
+        <a
+          href="https://blogsaverroes.juntadeandalucia.es/ceipjoaquintenaartigas/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Web oficial del Centro <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT GENERAL DE LA WEB -->
+  <script src="/js/main.js"></script>
+
+<script>
+  (() => {
+    'use strict';
+    const $ = (s, root=document) => root.querySelector(s);
+    const $$ = (s, root=document) => [...root.querySelectorAll(s)];
+    const BOOKS = [
+  {
+    "id": "1-1",
+    "level": 1,
+    "title": "Hello, Emma!",
+    "lines": [
+      "Hello!",
+      "My name is Emma.",
+      "It’s my school bag.",
+      "It’s blue.",
+      "Goodbye!"
+    ],
+    "art": "<svg aria-label=\"Emma con una mochila azul\" class=\"reading-art\" role=\"img\" viewbox=\"0 0 240 210\">\n<rect fill=\"#f9e9cf\" height=\"210\" rx=\"15\" width=\"240\"><\/rect>\n<rect fill=\"#b9defa\" height=\"80\" rx=\"4\" stroke=\"#fff\" stroke-width=\"6\" width=\"63\" x=\"155\" y=\"18\"><\/rect>\n<path d=\"M187 20v76M157 57h59\" stroke=\"#fff\" stroke-width=\"5\"><\/path>\n<path d=\"M49 73q-7-60 51-60 54 0 48 73l-6 36H53Z\" fill=\"#80553b\"><\/path>\n<circle cx=\"99\" cy=\"65\" fill=\"#f1c59f\" r=\"37\"><\/circle>\n<path d=\"M62 57q-3-39 38-42 38 1 36 42L99 37 83 53Z\" fill=\"#80553b\"><\/path>\n<circle cx=\"86\" cy=\"65\" r=\"3\"><\/circle>\n<circle cx=\"112\" cy=\"65\" r=\"3\"><\/circle>\n<path d=\"M89 79q10 10 20 0\" fill=\"none\" stroke=\"#a55d4b\" stroke-width=\"3\"><\/path>\n<path d=\"M52 189v-45q5-42 47-42 43 0 49 42v45\" fill=\"#a58bd2\"><\/path>\n<path d=\"M58 139 39 166M144 140l30-24\" stroke=\"#f1c59f\" stroke-linecap=\"round\" stroke-width=\"12\"><\/path>\n<path d=\"M166 130v-11q13-12 25 0v11\" fill=\"none\" stroke=\"#21528c\" stroke-width=\"5\"><\/path>\n<rect fill=\"#347edb\" height=\"65\" rx=\"17\" stroke=\"#21528c\" stroke-width=\"3\" width=\"67\" x=\"145\" y=\"131\"><\/rect>\n<rect fill=\"#9cc7ff\" height=\"22\" rx=\"7\" width=\"44\" x=\"156\" y=\"162\"><\/rect>\n<\/svg>",
+    "audio": "/media/ingles/ing1/ing1.1-reading1.mp3",
+    "say": "Hello! My name is Emma. It’s my school bag. It’s blue. Goodbye!",
+    "questions": [
+      [
+        "¿Quién se presenta?",
+        "Emma",
+        "Ben",
+        "Mia"
+      ],
+      [
+        "¿Qué objeto aparece?",
+        "school bag",
+        "book",
+        "ruler"
+      ],
+      [
+        "¿De qué color es?",
+        "blue",
+        "red",
+        "green"
+      ],
+      [
+        "¿Qué palabra usa para despedirse?",
+        "Goodbye!",
+        "Hello!",
+        "Please"
+      ]
+    ],
+    "glossary": [
+      [
+        "school bag",
+        "mochila"
+      ],
+      [
+        "blue",
+        "azul"
+      ],
+      [
+        "Goodbye",
+        "adiós"
+      ]
+    ],
+    "extra": false
+  },
+  {
+    "id": "1-2",
+    "level": 1,
+    "title": "Ben at school",
+    "lines": [
+      "Good morning!",
+      "I’m Ben.",
+      "It’s a book.",
+      "It’s green.",
+      "Two red pencils."
+    ],
+    "art": "<svg aria-label=\"Ben en una mesa con un libro verde y dos lápices rojos\" class=\"reading-art\" role=\"img\" viewbox=\"0 0 240 210\">\n<rect fill=\"#e6eff9\" height=\"210\" rx=\"15\" width=\"240\"><\/rect>\n<circle cx=\"112\" cy=\"60\" fill=\"#bd865f\" r=\"37\"><\/circle>\n<path d=\"M76 53q-7-44 36-45 44 0 37 45l-27-17-28 9Z\" fill=\"#4c372c\"><\/path>\n<circle cx=\"98\" cy=\"60\" r=\"3\"><\/circle>\n<circle cx=\"126\" cy=\"60\" r=\"3\"><\/circle>\n<path d=\"M102 74q10 9 20 0\" fill=\"none\" stroke=\"#81513c\" stroke-width=\"3\"><\/path>\n<path d=\"M68 158v-24q0-34 44-34t44 34v24\" fill=\"#87c6a2\"><\/path>\n<path d=\"M75 132l-24 34m100-34 25 30\" stroke=\"#bd865f\" stroke-linecap=\"round\" stroke-width=\"12\"><\/path>\n<rect fill=\"#b9804c\" height=\"14\" rx=\"4\" width=\"212\" x=\"14\" y=\"158\"><\/rect>\n<path d=\"M25 172v34m190-34v34\" stroke=\"#916138\" stroke-width=\"9\"><\/path>\n<rect fill=\"#45a45a\" height=\"29\" rx=\"3\" stroke=\"#226c37\" stroke-width=\"2\" width=\"70\" x=\"48\" y=\"130\"><\/rect>\n<path d=\"M59 130v29\" stroke=\"#d5efd8\" stroke-width=\"2\"><\/path>\n<path d=\"m149 135 38 19m-32-30 38 19\" stroke=\"#e5484d\" stroke-linecap=\"round\" stroke-width=\"7\"><\/path>\n<path d=\"m187 154 6 3m0-14 6 3\" stroke=\"#dab27b\" stroke-linecap=\"round\" stroke-width=\"5\"><\/path>\n<\/svg>",
+    "audio": "/media/ingles/ing1/ing1.1-reading2.mp3",
+    "say": "Good morning! I’m Ben. It’s a book. It’s green. Two red pencils.",
+    "questions": [
+      [
+        "¿Quién habla?",
+        "Ben",
+        "Emma",
+        "Sam"
+      ],
+      [
+        "¿Qué objeto describe?",
+        "book",
+        "bag",
+        "rubber"
+      ],
+      [
+        "¿De qué color es el libro?",
+        "green",
+        "blue",
+        "yellow"
+      ],
+      [
+        "¿Cuántos lápices rojos hay?",
+        "two",
+        "one",
+        "three"
+      ]
+    ],
+    "glossary": [
+      [
+        "book",
+        "libro"
+      ],
+      [
+        "green",
+        "verde"
+      ],
+      [
+        "pencils",
+        "lápices"
+      ]
+    ],
+    "extra": false
+  },
+  {
+    "id": "1-3",
+    "level": 1,
+    "title": "My red pencil",
+    "lines": [
+      "Hello!",
+      "I’m Sam.",
+      "It’s a pencil.",
+      "It’s red.",
+      "Two blue books."
+    ],
+    "art": "<svg class=\"reading-art\" viewBox=\"0 0 240 180\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"240\" height=\"180\" rx=\"14\" fill=\"#f1edfc\"/><g transform=\"translate(32 34) rotate(25 18 58)\"><rect x=\"9\" y=\"8\" width=\"18\" height=\"91\" rx=\"3\" fill=\"#dc4747\" stroke=\"#9b3333\"/><rect x=\"9\" y=\"0\" width=\"18\" height=\"12\" rx=\"3\" fill=\"#eea9b7\"/><path d=\"M9 99H27L18 120Z\" fill=\"#deb98a\"/><path d=\"M15 113H21L18 120Z\" fill=\"#343434\"/><\/g><g fill=\"#4b89d3\" stroke=\"#2d5a91\" stroke-width=\"2\"><rect x=\"107\" y=\"31\" width=\"83\" height=\"52\" rx=\"4\"/><rect x=\"125\" y=\"91\" width=\"83\" height=\"52\" rx=\"4\"/><\/g><path d=\"M116 36V78M134 96V138\" stroke=\"#fff\" stroke-width=\"3\"/><\/svg>",
+    "audio": "",
+    "say": "Hello! I’m Sam. It’s a pencil. It’s red. Two blue books.",
+    "questions": [
+      [
+        "¿Quién se presenta?",
+        "Sam",
+        "Emma",
+        "Ben"
+      ],
+      [
+        "¿Qué objeto es rojo?",
+        "pencil",
+        "book",
+        "ruler"
+      ],
+      [
+        "¿De qué color son los libros?",
+        "blue",
+        "green",
+        "red"
+      ],
+      [
+        "¿Cuántos libros hay?",
+        "two",
+        "one",
+        "three"
+      ]
+    ],
+    "glossary": [
+      [
+        "pencil",
+        "lápiz"
+      ],
+      [
+        "red",
+        "rojo"
+      ],
+      [
+        "books",
+        "libros"
+      ]
+    ],
+    "extra": true
+  },
+  {
+    "id": "2-1",
+    "level": 2,
+    "title": "Emma’s family",
+    "lines": [
+      "Hello! I’m Emma.",
+      "This is my mum.",
+      "This is my brother.",
+      "I’m happy."
+    ],
+    "art": "<div class=\"mini-grid\"><span aria-hidden=\"true\" class=\"emoji-art\">👧🏻<\/span><span aria-hidden=\"true\" class=\"emoji-art\">👩🏽<\/span><span aria-hidden=\"true\" class=\"emoji-art\">👦🏽<\/span><span aria-hidden=\"true\" class=\"emoji-art\">😊<\/span>\n<\/div>",
+    "audio": "/media/ingles/ing1/ing1.2-reading1.mp3",
+    "say": "Hello! I’m Emma. This is my mum. This is my brother. I’m happy.",
+    "questions": [
+      [
+        "¿Quién habla?",
+        "Emma",
+        "Ben",
+        "Sam"
+      ],
+      [
+        "¿A qué persona presenta?",
+        "mum",
+        "dad",
+        "grandad"
+      ],
+      [
+        "¿A quién más presenta?",
+        "brother",
+        "sister",
+        "grandma"
+      ],
+      [
+        "¿Cómo se siente?",
+        "happy",
+        "sad",
+        "tired"
+      ]
+    ],
+    "glossary": [
+      [
+        "mum",
+        "mamá"
+      ],
+      [
+        "brother",
+        "hermano"
+      ],
+      [
+        "happy",
+        "feliz"
+      ]
+    ],
+    "extra": false
+  },
+  {
+    "id": "2-2",
+    "level": 2,
+    "title": "Ben’s red hat",
+    "lines": [
+      "I’m Ben.",
+      "This is my hat.",
+      "It’s red.",
+      "Two eyes. One nose."
+    ],
+    "art": "<svg aria-label=\"Dibujo de una persona de cuerpo entero\" class=\"object-art body-person\" role=\"img\" viewbox=\"0 0 120 165\">\n<circle cx=\"60\" cy=\"33\" fill=\"#f0c39b\" r=\"23\"><\/circle>\n<path d=\"M37 29Q35 5 60 8Q85 8 83 29Q64 18 53 16L37 29\" fill=\"#664532\"><\/path>\n<circle cx=\"52\" cy=\"33\" r=\"2.5\"><\/circle>\n<circle cx=\"68\" cy=\"33\" r=\"2.5\"><\/circle>\n<path d=\"M54 46q6 5 12 0\" fill=\"none\" stroke=\"#9c554d\" stroke-width=\"2\"><\/path>\n<path d=\"M42 57h36l6 54H36Z\" fill=\"#8c76c6\"><\/path>\n<path d=\"M39 62L18 96M81 62l21 34\" stroke=\"#f0c39b\" stroke-linecap=\"round\" stroke-width=\"10\"><\/path>\n<path d=\"M48 110l-6 39M72 110l6 39\" stroke=\"#466aa8\" stroke-linecap=\"round\" stroke-width=\"13\"><\/path>\n<path d=\"M34 151h17M69 151h17\" stroke=\"#324a72\" stroke-linecap=\"round\" stroke-width=\"9\"><\/path>\n<path d=\"M33 21V13Q60-3 87 13v8Z\" fill=\"#e5484d\"><\/path><ellipse cx=\"60\" cy=\"22\" fill=\"#c72c39\" rx=\"34\" ry=\"5\"><\/ellipse>\n<\/svg>",
+    "audio": "/media/ingles/ing1/ing1.2-reading2.mp3",
+    "say": "I’m Ben. This is my hat. It’s red. Two eyes. One nose.",
+    "questions": [
+      [
+        "¿Quién habla?",
+        "Ben",
+        "Emma",
+        "Mia"
+      ],
+      [
+        "¿Qué prenda muestra?",
+        "hat",
+        "coat",
+        "T-shirt"
+      ],
+      [
+        "¿De qué color es?",
+        "red",
+        "blue",
+        "green"
+      ],
+      [
+        "¿Cuántos ojos menciona?",
+        "two",
+        "one",
+        "three"
+      ]
+    ],
+    "glossary": [
+      [
+        "hat",
+        "sombrero"
+      ],
+      [
+        "eyes",
+        "ojos"
+      ],
+      [
+        "nose",
+        "nariz"
+      ]
+    ],
+    "extra": false
+  },
+  {
+    "id": "2-3",
+    "level": 2,
+    "title": "Hello, Grandma!",
+    "lines": [
+      "Hi! I’m Mia.",
+      "This is my grandma.",
+      "This is my sister.",
+      "My hat is pink.",
+      "I’m happy."
+    ],
+    "art": "<svg class=\"reading-art\" viewBox=\"0 0 240 180\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"240\" height=\"180\" rx=\"14\" fill=\"#f1edfc\"/><text x=\"20\" y=\"75\" font-size=\"55\">👵<\/text><text x=\"100\" y=\"75\" font-size=\"55\">👧<\/text><text x=\"177\" y=\"75\" font-size=\"43\">😊<\/text><ellipse cx=\"120\" cy=\"137\" rx=\"61\" ry=\"14\" fill=\"#ec9bc7\" stroke=\"#a95e89\" stroke-width=\"2\"/><path d=\"M83 135Q84 98 120 98Q156 98 157 135Z\" fill=\"#efa9cf\" stroke=\"#a95e89\" stroke-width=\"2\"/><path d=\"M86 128H154\" stroke=\"#b56294\" stroke-width=\"5\"/><\/svg>",
+    "audio": "",
+    "say": "Hi! I’m Mia. This is my grandma. This is my sister. My hat is pink. I’m happy.",
+    "questions": [
+      [
+        "¿Quién habla?",
+        "Mia",
+        "Emma",
+        "Ben"
+      ],
+      [
+        "¿A qué dos personas presenta?",
+        "grandma and sister",
+        "mum and brother",
+        "dad and grandad"
+      ],
+      [
+        "¿De qué color es el sombrero?",
+        "pink",
+        "red",
+        "blue"
+      ],
+      [
+        "¿Cómo se siente?",
+        "happy",
+        "sad",
+        "angry"
+      ]
+    ],
+    "glossary": [
+      [
+        "grandma",
+        "abuela"
+      ],
+      [
+        "sister",
+        "hermana"
+      ],
+      [
+        "pink",
+        "rosa"
+      ]
+    ],
+    "extra": true
+  },
+  {
+    "id": "3-1",
+    "level": 3,
+    "title": "Emma’s kite",
+    "lines": [
+      "Hello! I’m Emma.",
+      "I’ve got a kite.",
+      "It’s blue.",
+      "It’s big."
+    ],
+    "art": "<div class=\"reading-art\"><span aria-hidden=\"true\" class=\"emoji-art\">👧🏻<\/span>\n<svg aria-hidden=\"true\" class=\"object-art\" viewbox=\"0 0 80 80\">\n<path d=\"M40 5 69 32 40 64 11 32Z\" fill=\"#347edb\" stroke=\"#344238\" stroke-width=\"2\"><\/path>\n<path d=\"M40 5v59M11 32h58M40 64q-12 5 0 12\" fill=\"none\" stroke=\"#344238\" stroke-width=\"1.6\"><\/path>\n<\/svg>\n<\/div>",
+    "audio": "/media/ingles/ing1/ing1.3-reading1.mp3",
+    "say": "Hello! I’m Emma. I’ve got a kite. It’s blue. It’s big.",
+    "questions": [
+      [
+        "¿Quién tiene una cometa?",
+        "Emma",
+        "Ben",
+        "Sam"
+      ],
+      [
+        "¿Qué juguete tiene?",
+        "kite",
+        "ball",
+        "doll"
+      ],
+      [
+        "¿De qué color es?",
+        "blue",
+        "red",
+        "pink"
+      ],
+      [
+        "¿Cómo es de tamaño?",
+        "big",
+        "small",
+        "No lo dice"
+      ]
+    ],
+    "glossary": [
+      [
+        "kite",
+        "cometa"
+      ],
+      [
+        "big",
+        "grande"
+      ],
+      [
+        "I’ve got",
+        "tengo"
+      ]
+    ],
+    "extra": false
+  },
+  {
+    "id": "3-2",
+    "level": 3,
+    "title": "Let’s play, Ben!",
+    "lines": [
+      "I’m Ben.",
+      "I’ve got two cars.",
+      "One red car. One green car.",
+      "Let’s play!"
+    ],
+    "art": "<div class=\"reading-art\"><span aria-hidden=\"true\" class=\"emoji-art\">👦🏽<\/span>\n<svg aria-hidden=\"true\" class=\"object-art\" viewbox=\"0 0 80 80\">\n<path d=\"M8 40h12l10-17h24l12 17h6v20H8Z\" fill=\"#e5484d\" stroke=\"#344238\" stroke-width=\"2\"><\/path>\n<path d=\"M28 37l6-10h18l7 10Z\" fill=\"#d6eafa\"><\/path>\n<circle cx=\"23\" cy=\"60\" fill=\"#344238\" r=\"9\"><\/circle>\n<circle cx=\"58\" cy=\"60\" fill=\"#344238\" r=\"9\"><\/circle>\n<\/svg>\n<svg aria-hidden=\"true\" class=\"object-art\" viewbox=\"0 0 80 80\">\n<path d=\"M8 40h12l10-17h24l12 17h6v20H8Z\" fill=\"#45a45a\" stroke=\"#344238\" stroke-width=\"2\"><\/path>\n<path d=\"M28 37l6-10h18l7 10Z\" fill=\"#d6eafa\"><\/path>\n<circle cx=\"23\" cy=\"60\" fill=\"#344238\" r=\"9\"><\/circle>\n<circle cx=\"58\" cy=\"60\" fill=\"#344238\" r=\"9\"><\/circle>\n<\/svg>\n<\/div>",
+    "audio": "/media/ingles/ing1/ing1.3-reading2.mp3",
+    "say": "I’m Ben. I’ve got two cars. One red car. One green car. Let’s play!",
+    "questions": [
+      [
+        "¿Quién habla?",
+        "Ben",
+        "Emma",
+        "Mia"
+      ],
+      [
+        "¿Cuántos coches tiene?",
+        "two",
+        "one",
+        "three"
+      ],
+      [
+        "¿Qué colores tienen?",
+        "red and green",
+        "blue and red",
+        "yellow and green"
+      ],
+      [
+        "¿Qué dice al final?",
+        "Let’s play!",
+        "Goodbye!",
+        "Thank you!"
+      ]
+    ],
+    "glossary": [
+      [
+        "cars",
+        "coches"
+      ],
+      [
+        "red",
+        "rojo"
+      ],
+      [
+        "Let’s play",
+        "vamos a jugar"
+      ]
+    ],
+    "extra": false
+  },
+  {
+    "id": "3-3",
+    "level": 3,
+    "title": "My toy box",
+    "lines": [
+      "I’m Ben.",
+      "I’ve got a big robot.",
+      "I’ve got three balls.",
+      "One ball is red.",
+      "Two balls are green.",
+      "Let’s play!"
+    ],
+    "art": "<svg class=\"reading-art\" viewBox=\"0 0 240 180\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"240\" height=\"180\" rx=\"14\" fill=\"#f1edfc\"/><g transform=\"translate(80 8)\"><rect x=\"20\" y=\"9\" width=\"40\" height=\"28\" rx=\"7\" fill=\"#99b9db\" stroke=\"#537394\"/><circle cx=\"33\" cy=\"22\" r=\"3\"/><circle cx=\"48\" cy=\"22\" r=\"3\"/><rect x=\"12\" y=\"39\" width=\"56\" height=\"40\" rx=\"6\" fill=\"#77a0d4\"/><path d=\"M12 47L0 61M68 47L80 61M26 79V93M54 79V93\" stroke=\"#537394\" stroke-width=\"8\" stroke-linecap=\"round\"/><\/g><g stroke=\"#395e49\" stroke-width=\"2\"><circle cx=\"50\" cy=\"137\" r=\"22\" fill=\"#df5757\"/><circle cx=\"120\" cy=\"137\" r=\"22\" fill=\"#53b66c\"/><circle cx=\"190\" cy=\"137\" r=\"22\" fill=\"#53b66c\"/><\/g><g fill=\"none\" stroke=\"#fff\" stroke-width=\"2\"><path d=\"M34 124Q50 137 66 150M104 124Q120 137 136 150M174 124Q190 137 206 150\"/><\/g><\/svg>",
+    "audio": "",
+    "say": "I’m Ben. I’ve got a big robot. I’ve got three balls. One ball is red. Two balls are green. Let’s play!",
+    "questions": [
+      [
+        "¿Quién habla?",
+        "Ben",
+        "Mia",
+        "Emma"
+      ],
+      [
+        "¿Cómo es el robot?",
+        "big",
+        "small",
+        "No lo dice"
+      ],
+      [
+        "¿Cuántas pelotas tiene?",
+        "three",
+        "two",
+        "one"
+      ],
+      [
+        "¿Cuántas pelotas verdes hay?",
+        "two",
+        "one",
+        "three"
+      ]
+    ],
+    "glossary": [
+      [
+        "robot",
+        "robot"
+      ],
+      [
+        "balls",
+        "pelotas"
+      ],
+      [
+        "three",
+        "tres"
+      ]
+    ],
+    "extra": true
+  },
+  {
+    "id": "4-1",
+    "level": 4,
+    "title": "A little rabbit",
+    "lines": [
+      "It’s a rabbit.",
+      "It’s small.",
+      "It’s white.",
+      "It can jump."
+    ],
+    "art": "<div class=\"reading-art\">\n<svg aria-hidden=\"true\" class=\"object-art\" viewbox=\"0 0 80 80\"><ellipse cx=\"39\" cy=\"56\" fill=\"#fff\" rx=\"25\" ry=\"17\" stroke=\"#65717b\" stroke-width=\"2\"><\/ellipse><ellipse cx=\"61\" cy=\"36\" fill=\"#fff\" rx=\"16\" ry=\"17\" stroke=\"#65717b\" stroke-width=\"2\"><\/ellipse><ellipse cx=\"55\" cy=\"15\" fill=\"#fff\" rx=\"6\" ry=\"13\" stroke=\"#65717b\" stroke-width=\"2\" transform=\"rotate(-10 55 15)\"><\/ellipse><ellipse cx=\"67\" cy=\"15\" fill=\"#fff\" rx=\"6\" ry=\"13\" stroke=\"#65717b\" stroke-width=\"2\" transform=\"rotate(12 67 15)\"><\/ellipse>\n<path d=\"M55 8v12m12-12v12\" stroke=\"#edaabd\" stroke-linecap=\"round\" stroke-width=\"3\"><\/path>\n<circle cx=\"66\" cy=\"34\" fill=\"#293238\" r=\"2.5\"><\/circle>\n<circle cx=\"76\" cy=\"40\" fill=\"#ed98ab\" r=\"2.5\"><\/circle>\n<circle cx=\"12\" cy=\"52\" fill=\"#fff\" r=\"9\" stroke=\"#65717b\" stroke-width=\"2\"><\/circle><ellipse cx=\"35\" cy=\"72\" fill=\"#fff\" rx=\"13\" ry=\"4\" stroke=\"#65717b\"><\/ellipse><ellipse cx=\"60\" cy=\"68\" fill=\"#fff\" rx=\"10\" ry=\"4\" stroke=\"#65717b\"><\/ellipse>\n<\/svg>\n<\/div>",
+    "audio": "/media/ingles/ing1/ing1.4-reading1.mp3",
+    "say": "It’s a rabbit. It’s small. It’s white. It can jump.",
+    "questions": [
+      [
+        "¿Qué animal es?",
+        "rabbit",
+        "cat",
+        "dog"
+      ],
+      [
+        "¿Cómo es de tamaño?",
+        "small",
+        "big",
+        "No lo dice"
+      ],
+      [
+        "¿De qué color es?",
+        "white",
+        "brown",
+        "black"
+      ],
+      [
+        "¿Qué puede hacer?",
+        "jump",
+        "fly",
+        "swim"
+      ]
+    ],
+    "glossary": [
+      [
+        "rabbit",
+        "conejo"
+      ],
+      [
+        "small",
+        "pequeño"
+      ],
+      [
+        "jump",
+        "saltar"
+      ]
+    ],
+    "extra": false
+  },
+  {
+    "id": "4-2",
+    "level": 4,
+    "title": "On the farm",
+    "lines": [
+      "A cow and two ducks.",
+      "The cow is big.",
+      "The ducks are small.",
+      "A duck can swim."
+    ],
+    "art": "<div class=\"reading-art\">\n<svg aria-hidden=\"true\" class=\"object-art\" viewbox=\"0 0 80 80\">\n<rect fill=\"#fff\" height=\"36\" rx=\"14\" stroke=\"#4b5359\" stroke-width=\"2\" width=\"53\" x=\"12\" y=\"23\"><\/rect>\n<path d=\"M23 24q20-4 18 14t-15 9q-13-3-3-23M49 42q13-9 16 7v9H48Z\" fill=\"#343b3c\"><\/path>\n<path d=\"M21 56v19m15-19v19m15-19v19m10-19v19\" stroke=\"#535b5c\" stroke-linecap=\"round\" stroke-width=\"6\"><\/path>\n<path d=\"M12 32Q1 23 4 14\" fill=\"none\" stroke=\"#535b5c\" stroke-width=\"3\"><\/path><ellipse cx=\"65\" cy=\"27\" fill=\"#fff\" rx=\"13\" ry=\"16\" stroke=\"#4b5359\" stroke-width=\"2\"><\/ellipse>\n<path d=\"M56 14 49 6 48 19M73 13l6-8v13\" fill=\"#d5b68c\" stroke=\"#806f5b\"><\/path><ellipse cx=\"65\" cy=\"36\" fill=\"#eeb0b6\" rx=\"12\" ry=\"7\"><\/ellipse>\n<circle cx=\"60\" cy=\"25\" r=\"2\"><\/circle>\n<circle cx=\"70\" cy=\"25\" r=\"2\"><\/circle>\n<circle cx=\"61\" cy=\"36\" r=\"1.5\"><\/circle>\n<circle cx=\"69\" cy=\"36\" r=\"1.5\"><\/circle>\n<\/svg><span aria-hidden=\"true\" class=\"count-art animal-count\">\n<svg aria-hidden=\"true\" class=\"object-art\" viewbox=\"0 0 80 80\"><ellipse cx=\"34\" cy=\"53\" fill=\"#f5d747\" rx=\"27\" ry=\"17\" stroke=\"#b59025\" stroke-width=\"2\"><\/ellipse>\n<circle cx=\"59\" cy=\"31\" fill=\"#f5d747\" r=\"16\" stroke=\"#b59025\" stroke-width=\"2\"><\/circle>\n<path d=\"M71 30l9 6-10 5Z\" fill=\"#f39a39\" stroke=\"#bd7429\"><\/path>\n<circle cx=\"64\" cy=\"27\" fill=\"#242e34\" r=\"2.5\"><\/circle>\n<path d=\"M21 47q17-5 25 8-17 10-25-8Z\" fill=\"#e9b837\"><\/path>\n<path d=\"M29 70v5h-8m26-5v5h8\" fill=\"none\" stroke=\"#dd8d2c\" stroke-linecap=\"round\" stroke-width=\"3\"><\/path>\n<\/svg>\n<svg aria-hidden=\"true\" class=\"object-art\" viewbox=\"0 0 80 80\"><ellipse cx=\"34\" cy=\"53\" fill=\"#f5d747\" rx=\"27\" ry=\"17\" stroke=\"#b59025\" stroke-width=\"2\"><\/ellipse>\n<circle cx=\"59\" cy=\"31\" fill=\"#f5d747\" r=\"16\" stroke=\"#b59025\" stroke-width=\"2\"><\/circle>\n<path d=\"M71 30l9 6-10 5Z\" fill=\"#f39a39\" stroke=\"#bd7429\"><\/path>\n<circle cx=\"64\" cy=\"27\" fill=\"#242e34\" r=\"2.5\"><\/circle>\n<path d=\"M21 47q17-5 25 8-17 10-25-8Z\" fill=\"#e9b837\"><\/path>\n<path d=\"M29 70v5h-8m26-5v5h8\" fill=\"none\" stroke=\"#dd8d2c\" stroke-linecap=\"round\" stroke-width=\"3\"><\/path>\n<\/svg><\/span>\n<\/div>",
+    "audio": "/media/ingles/ing1/ing1.4-reading2.mp3",
+    "say": "A cow and two ducks. The cow is big. The ducks are small. A duck can swim.",
+    "questions": [
+      [
+        "¿Qué animal es grande?",
+        "cow",
+        "duck",
+        "rabbit"
+      ],
+      [
+        "¿Cuántos patos hay?",
+        "two",
+        "one",
+        "three"
+      ],
+      [
+        "¿Cómo son los patos?",
+        "small",
+        "big",
+        "No lo dice"
+      ],
+      [
+        "¿Qué puede hacer un pato según el texto?",
+        "swim",
+        "jump",
+        "run"
+      ]
+    ],
+    "glossary": [
+      [
+        "cow",
+        "vaca"
+      ],
+      [
+        "ducks",
+        "patos"
+      ],
+      [
+        "swim",
+        "nadar"
+      ]
+    ],
+    "extra": false
+  },
+  {
+    "id": "4-3",
+    "level": 4,
+    "title": "My little animals",
+    "lines": [
+      "Hello! I’m Emma.",
+      "It’s a small brown dog.",
+      "It can run.",
+      "It’s a white bird.",
+      "It can fly.",
+      "Two animals."
+    ],
+    "art": "<svg class=\"reading-art\" viewBox=\"0 0 240 180\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"240\" height=\"180\" rx=\"14\" fill=\"#f1edfc\"/><path d=\"M0 139Q100 128 240 139V180H0Z\" fill=\"#cfe7bc\"/><g fill=\"#a16f46\" stroke=\"#68492e\" stroke-width=\"2\"><ellipse cx=\"65\" cy=\"115\" rx=\"37\" ry=\"22\"/><circle cx=\"100\" cy=\"93\" r=\"20\"/><path d=\"M86 78Q68 58 76 101L88 104Z\"/><path d=\"M38 131V149M60 131V149M82 130V149\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M30 109Q8 91 15 79\" fill=\"none\" stroke-width=\"7\" stroke-linecap=\"round\"/><\/g><circle cx=\"106\" cy=\"90\" r=\"3\"/><g fill=\"#fff\" stroke=\"#7c8597\" stroke-width=\"2\"><ellipse cx=\"174\" cy=\"59\" rx=\"28\" ry=\"16\"/><circle cx=\"196\" cy=\"45\" r=\"13\"/><path d=\"M174 59L148 29Q176 26 185 50Z\"/><\/g><path d=\"M208 45L220 49L207 53Z\" fill=\"#e6ae45\"/><circle cx=\"199\" cy=\"43\" r=\"2\"/><\/svg>",
+    "audio": "",
+    "say": "Hello! I’m Emma. It’s a small brown dog. It can run. It’s a white bird. It can fly. Two animals.",
+    "questions": [
+      [
+        "¿Quién habla?",
+        "Emma",
+        "Ben",
+        "Sam"
+      ],
+      [
+        "¿De qué color es el perro?",
+        "brown",
+        "white",
+        "black"
+      ],
+      [
+        "¿Qué puede hacer el perro según el texto?",
+        "run",
+        "fly",
+        "swim"
+      ],
+      [
+        "¿Qué animal puede volar?",
+        "bird",
+        "dog",
+        "rabbit"
+      ]
+    ],
+    "glossary": [
+      [
+        "dog",
+        "perro"
+      ],
+      [
+        "bird",
+        "pájaro"
+      ],
+      [
+        "fly",
+        "volar"
+      ]
+    ],
+    "extra": true
+  },
+  {
+    "id": "5-1",
+    "level": 5,
+    "title": "Emma’s snack",
+    "lines": [
+      "Hello! I’m Emma.",
+      "I like apples.",
+      "I like cheese.",
+      "Water, please."
+    ],
+    "art": "<div class=\"reading-art\"><span aria-hidden=\"true\" class=\"emoji-art\">👧🏻<\/span>\n<svg aria-hidden=\"true\" class=\"object-art\" viewbox=\"0 0 80 80\">\n<path d=\"M40 25C20 9 5 31 12 51S29 78 40 70C51 78 69 67 72 49S60 12 40 25Z\" fill=\"#e5484d\" stroke=\"#ac3039\" stroke-width=\"2\"><\/path>\n<path d=\"M40 25Q36 13 43 7\" fill=\"none\" stroke=\"#775031\" stroke-linecap=\"round\" stroke-width=\"5\"><\/path>\n<path d=\"M42 19Q58 3 68 13 58 26 42 19\" fill=\"#47a45a\"><\/path>\n<path d=\"M23 33q-8 9-5 18\" fill=\"none\" stroke=\"#ffb5a6\" stroke-linecap=\"round\" stroke-width=\"4\"><\/path>\n<\/svg>\n<svg aria-hidden=\"true\" class=\"object-art\" viewbox=\"0 0 80 80\">\n<path d=\"M7 36 49 12 74 31v37H7Z\" fill=\"#f7cb51\" stroke=\"#b99029\" stroke-width=\"2\"><\/path>\n<path d=\"M7 36h67L49 12Z\" fill=\"#ffe18a\" stroke=\"#b99029\"><\/path><g fill=\"#d5a532\">\n<circle cx=\"23\" cy=\"49\" r=\"6\"><\/circle>\n<circle cx=\"48\" cy=\"58\" r=\"5\"><\/circle>\n<circle cx=\"65\" cy=\"43\" r=\"4\"><\/circle><ellipse cx=\"44\" cy=\"28\" rx=\"7\" ry=\"3\"><\/ellipse><\/g>\n<\/svg>\n<svg aria-hidden=\"true\" class=\"object-art\" viewbox=\"0 0 80 80\">\n<path d=\"M15 12h50l-7 62H22Z\" fill=\"#eaf8ff\" stroke=\"#6498bc\" stroke-width=\"2\"><\/path>\n<path d=\"M20 33q10-4 20 0t20 0l-5 37H25Z\" fill=\"#84c9f1\"><\/path>\n<path d=\"M25 19l4 40\" stroke=\"#fff\" stroke-linecap=\"round\" stroke-width=\"3\"><\/path>\n<\/svg>\n<\/div>",
+    "audio": "/media/ingles/ing1/ing1.5-reading1.mp3",
+    "say": "Hello! I’m Emma. I like apples. I like cheese. Water, please.",
+    "questions": [
+      [
+        "¿Quién habla?",
+        "Emma",
+        "Ben",
+        "Sam"
+      ],
+      [
+        "¿Qué fruta le gusta?",
+        "apples",
+        "bananas",
+        "pears"
+      ],
+      [
+        "¿Qué otro alimento le gusta?",
+        "cheese",
+        "rice",
+        "bread"
+      ],
+      [
+        "¿Qué pide para beber?",
+        "water",
+        "milk",
+        "juice"
+      ]
+    ],
+    "glossary": [
+      [
+        "apples",
+        "manzanas"
+      ],
+      [
+        "cheese",
+        "queso"
+      ],
+      [
+        "water",
+        "agua"
+      ]
+    ],
+    "extra": false
+  },
+  {
+    "id": "5-2",
+    "level": 5,
+    "title": "Ben’s lunch",
+    "lines": [
+      "I’m Ben.",
+      "Rice and an egg.",
+      "I like bananas.",
+      "I don’t like milk."
+    ],
+    "art": "<div class=\"reading-art\"><span aria-hidden=\"true\" class=\"emoji-art\">👦🏽<\/span>\n<svg aria-hidden=\"true\" class=\"object-art\" viewbox=\"0 0 80 80\"><ellipse cx=\"40\" cy=\"33\" fill=\"#fffdf5\" rx=\"32\" ry=\"19\" stroke=\"#c2baa7\" stroke-width=\"2\"><\/ellipse><g stroke=\"#dfd8c8\" stroke-linecap=\"round\" stroke-width=\"2\">\n<path d=\"m18 28 6 3m8-11 5 2m9 6 6 3m7-7 5 4m-34 10 5 2m13-3 7 2\"><\/path><\/g>\n<path d=\"M8 36h64q-4 35-32 35T8 36Z\" fill=\"#739bcf\" stroke=\"#476a9d\" stroke-width=\"2\"><\/path>\n<path d=\"M14 45h52\" stroke=\"#afc8e9\" stroke-width=\"3\"><\/path>\n<\/svg>\n<svg aria-hidden=\"true\" class=\"object-art\" viewbox=\"0 0 80 80\"><ellipse cx=\"40\" cy=\"46\" fill=\"#fff4df\" rx=\"25\" ry=\"31\" stroke=\"#b7a38a\" stroke-width=\"2\"><\/ellipse>\n<path d=\"M26 34q-6 10-4 22\" fill=\"none\" stroke=\"#fff\" stroke-linecap=\"round\" stroke-width=\"4\"><\/path>\n<\/svg>\n<svg aria-hidden=\"true\" class=\"object-art\" viewbox=\"0 0 80 80\">\n<path d=\"M12 17Q18 61 48 59 65 58 72 35L77 38Q75 72 45 74 9 72 5 23Z\" fill=\"#f5d348\" stroke=\"#b68f28\" stroke-width=\"2\"><\/path>\n<path d=\"M10 19l-2-9 7-3 4 12M72 35l4-7 5 5-4 8\" fill=\"#8a7944\"><\/path>\n<path d=\"M17 33q11 32 37 31\" fill=\"none\" stroke=\"#ffef9a\" stroke-width=\"3\"><\/path>\n<\/svg>\n<\/div>",
+    "audio": "/media/ingles/ing1/ing1.5-reading2.mp3",
+    "say": "I’m Ben. Rice and an egg. I like bananas. I don’t like milk.",
+    "questions": [
+      [
+        "¿Quién habla?",
+        "Ben",
+        "Emma",
+        "Sam"
+      ],
+      [
+        "¿Qué alimento menciona junto al arroz?",
+        "an egg",
+        "bread",
+        "cheese"
+      ],
+      [
+        "¿Qué fruta le gusta?",
+        "bananas",
+        "apples",
+        "pears"
+      ],
+      [
+        "¿Qué bebida no le gusta?",
+        "milk",
+        "water",
+        "No lo dice"
+      ]
+    ],
+    "glossary": [
+      [
+        "rice",
+        "arroz"
+      ],
+      [
+        "egg",
+        "huevo"
+      ],
+      [
+        "I don’t like",
+        "no me gusta"
+      ]
+    ],
+    "extra": false
+  },
+  {
+    "id": "5-3",
+    "level": 5,
+    "title": "A picnic",
+    "lines": [
+      "I’m Mia.",
+      "I like bread and cheese.",
+      "I like pears.",
+      "I don’t like eggs.",
+      "Two pears, please.",
+      "Water, please.",
+      "Thank you!"
+    ],
+    "art": "<div class=\"extra-art\"><span aria-hidden=\"true\">🧺<\/span><span aria-hidden=\"true\">🍞<\/span><span aria-hidden=\"true\">🧀<\/span><span aria-hidden=\"true\">🍐<\/span><span aria-hidden=\"true\">💧<\/span><\/div>",
+    "audio": "",
+    "say": "I’m Mia. I like bread and cheese. I like pears. I don’t like eggs. Two pears, please. Water, please. Thank you!",
+    "questions": [
+      [
+        "¿Quién habla?",
+        "Mia",
+        "Emma",
+        "Ben"
+      ],
+      [
+        "¿Qué fruta le gusta?",
+        "pears",
+        "apples",
+        "bananas"
+      ],
+      [
+        "¿Qué alimento no le gusta?",
+        "eggs",
+        "cheese",
+        "bread"
+      ],
+      [
+        "¿Cuántas peras pide?",
+        "two",
+        "one",
+        "three"
+      ]
+    ],
+    "glossary": [
+      [
+        "bread",
+        "pan"
+      ],
+      [
+        "pears",
+        "peras"
+      ],
+      [
+        "eggs",
+        "huevos"
+      ]
+    ],
+    "extra": true
+  },
+  {
+    "id": "6-1",
+    "level": 6,
+    "title": "Emma’s bedroom",
+    "lines": [
+      "This is my bedroom.",
+      "A bed and a chair.",
+      "My teddy bear is on the bed.",
+      "It’s brown."
+    ],
+    "art": "<div class=\"reading-art\"><span aria-hidden=\"true\" class=\"emoji-art\">👧🏻<\/span>\n<svg aria-hidden=\"true\" class=\"object-art\" viewbox=\"0 0 80 80\">\n<path d=\"M8 16v53m64-28v28\" stroke=\"#855d43\" stroke-linecap=\"round\" stroke-width=\"6\"><\/path>\n<rect fill=\"#fff\" height=\"16\" rx=\"5\" stroke=\"#b4a9be\" width=\"19\" x=\"11\" y=\"29\"><\/rect>\n<rect fill=\"#a695d7\" height=\"18\" rx=\"3\" stroke=\"#7662ab\" width=\"64\" x=\"10\" y=\"43\"><\/rect>\n<path d=\"M30 33h38q6 0 6 8v9H30Z\" fill=\"#86bfe8\" stroke=\"#5081b2\"><\/path><g fill=\"#a8754a\" stroke=\"#795233\" transform=\"translate(51 32)\">\n<circle cx=\"-7\" cy=\"-7\" r=\"4\"><\/circle>\n<circle cx=\"7\" cy=\"-7\" r=\"4\"><\/circle>\n<circle r=\"8\"><\/circle><ellipse cy=\"3\" fill=\"#eac5a0\" rx=\"4\" ry=\"3\"><\/ellipse>\n<circle cx=\"-3\" cy=\"-2\" fill=\"#4d382b\" r=\"1\"><\/circle>\n<circle cx=\"3\" cy=\"-2\" fill=\"#4d382b\" r=\"1\"><\/circle><\/g>\n<\/svg>\n<svg aria-hidden=\"true\" class=\"object-art\" viewbox=\"0 0 80 80\">\n<rect fill=\"#79aadd\" height=\"31\" rx=\"5\" stroke=\"#4b77a7\" stroke-width=\"2\" width=\"40\" x=\"20\" y=\"8\"><\/rect>\n<rect fill=\"#79aadd\" height=\"12\" rx=\"3\" stroke=\"#4b77a7\" width=\"50\" x=\"15\" y=\"38\"><\/rect>\n<path d=\"M22 49v24m36-24v24\" stroke=\"#855d43\" stroke-linecap=\"round\" stroke-width=\"6\"><\/path>\n<\/svg>\n<\/div>",
+    "audio": "/media/ingles/ing1/ing1.6-reading1.mp3",
+    "say": "This is my bedroom. A bed and a chair. My teddy bear is on the bed. It’s brown.",
+    "questions": [
+      [
+        "¿En qué habitación está?",
+        "bedroom",
+        "kitchen",
+        "bathroom"
+      ],
+      [
+        "¿Qué muebles menciona?",
+        "a bed and a chair",
+        "a table and a sofa",
+        "a bed and a table"
+      ],
+      [
+        "¿Dónde está el osito?",
+        "on the bed",
+        "under the bed",
+        "in a bag"
+      ],
+      [
+        "¿De qué color es el osito?",
+        "brown",
+        "white",
+        "blue"
+      ]
+    ],
+    "glossary": [
+      [
+        "bedroom",
+        "dormitorio"
+      ],
+      [
+        "teddy bear",
+        "osito de peluche"
+      ],
+      [
+        "on",
+        "encima de"
+      ]
+    ],
+    "extra": false
+  },
+  {
+    "id": "6-2",
+    "level": 6,
+    "title": "Where’s Ben’s ball?",
+    "lines": [
+      "I’m Ben.",
+      "This is my living room.",
+      "A table and a sofa.",
+      "My ball is under the table."
+    ],
+    "art": "<div class=\"reading-art\"><span aria-hidden=\"true\" class=\"emoji-art\">👦🏽<\/span>\n<svg aria-hidden=\"true\" class=\"object-art\" viewbox=\"0 0 80 80\">\n<rect fill=\"#b87940\" height=\"8\" rx=\"2\" width=\"66\" x=\"7\" y=\"33\"><\/rect>\n<path d=\"M15 41v32m50-32v32\" stroke=\"#956039\" stroke-linecap=\"round\" stroke-width=\"6\"><\/path><g transform=\"translate(40 58)\">\n<circle cx=\"0\" cy=\"0\" fill=\"#fff\" r=\"8\" stroke=\"#424b60\" stroke-width=\"1.5\"><\/circle>\n<path d=\"M-3-3 3-3 5 2 0 5-5 2Z\" fill=\"#424b60\"><\/path><\/g>\n<\/svg>\n<svg aria-hidden=\"true\" class=\"object-art\" viewbox=\"0 0 80 80\">\n<rect fill=\"#9c80c9\" height=\"39\" rx=\"11\" stroke=\"#6e53a2\" stroke-width=\"2\" width=\"56\" x=\"12\" y=\"19\"><\/rect>\n<rect fill=\"#b79bdc\" height=\"23\" rx=\"7\" stroke=\"#6e53a2\" stroke-width=\"2\" width=\"68\" x=\"6\" y=\"39\"><\/rect>\n<path d=\"M40 23v19M17 62v8m46-8v8\" stroke=\"#6e53a2\" stroke-width=\"4\"><\/path>\n<\/svg>\n<\/div>",
+    "audio": "/media/ingles/ing1/ing1.6-reading2.mp3",
+    "say": "I’m Ben. This is my living room. A table and a sofa. My ball is under the table.",
+    "questions": [
+      [
+        "¿Quién habla?",
+        "Ben",
+        "Emma",
+        "Sam"
+      ],
+      [
+        "¿En qué habitación está?",
+        "living room",
+        "bedroom",
+        "kitchen"
+      ],
+      [
+        "¿Qué muebles menciona?",
+        "a table and a sofa",
+        "a bed and a chair",
+        "a table and a bed"
+      ],
+      [
+        "¿Dónde está la pelota?",
+        "under the table",
+        "on the table",
+        "on the sofa"
+      ]
+    ],
+    "glossary": [
+      [
+        "living room",
+        "salón"
+      ],
+      [
+        "ball",
+        "pelota"
+      ],
+      [
+        "under",
+        "debajo de"
+      ]
+    ],
+    "extra": false
+  },
+  {
+    "id": "6-3",
+    "level": 6,
+    "title": "Where is my cat?",
+    "lines": [
+      "Hello! I’m Sam.",
+      "This is my home.",
+      "My blue bag is on the chair.",
+      "My red ball is in the box.",
+      "Where’s my cat?",
+      "It’s under the table.",
+      "It’s small and white."
+    ],
+    "art": "<svg class=\"reading-art\" viewBox=\"0 0 240 180\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"240\" height=\"180\" rx=\"14\" fill=\"#f1edfc\"/><rect x=\"28\" y=\"44\" width=\"48\" height=\"52\" rx=\"5\" fill=\"#b7a3d8\" stroke=\"#71639a\"/><path d=\"M33 95V154M71 95V154\" stroke=\"#71639a\" stroke-width=\"6\"/><rect x=\"24\" y=\"90\" width=\"57\" height=\"10\" rx=\"3\" fill=\"#967dbb\"/><rect x=\"34\" y=\"62\" width=\"37\" height=\"31\" rx=\"7\" fill=\"#4b90d4\" stroke=\"#2b5b95\"/><path d=\"M46 63V54H60V63\" fill=\"none\" stroke=\"#2b5b95\" stroke-width=\"4\"/><g><path d=\"M100 121H154V161H100Z\" fill=\"#cfa679\" stroke=\"#8f693f\"/><circle cx=\"127\" cy=\"116\" r=\"15\" fill=\"#dd4949\" stroke=\"#a83333\"/><path d=\"M100 125H154V161H100Z\" fill=\"#dfb78a\" stroke=\"#8f693f\"/><\/g><rect x=\"151\" y=\"77\" width=\"79\" height=\"11\" rx=\"3\" fill=\"#a97a4e\"/><path d=\"M159 88V159M222 88V159\" stroke=\"#8d613d\" stroke-width=\"6\"/><g fill=\"#fff\" stroke=\"#858b96\" stroke-width=\"1.5\"><ellipse cx=\"188\" cy=\"143\" rx=\"17\" ry=\"12\"/><circle cx=\"199\" cy=\"131\" r=\"10\"/><path d=\"M191 124L192 114L198 123M201 123L207 115L208 128Z\"/><path d=\"M174 145Q163 133 165 125\" fill=\"none\" stroke-width=\"4\"/><\/g><circle cx=\"202\" cy=\"131\" r=\"1.5\"/><\/svg>",
+    "audio": "",
+    "say": "Hello! I’m Sam. This is my home. My blue bag is on the chair. My red ball is in the box. Where’s my cat? It’s under the table. It’s small and white.",
+    "questions": [
+      [
+        "¿Dónde está la mochila?",
+        "on the chair",
+        "under the chair",
+        "in the box"
+      ],
+      [
+        "¿Dónde está la pelota?",
+        "in the box",
+        "on the chair",
+        "under the table"
+      ],
+      [
+        "¿Dónde está el gato?",
+        "under the table",
+        "on the chair",
+        "in the box"
+      ],
+      [
+        "¿Cómo es el gato?",
+        "small and white",
+        "big and brown",
+        "small and black"
+      ]
+    ],
+    "glossary": [
+      [
+        "box",
+        "caja"
+      ],
+      [
+        "chair",
+        "silla"
+      ],
+      [
+        "under the table",
+        "debajo de la mesa"
+      ]
+    ],
+    "extra": true
+  }
+];
+    const UNITS = ["Hello, school!", "My family and me", "Let's play!", "Amazing animals", "Yummy food!", "My happy home"];
+    /* Reproducción de audios: se priorizan los MP3 existentes. */
+    let playingButton = null;
+    let activeAudio = null;
+    let audioGeneration = 0;
+    let activeUtterance = null;
+    function stopAudio() {
+      audioGeneration++;
+      if (activeAudio) {
+        activeAudio.pause();
+        activeAudio = null;
+      }
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      activeUtterance = null;
+      if (playingButton) {
+        playingButton.classList.remove('playing');
+        playingButton.setAttribute('aria-pressed', 'false');
+        playingButton = null;
+      }
+    }
+    function audioNotice(button, message) {
+      let note = button.nextElementSibling;
+      if (!note || !note.classList.contains('audio-status')) {
+        note = document.createElement('span');
+        note.className = 'audio-status';
+        note.setAttribute('role', 'status');
+        button.after(note);
+      }
+      note.textContent = message;
+      note.hidden = !message;
+    }
+    function playVoice(button, generation) {
+      if (generation !== audioGeneration) return;
+      if (activeAudio) {
+        activeAudio.pause();
+        activeAudio = null;
+      }
+      if (!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) {
+        audioNotice(button, 'Audio no disponible. Pide ayuda a tu maestra.');
+        stopAudio();
+        return;
+      }
+      const lang = button.dataset.lang || 'en-GB';
+      const voices = window.speechSynthesis.getVoices();
+      const matching = voices.filter(voice => voice.lang.toLowerCase().startsWith(lang.split('-')[0].toLowerCase()));
+      const preferred = matching.find(voice => voice.lang.toLowerCase() === lang.toLowerCase()) || matching[0];
+      if (voices.length && !preferred) {
+        audioNotice(button, 'No hay una voz de esta lengua instalada. Pide ayuda a tu maestra.');
+        stopAudio();
+        return;
+      }
+      const utterance = new SpeechSynthesisUtterance(button.dataset.say);
+      activeUtterance = utterance;
+      utterance.lang = lang;
+      if (preferred) utterance.voice = preferred;
+      utterance.rate = 0.8;
+      utterance.onend = () => { if (generation === audioGeneration) stopAudio(); };
+      utterance.onerror = () => {
+        if (generation !== audioGeneration) return;
+        audioNotice(button, 'Audio no disponible en este dispositivo.');
+        stopAudio();
+      };
+      window.speechSynthesis.speak(utterance);
+    }
+    document.addEventListener('click', event => {
+        const button = event.target.closest('.audio-button');
+        if (!button) return;
+        if (playingButton === button) { stopAudio(); return; }
+        stopAudio();
+        audioNotice(button, '');
+        playingButton = button;
+        button.classList.add('playing');
+        button.setAttribute('aria-pressed', 'true');
+        const generation = audioGeneration;
+        if (!button.dataset.audio) { playVoice(button, generation); return; }
+        const player = new Audio(button.dataset.audio);
+        activeAudio = player;
+        let fallbackStarted = false;
+        const fallback = () => {
+          if (fallbackStarted || generation !== audioGeneration) return;
+          fallbackStarted = true;
+          playVoice(button, generation);
+        };
+        player.addEventListener('error', fallback, { once: true });
+        player.addEventListener('ended', () => {
+          if (generation === audioGeneration && !fallbackStarted) stopAudio();
+        }, { once: true });
+        player.play().catch(fallback);
+      });
+
+    /* Biblioteca, lector y actividades de comprensión. */
+    const esc = text => String(text).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const shuffle = values => {
+      const a = [...values];
+      for (let i=a.length-1;i>0;i--) {
+        const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]];
+      }
+      return a;
+    };
+    let current=BOOKS[0], lineIndex=0, answers=[], options=[], graded=false;
+    const completed=new Map();
+    const visibleBooks=()=>BOOKS.filter(b=>($('#level').value==='all'||String(b.level)===$('#level').value) && ($('#kind').value==='all'||b.extra===($('#kind').value==='extra')));
+    function audioButton(text,label, path='') {
+      return `<button type="button" class="audio-button" aria-pressed="false" data-lang="en-GB" data-say="${esc(text)}" data-audio="${esc(path)}" aria-label="${esc(label)}">🔊 <span>${esc(label)}</span></button>`;
+    }
+    function renderLibrary() {
+      const list=visibleBooks();
+      $('#library-count').textContent=`${list.length} lecturas disponibles.`;
+      $('#book-list').innerHTML=list.map(b=>`<button type="button" class="book-card" data-book="${b.id}" aria-pressed="${b.id===current.id}"><small>ING1.${b.level} · ${b.extra?'Nueva lectura':'Lectura de clase'}</small><strong lang="en">${esc(b.title)}</strong><span class="book-state">${completed.has(b.id)?`✓ Practicada · ${completed.get(b.id)}/4 aciertos`:`${b.lines.length} frases`}</span></button>`).join('');
+      const i=list.indexOf(current);
+      $('#book-prev').disabled=i<=0;
+      $('#book-next').disabled=i<0||i===list.length-1;
+    }
+    function renderLines() {
+      const single=$('#read-mode').value==='line';
+      $('#reading-lines').innerHTML=current.lines.map((line,i)=>`<div class="sentence" ${single&&i!==lineIndex?'hidden':''}><span class="line-text">${esc(line)}</span><button type="button" class="audio-button" data-say="${esc(line)}" data-lang="en-GB" aria-pressed="false" aria-label="Escuchar frase ${i+1}">🔊</button></div>`).join('');
+      $('#line-nav').hidden=!single;
+      $('#line-count').textContent=`${lineIndex+1} / ${current.lines.length}`;
+      $('#line-prev').disabled=lineIndex===0;
+      $('#line-next').disabled=lineIndex===current.lines.length-1;
+    }
+    function resetQuestions() {
+      answers=current.questions.map(()=>null);
+      options=current.questions.map(q=>shuffle(q.slice(1)));
+      graded=false; renderQuestions();
+    }
+    function renderQuestions() {
+      $('#question-title').textContent=current.title;
+      $('#question-list').innerHTML=current.questions.map((q,i)=>`<article class="question"><h4>${i+1}. ${esc(q[0])}</h4><div class="game-options" role="group" aria-label="Pregunta ${i+1}">${options[i].map((o,j)=>`<button type="button" class="game-choice ${graded?(o===q[1]?'correct':answers[i]===j?'incorrect':''):''}" data-question="${i}" data-option="${j}" aria-pressed="${answers[i]===j}" ${graded?'disabled':''}>${esc(o)}</button>`).join('')}</div>${graded?`<p class="feedback ${options[i][answers[i]]===q[1]?'good':'try'}">${options[i][answers[i]]===q[1]?'✓ ¡Muy bien!':'Respuesta correcta: '+esc(q[1])+'. Busca la pista en el texto.'}</p>`:''}</article>`).join('');
+      $('#check').disabled=graded||answers.some(a=>a===null);
+      $('#result').textContent=graded?`Resultado: ${current.questions.filter((q,i)=>options[i][answers[i]]===q[1]).length} de 4 respuestas correctas.`:'';
+    }
+    function updateProgress() {
+      $('#progress').value=completed.size;
+      $('#progress-status').textContent=`${completed.size} de 18 lecturas practicadas.`;
+    }
+    function selectBook(b, focus=false) {
+      if(!b)return;
+      stopAudio(); current=b;lineIndex=0;
+      $('#reading-title').textContent=b.title;
+      $('#reading-meta').textContent=`ING1.${b.level} · ${UNITS[b.level-1]} · ${b.extra?'Lectura nueva':'Lectura de clase'}`;
+      const btn=$('#read-all');btn.dataset.say=b.say;btn.dataset.audio=b.audio;btn.dataset.lang='en-GB';audioNotice(btn,'');
+      $('#reading-art').innerHTML=b.art;
+      $('#glossary').innerHTML=b.glossary.map(([en,es])=>`<div><strong lang="en">${esc(en)}</strong><span>${esc(es)}</span><div>${audioButton(en,'Escuchar')}</div></div>`).join('');
+      $('#glossary-details').open=false;
+      renderLines();resetQuestions();renderLibrary();
+      if(focus){$('#reading-title').focus({preventScroll:true});$('#reader').scrollIntoView({block:'start'});}
+    }
+    $('#book-list').addEventListener('click', e=>{
+      const btn=e.target.closest('[data-book]'); if(btn)selectBook(BOOKS.find(b=>b.id===btn.dataset.book),true);
+    });
+    for(const id of ['level','kind']) $('#'+id).addEventListener('change',()=>{
+      const list=visibleBooks(); if(!list.includes(current))selectBook(list[0]);else renderLibrary();
+    });
+    $('#book-prev').addEventListener('click',()=>selectBook(visibleBooks()[visibleBooks().indexOf(current)-1],true));
+    $('#book-next').addEventListener('click',()=>selectBook(visibleBooks()[visibleBooks().indexOf(current)+1],true));
+    $('#read-mode').addEventListener('change',()=>{stopAudio();lineIndex=0;renderLines();});
+    $('#line-prev').addEventListener('click',()=>{if(lineIndex>0){stopAudio();lineIndex--;renderLines();}});
+    $('#line-next').addEventListener('click',()=>{if(lineIndex<current.lines.length-1){stopAudio();lineIndex++;renderLines();}});
+    $('#hide-art').addEventListener('change',e=>{$('#reading-art').hidden=e.target.checked;$('#reading-layout').classList.toggle('no-art',e.target.checked);});
+    $('#large-text').addEventListener('change',e=>$('#reading-panel').classList.toggle('large-text',e.target.checked));
+    $('#question-list').addEventListener('click',e=>{
+      const btn=e.target.closest('[data-question]');if(!btn||graded)return;
+      const i=Number(btn.dataset.question); answers[i]=Number(btn.dataset.option);
+      // Keep focus on the pressed option; avoid rebuilding the question DOM on selection.
+      $$(`[data-question="${i}"]`).forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+      $('#check').disabled=answers.some(a=>a===null);
+    });
+    $('#check').addEventListener('click',()=>{
+      if(graded||answers.some(a=>a===null))return;
+      graded=true;
+      const score=current.questions.filter((q,i)=>options[i][answers[i]]===q[1]).length;
+      completed.set(current.id,Math.max(score,completed.get(current.id)||0));
+      renderQuestions();renderLibrary();updateProgress();
+    });
+    $('#retry').addEventListener('click',resetQuestions);
+    $('#reset-self').addEventListener('click',()=>$$('#self-checks input').forEach(b=>b.checked=false));
+    window.addEventListener('pagehide',stopAudio);
+    selectBook(current);updateProgress();
+  })();
+</script>
+</body>
+</html>
